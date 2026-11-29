@@ -1458,13 +1458,13 @@ header p{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-ori
   <div class="authFoot">
     <span class="terms" onclick="alert('賬號僅保存在本瀏覽器（不上傳服務器），用於區分不同孩子的學習進度；請勿使用重要密碼。')">使用條款</span><br>
     數據保存在本設備瀏覽器，不上傳 · 換設備需重新註冊<br>
-    © 叶工 SteveHKSZ · 公開版 v2.73
+    © 叶工 SteveHKSZ · 公開版 v2.74
   </div>
 </div>
 <header>
   <div id="userChip"><span id="userChipName"></span><button onclick="authLogout()">退出</button></div>
   <h1>香港教學速覽 · 中英數</h1>
-  <p>內地家庭快速了解並跟上香港教學（中文·英文·數學）＋ 練習打卡 · 賬號登入·數據保存在本設備 · 公開版 v2.73</p>
+  <p>內地家庭快速了解並跟上香港教學（中文·英文·數學）＋ 練習打卡 · 賬號登入·數據保存在本設備 · 公開版 v2.74</p>
 </header>
 <nav>
   <button data-tab="plan" class="on">升學規劃</button>
@@ -3304,6 +3304,81 @@ INTR_QBANK.forEach(function(q,i){q.a=INTR_SAMPLES[i]||'';});
         <button class="btn" type="button" onclick="__hkkGo('plan:schools')">還沒選校 → 擇校分檔</button>
       </div>
     </div>
+
+  <!-- ===== v2.74 教育局官方頁拆解：2027 年 9 月入中一 ===== -->
+  <div class="gsec" id="sspaOfficial">
+    <h2>教育局官方拆解：2027 年 9 月入中一（2025/2027 中一學位分配）</h2>
+    <p class="tip" style="margin:6px 0 10px">這一節只整理<a href="https://www.edb.gov.hk/tc/edu-system/primary-secondary/spa-systems/secondary-spa/general-info/index.html" target="_blank" rel="noopener">教育局「中學學位分配辦法內容」官方頁</a>，<b>日期和資格全部有官方出處</b>，整理於 2026-11-29。孩子若在內地／新來港，或就讀的小學<b>不參加派位</b>，看 <b>B 類</b>；已在<b>參加派位</b>小學讀六年級，看 <b>A 類</b>。最終以教育局公布為準。</p>
+
+    <details class="gcard fold" open>
+      <summary>① 先分清 A／B：孩子走哪一條？</summary>
+      <div style="font-size:13.5px;line-height:1.85;margin-top:8px">
+        <p style="margin:0 0 6px"><b>A 類 — 適用於參加中學學位分配辦法的學生</b>：即在<b>參加派位小學</b>就讀的六年級學生。可走自行分配學位（2027-01-04 至 01-18）及統一派位。</p>
+        <p style="margin:0"><b>B 類 — 適用於不參加中學學位分配辦法的學生</b>：包括<b>新來港兒童</b>，以及在<b>不參加派位小學</b>就讀的六年級學生。要自己向教育局學位分配組領表／申請，或向直資中學直接申請。</p>
+      </div>
+    </details>
+
+    <details class="gcard fold">
+      <summary>A 類（參加派位）· 官方頁要點</summary>
+      <div style="font-size:13.5px;line-height:1.85;margin-top:8px">
+        <p style="margin:0 0 6px">• 官立、資助、按位津貼中學及<b>參加派位</b>的直資中學：<b>2027 年 1 月 4 日至 1 月 18 日</b>申請自行分配學位。</p>
+        <p style="margin:0 0 6px">• 不參加派位的直資中學：申請日期<b>由學校自行訂定</b>，向學校查詢或看學校網頁；官方另設<a href="https://www.edb.gov.hk/attachment/tc/edu-system/primary-secondary/spa-systems/secondary-spa/general-info/NDSS_List_SSPA2027.pdf" target="_blank" rel="noopener">不參加 2025/2027 年度中學學位分配的直資中學名單</a>。</p>
+        <p style="margin:0 0 6px">• <b>2027 年 3 月 31 日</b>：參加派位中學以書面（信件／電郵）及電話通知自行分配學位正取學生家長。</p>
+        <p style="margin:0">• 官方配套：<a href="https://www.edb.gov.hk/attachment/tc/edu-system/primary-secondary/spa-systems/secondary-spa/general-info/SSPA_2027_leaflet_TC.pdf" target="_blank" rel="noopener">簡介單張</a>、<a href="https://www.edb.gov.hk/tc/edu-system/primary-secondary/spa-systems/secondary-spa/general-info/FAQs.html" target="_blank" rel="noopener">常見問題</a>、<a href="https://www.edb.gov.hk/attachment/tc/edu-system/primary-secondary/spa-systems/secondary-spa/general-info/PPT_SSPA2027_TC.pdf" target="_blank" rel="noopener">簡報（2026 年 9 月）</a>；「中一選校」家長講座在 <b>2026 年 12 月</b>（只有中文版，<a href="https://www.edb.gov.hk/tc/student-parents/events-services/parents-talks/index.html" target="_blank" rel="noopener">講座詳情</a>）。</p>
+      </div>
+    </details>
+
+    <details class="gcard fold" open>
+      <summary>B 類（不參加派位）· 三條申請途徑（重點）</summary>
+      <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:8px">
+        <table class="mtable" style="min-width:660px">
+          <thead><tr><th style="width:170px">途徑</th><th>官方要求與日期</th></tr></thead>
+          <tbody>
+            <tr><td><b>（一）自行分配學位</b><br>官立／資助／按位津貼中學，以及參加派位的直資中學</td><td>
+              <b>2026-12-03 至 2027-01-18</b> 辦公時間內，帶同<b>三項補充文件的正本及副本</b>——申請學生的身份證明文件、出生證明書、小學教育最高年級的畢業或在學證明——到教育局學位分配組；符合資格者會獲發《中一自行分配學位申請表》及「中一派位電子平台」<b>啟動碼</b>。<br>
+              <b>2027-01-04 至 01-18</b> 自行向中學遞交申請表及學校所需文件；已登記電子平台並以「智方便+」綁定帳戶的家長，亦可透過平台遞交。<br>
+              中學於 <b>2027-03-31</b> 以書面及電話通知正取名單；若在自行分配階段獲參加派位中學或賽馬會體藝中學錄取，學校會在派位結果公布當日（<b>2027-07-06</b>）致電通知結果及安排。
+            </td></tr>
+            <tr><td><b>（二）不參加派位的直資中學</b></td><td>申請日期<b>由學校自行訂定</b>，詳情向學校查詢或瀏覽學校網頁。先看官方<a href="https://www.edb.gov.hk/attachment/tc/edu-system/primary-secondary/spa-systems/secondary-spa/general-info/NDSS_List_SSPA2027.pdf" target="_blank" rel="noopener">不參加派位直資中學名單</a>，再逐校看入學頁。</td></tr>
+            <tr><td><b>（三）教育局分配的資助中一學位</b><br>2027/28 學年</td><td>
+              <b>2027 年 5 月至 8 月</b>辦公時間內到教育局學位分配組遞交申請；教育局按既定準則在<b>統一派位階段後</b>分配學位。<br>
+              三批結果：<b>2027-07-06</b>／<b>7 月底</b>／<b>8 月中旬</b>，其餘個別通知。<br>
+              <b>申請資格</b>：必須是香港居民、從未經中學學位分配辦法獲派中一學位、從未就讀本港官立／資助／按位津貼／直資中學。
+            </td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+
+    <details class="gcard fold" open>
+      <summary>C · 中一入學申請電子化（2026 年 11 月中旬起）</summary>
+      <div style="font-size:13.5px;line-height:1.85;margin-top:8px">
+        <p style="margin:0 0 6px">• <b>2026 年 11 月中旬起</b>可登記及登入「中一派位電子平台」。已用<b>智方便+</b>登記綁定帳戶的家長，可透過平台遞交<b>自行分配學位、統一派位及跨網派位（如適用）</b>的申請。</p>
+        <p style="margin:0 0 6px">• <b>啟動碼及查詢</b>：向子女就讀小學（適用於參加派位學生）或教育局學位分配組（適用於非參加派位學生）聯絡。</p>
+        <p style="margin:0 0 6px">• 家長桌面：<a href="https://esspa.edb.gov.hk" target="_blank" rel="noopener">https://esspa.edb.gov.hk</a>（平台家長指南、常見問題）；學校桌面：<a href="https://esspa.edb.gov.hk/school" target="_blank" rel="noopener">https://esspa.edb.gov.hk/school</a>。</p>
+        <p style="margin:0">• 官方另有「中一派位電子平台」及良好工作常規<b>小學／中學簡介會簡報</b>（只有中文版），可在官方頁下載。</p>
+      </div>
+    </details>
+
+    <div class="gcard" style="margin-top:10px">
+      <b>把官方日期串成一條線</b>
+      <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:6px">
+        <table class="mtable" style="min-width:600px">
+          <thead><tr><th style="width:130px">時間</th><th>做什麼</th></tr></thead>
+          <tbody>
+            <tr><td>2026-11 中旬起</td><td>登記「中一派位電子平台」；智方便+ 綁定帳戶可線上遞交</td></tr>
+            <tr><td>2026-12-03 起</td><td>B 類到教育局學位分配組領《中一自行分配學位申請表》＋啟動碼（帶三項證明正副本）</td></tr>
+            <tr><td>2027-01-04 至 01-18</td><td>B 類向中學遞交申請表；A 類同期申請自行分配學位</td></tr>
+            <tr><td>2027-03-31</td><td>自行分配學位正取通知（書面＋電話）</td></tr>
+            <tr><td>2027 年 5–8 月</td><td>B 類向教育局申請資助中一學位（統一派位階段後分配）</td></tr>
+            <tr><td>2027-07-06／7 月底／8 月中</td><td>三批申請結果公布；其餘個別通知</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="src">來源：<a href="https://www.edb.gov.hk/tc/edu-system/primary-secondary/spa-systems/secondary-spa/general-info/index.html" target="_blank" rel="noopener">教育局「中學學位分配辦法內容」官方頁</a>（2027 年 9 月入讀中一，A／B／C 三部分）＋葉工提供的官方頁手機截圖｜整理 2026-11-29｜<span style="color:#0d9488">✓ 已核實（教育局官方）</span>｜日期、資格與文件以教育局最終公布為準；本站不代辦申請。</div>
+  </div>
+
   </div>
 </div>
 
@@ -58014,7 +58089,7 @@ window.__pfTest={add:pfAddFiles,render:pfRender,all:pfAll,open:pfOpen,get:pfGetR
 
 // ---- 進度匯出 / 匯入 ----
 document.getElementById('exportBtn').onclick=()=>{
-  const data={pProg,vProg,hProg,mProg,poemDone,mapChk:window.__mapTest?window.__mapTest.get():{},lwteProg:window.__lwteTest?window.__lwteTest.get():{},readFocus:window.__readFocusTest?window.__readFocusTest.get():{},rdArt:window.__rdArtTest?window.__rdArtTest.exportData():{},mCustom:window.__mCustomTest?window.__mCustomTest.exportData():{sets:[]},myWords:window.__myWordsTest?window.__myWordsTest.exportData().words:[],ziWords:window.__ziTest?window.__ziTest.exportData().words:[],lwteWordProg:window.__lwtePackTest?window.__lwtePackTest.prog:{},drillProg:drProg(),drillBest:drBest(),sched:schGet(),wrong:wrongAll(),track:window.__trackTest?window.__trackTest.exportData():null,ver:'hkk_v2.73',exported:new Date().toISOString().slice(0,10)};
+  const data={pProg,vProg,hProg,mProg,poemDone,mapChk:window.__mapTest?window.__mapTest.get():{},lwteProg:window.__lwteTest?window.__lwteTest.get():{},readFocus:window.__readFocusTest?window.__readFocusTest.get():{},rdArt:window.__rdArtTest?window.__rdArtTest.exportData():{},mCustom:window.__mCustomTest?window.__mCustomTest.exportData():{sets:[]},myWords:window.__myWordsTest?window.__myWordsTest.exportData().words:[],ziWords:window.__ziTest?window.__ziTest.exportData().words:[],lwteWordProg:window.__lwtePackTest?window.__lwtePackTest.prog:{},drillProg:drProg(),drillBest:drBest(),sched:schGet(),wrong:wrongAll(),track:window.__trackTest?window.__trackTest.exportData():null,ver:'hkk_v2.74',exported:new Date().toISOString().slice(0,10)};
   const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hkk_progress.json';a.click();URL.revokeObjectURL(a.href);
 };
