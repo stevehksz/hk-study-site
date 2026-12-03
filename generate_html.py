@@ -1414,6 +1414,38 @@ header p{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-ori
     color:#0d9488!important;cursor:pointer;font-weight:700;white-space:nowrap}
   .wk-track-btn:hover{background:#0d9488!important;color:#fff!important}
   .wk-track-btn.done{background:#0d9488!important;color:#fff!important}
+
+/* ===== v2.76 手機界面微調：橫滑提示／頁簽滾入／子導航收起／回頂部 ===== */
+@media screen and (max-width:640px){
+  nav.can-scroll:not(.at-end),.subnav.can-scroll:not(.at-end){
+    -webkit-mask-image:linear-gradient(to right,#000 0%,#000 86%,transparent 100%);
+    mask-image:linear-gradient(to right,#000 0%,#000 86%,transparent 100%);
+  }
+  nav,.subnav{scroll-snap-type:x proximity}
+  nav button,.subnav button{scroll-snap-align:center}
+  .subnav{transition:transform .22s ease,opacity .22s ease}
+  .subnav.slid-up{transform:translateY(-170%);opacity:0;pointer-events:none}
+  .ui-table-scroll table{min-width:600px}
+  #uiGoTop{right:10px;bottom:68px}
+}
+#uiGoTop{position:fixed;right:14px;bottom:72px;z-index:40;width:42px;height:42px;
+  border-radius:50%;border:1px solid var(--line);background:var(--acc);color:#fff;
+  font-size:20px;line-height:1;cursor:pointer;display:none;box-shadow:var(--shadow-md)}
+#uiGoTop.show{display:block}
+@media print{#uiGoTop{display:none!important}}
+/* ===== v2.77 時間線子頁折疊：長表格／長段落全部可收起（葉工 2026-12-03） ===== */
+#timelineView details.tl-fold{background:#fff;border:1px solid var(--line);border-radius:10px;margin:10px auto;overflow:hidden;transition:box-shadow .15s}
+#timelineView details.tl-fold:not([open]):hover{border-color:var(--acc);box-shadow:var(--shadow-md)}
+#timelineView details.tl-fold>summary{cursor:pointer;list-style:none;min-height:46px;display:flex;align-items:center;gap:8px;padding:11px 13px;font-weight:700;font-size:15px;line-height:1.5;color:#0b3a5c;background:rgba(3,105,161,.08);border-left:4px solid var(--acc,#0369a1);user-select:none}
+#timelineView details.tl-fold.tl-gsec>summary{font-size:16px;background:rgba(3,105,161,.13)}
+#timelineView details.tl-fold>summary::-webkit-details-marker{display:none}
+#timelineView details.tl-fold>summary::before{content:'▸';flex:none;color:#8a8aa0;font-size:14px;transition:transform .15s}
+#timelineView details.tl-fold[open]>summary::before{transform:rotate(90deg);color:var(--acc)}
+#timelineView details.tl-fold>summary::after{content:'點開';margin-left:auto;flex:none;font-size:11px;font-weight:600;color:#8a8aa0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:2px 8px;white-space:nowrap}
+#timelineView details.tl-fold[open]>summary::after{content:'收起'}
+#timelineView details.tl-fold[open]>summary{border-bottom:1px solid var(--line)}
+#timelineView details.tl-fold>.tl-body{padding:12px 13px 2px}
+@media screen and (max-width:640px){#timelineView details.tl-fold>summary{font-size:14.5px;padding:11px 11px;gap:7px}#timelineView details.tl-fold.tl-gsec>summary{font-size:15px}#timelineView details.tl-fold>.tl-body{padding:10px 10px 2px}}
 </style>
 <!-- 51la 访问统计（v1.43，叶工 2026-11-02 注册开通；sdk 地址显式 https，file:// 本地打开不请求） -->
 <script charset="UTF-8" id="LA_COLLECT" src="https://sdk.51.la/js-sdk-pro.min.js" defer></script>
@@ -1458,13 +1490,13 @@ header p{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-ori
   <div class="authFoot">
     <span class="terms" onclick="alert('賬號僅保存在本瀏覽器（不上傳服務器），用於區分不同孩子的學習進度；請勿使用重要密碼。')">使用條款</span><br>
     數據保存在本設備瀏覽器，不上傳 · 換設備需重新註冊<br>
-    © 叶工 SteveHKSZ · 公開版 v2.75
+    © 叶工 SteveHKSZ · 公開版 v2.77
   </div>
 </div>
 <header>
   <div id="userChip"><span id="userChipName"></span><button onclick="authLogout()">退出</button></div>
   <h1>香港教學速覽 · 中英數</h1>
-  <p>內地家庭快速了解並跟上香港教學（中文·英文·數學）＋ 練習打卡 · 賬號登入·數據保存在本設備 · 公開版 v2.75</p>
+  <p>內地家庭快速跟上香港教學（中英數）＋ 練習打卡 · 數據保存在本設備</p>
 </header>
 <nav>
   <button data-tab="plan" class="on">升學規劃</button>
@@ -2183,7 +2215,7 @@ header p{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-ori
 
       <div class="paper">
         <h3>10 大面試題型佔比（2026 坊間統計）</h3>
-        <table class="iv-tbl">
+        <div class="scroll-x ui-table-scroll"><table class="iv-tbl">
           <tr><th>題型</th><th>出現佔比</th><th>示例</th></tr>
           <tr><td>自我介紹</td><td>100%</td><td>用 1 分鐘介紹自己</td></tr>
           <tr><td>報考原因</td><td>90%</td><td>點解想入我哋學校？</td></tr>
@@ -2195,7 +2227,7 @@ header p{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-ori
           <tr><td>小組討論</td><td>45%</td><td>6 人一組討論話題</td></tr>
           <tr><td>創意思考</td><td>40%</td><td>如果你係校長會改咩？</td></tr>
           <tr><td>家長面見</td><td>30%</td><td>家長單獨或同學生見</td></tr>
-        </table>
+        </table></div>
         <p class="hint">用法：按目標學校模式，從上表圈出最相關 5–6 類優先練習（如小組型重點練時事／創意／討論）。</p>
       </div>
 
@@ -2361,7 +2393,7 @@ Thank you for your time.</div>
 
       <div class="gcard">
         <h3>② 一年級到中六 · 累計詞量目標（坊間基準）</h3>
-        <table class="iv-tbl">
+        <div class="scroll-x ui-table-scroll"><table class="iv-tbl">
           <tr><th>階段</th><th>年級</th><th>累計應掌握詞量（約）</th><th>說明</th></tr>
           <tr><td rowspan="6">小學</td><td>一年級 P1</td><td>500–800</td><td>起步：課堂用語＋高頻名詞動詞</td></tr>
           <tr><td>二年級 P2</td><td>1,000–1,200</td><td>加入簡單句型詞</td></tr>
@@ -2375,7 +2407,7 @@ Thank you for your time.</div>
           <tr><td>中四 S4</td><td>6,000</td><td></td></tr>
           <tr><td>中五 S5</td><td>7,000</td><td></td></tr>
           <tr><td>中六 S6（DSE）</td><td>6,000–8,000 保底／衝 L5 約 10,000+</td><td>閱讀被動詞坊間門檻 L3 6,500／L5 11,000</td></tr>
-        </table>
+        </table></div>
         <p class="hint">來源（坊間參考 · 檢索 2026-10-31，機構估算，不逐一署名）：小六 2,500–3,000、中六 6,000–8,000——坊間教育機構與升學媒體的常見估算；DSE 分級門檻（閱讀被動 L3≈6,500／L5≈11,000，寫作主動 L3≈3,000／L5≈5,500）——坊間按考評局公開報告整理的估算。教育局（EDB）不公布官方必背詞單，以上均非官方數字，年級歸屬為常見教學進度估算。</p>
       </div>
 
@@ -2532,10 +2564,10 @@ Thank you for your time.</div>
         <input type="search" id="mathSearch" placeholder="搜中文 / 英文術語">
         <button class="btn" id="mathPrint" onclick="window.print()">打印術語表</button>
       </div>
-      <table class="mtable">
+      <div class="scroll-x ui-table-scroll"><table class="mtable">
         <thead><tr><th style="width:120px">分類</th><th style="width:130px">中文術語</th><th style="width:200px">英文術語</th><th>備註</th></tr></thead>
         <tbody id="mathBody"></tbody>
-      </table>
+      </table></div>
     </div>
     <div class="wrap gsec" id="mathPaperView" style="display:none">
       <div class="gtitle">數學卷 · 智能練習卷（雙語對照 · 分 P1–P6）</div>
@@ -2603,7 +2635,7 @@ Thank you for your time.</div>
 
     <details class="gsec fold" open>
       <summary class="gsec-h">① 35 週排期表（能力線 80% ＋ 應試線 20%）</summary>
-      <table class="mtable">
+      <div class="scroll-x ui-table-scroll"><table class="mtable">
         <thead><tr><th style="width:110px">月份</th><th>能力線（80%）</th><th>應試線（20%）</th><th>驗收指標</th></tr></thead>
         <tbody>
           <tr><td>2026.11</td><td>定級三連測；每日 20 分鐘興趣泛讀啟動（本頁打卡）</td><td>收集 3 所目標校收生準則與面試形式；直資報名資訊</td><td>定級表出結果；泛讀連續打卡 21 天</td></tr>
@@ -2612,10 +2644,10 @@ Thank you for your time.</div>
           <tr><td>2027.4–5</td><td>維持，不加新內容</td><td>模擬卷 1–2 套＋模擬面試 ×2</td><td>限時內完成模擬卷</td></tr>
           <tr><td>2027.6–7</td><td>只做錯項弱項</td><td><b>6 月材料齊套</b>（成績單蓋章＋繁體/英文翻譯）；<b>7.6 官津放榜後叩門實戰</b></td><td>90 秒自我介紹不卡；材料 8 樣齊</td></tr>
         </tbody>
-      </table>
+      </table></div>
       <h3 id="wkHead">每週課表（≤3 小時）</h3>
       <p class="tip wkhow">「對應」欄每顆按鈕都能直接跳去該練習；做完按目標頁頂端的「↩ 返回每週課表」，會回到這張表並短暫高亮剛才那一列。粵語磨耳朵沒有站內練習可按，按鈕帶你去「今日課表」打勾。</p>
-      <table class="mtable" id="wkTable">
+      <div class="scroll-x ui-table-scroll"><table class="mtable" id="wkTable">
         <thead><tr><th>項目</th><th style="width:110px">頻率</th><th style="width:100px">時長</th><th>對應</th></tr></thead>
         <tbody>
           <tr data-wkrow="read"><td>興趣泛讀（不查詞典、不考核）</td><td>每天</td><td>20 分鐘</td><td><button type="button" class="wkgo" data-wkgo="t:3" data-wkrow="read">④ 泛讀打卡 ↗</button><span class="wknote">本頁 · 做完點一格</span></td></tr>
@@ -2625,7 +2657,7 @@ Thank you for your time.</div>
           <tr data-wkrow="trad"><td>繁體字認讀</td><td>每天</td><td>10 分鐘</td><td><button type="button" class="wkgo" data-wkgo="p:cn:cntrad" data-wkrow="trad">繁體翻卡 ↗</button><button type="button" class="wkgo" data-wkgo="p:cn:cntrad" data-wkrow="trad">官方字表 ↗</button><span class="wknote">練習 → 中文 · 繁體認讀</span></td></tr>
           <tr data-wkrow="yue"><td>粵語磨耳朵（RTHK 兒童節目）</td><td>每天</td><td>10 分鐘</td><td><button type="button" class="wkgo" data-wkgo="p:sched" data-wkrow="yue">今日課表打勾 ↗</button><span class="wknote">只聽不跟讀</span></td></tr>
         </tbody>
-      </table>
+      </table></div>
       <div class="src">來源：hk-placement 知識庫《學術英語能力路線》減壓檔（2026-10-29）｜7.6 放榜日＝教育局中一學位分配安排（官方，適用 2027/28 學年）｜各校直資截止日以學校官網當年公告為準</div>
       <p class="tip" style="margin-top:8px">這張總表已升級成可打卡的「<a href="javascript:void(0)" onclick="__hkkGo('p:sched')">今日課表</a>」（練習 → 第 1 子頁）：按星期幾顯示今天該做的、做完打勾、按鈕直達對應練習。</p>
     </details>
@@ -2633,7 +2665,7 @@ Thank you for your time.</div>
     <details class="gsec fold">
       <summary class="gsec-h">② 教材與資源清單（只買兩本，其餘免費）</summary>
       <div class="wkback" data-wkback="t:1"><button type="button" data-wkback-go>↩ 返回每週課表</button><span>做完這項，按這裡回去對照表格</span></div>
-      <table class="mtable">
+      <div class="scroll-x ui-table-scroll"><table class="mtable">
         <thead><tr><th style="width:110px">模塊</th><th>用什麼</th><th style="width:150px">費用</th></tr></thead>
         <tbody>
           <tr><td>寫作主線</td><td><b>Great Writing Foundations → Level 1</b>（NGL/Cengage 第五版）：Foundations 練「寫對句子」，句子穩了進 Level 1 學「主題句＋支撐＋結論」。35 週讀完這兩級剛好，<b>別買 Level 2</b>。若定級測出句子層已過關，跳過 Foundations 直接 Level 1。</td><td>只買這兩本</td></tr>
@@ -2643,18 +2675,18 @@ Thank you for your time.</div>
           <tr><td>繁體字</td><td>教育局《香港小學學習字詞表》（官方文件）＋練習→中文「繁體認讀」翻卡 100 字</td><td>免費</td></tr>
           <tr><td>粵語聽力</td><td>RTHK（香港電台）兒童節目／粵語配音動畫</td><td>免費</td></tr>
         </tbody>
-      </table>
+      </table></div>
       <!-- v2.05 手頭資源用法卡：只講方法，零原文零商號（某文口徑沿 v1.81） -->
       <div class="gcard" id="ownResCard">
         <h3>🏠 手頭已有牛津閱讀樹＋某文小學教材？這樣排（家長版）</h3>
-        <table class="mtable">
+        <div class="scroll-x ui-table-scroll"><table class="mtable">
           <thead><tr><th style="width:135px">手頭資料</th><th>怎麼用（方法參考，坊間整理）</th></tr></thead>
           <tbody>
             <tr><td>牛津閱讀樹 1–12 級</td><td>每天 20 分鐘泛讀就用它：從「讀 9 成、錯 1 成」的級別起（五指法則），先聽該級音頻一遍、再自己讀、不查詞典，一級讀順再上下一級。大體節奏（坊間估算）：1–3 聽讀啟蒙 → 4–6 自主閱讀 → 7–9 初章過渡（TreeTops 分支在 9 級上下）→ 10–12 接長篇與兒童非虛構</td></tr>
             <tr><td>配套音頻／視頻</td><td>當磨耳朵素材：讀前聽一遍、讀後再聽；真人劇／繪本視頻週末看，不占每天泛讀 20 分鐘</td></tr>
             <tr><td>某文小學教材（1A–6B）</td><td>這是「學教材」線，跟泛讀分開算：按單元走，每單元「課本讀懂 → 練習挑做 → 錯的講一遍」；家長翻教師書看該單元要教什麼（備課 5 分鐘就夠）。學到哪個單元，就回本頁「某文單詞本」複習對應的詞</td></tr>
           </tbody>
-        </table>
+        </table></div>
         <p class="hint">起點以定級三連測為準（本頁「英文 → 定級三連測」）；級別對應為坊間教輔整理非官方，以出版社官網為準。⚠️ 教材資料僅限家庭學習、勿外傳、勿上傳任何公開網頁——本站只講用法，不含任何教材原文。</p>
       </div>
       <div class="gcard warn">
@@ -2823,7 +2855,7 @@ Thank you for your time.</div>
       <span class="folk">依公開資料整理，連結 2026-11-06 核對；外鏈版權歸原站，本站與之無合作或背書關係，以各站最新公告為準</span>
 
       <h3>A. 官方／免費自學（可放心用，本站只給入口）</h3>
-      <table class="mtable">
+      <div class="scroll-x ui-table-scroll"><table class="mtable">
         <thead><tr><th style="width:170px">資源</th><th>提供什麼（本站自寫）</th><th style="width:130px">性質</th></tr></thead>
         <tbody>
           <tr><td><a href="https://www.edb.gov.hk/Academic_English/" target="_blank" rel="noopener">教育局 · Academic Use of English</a></td><td>學術英文自學包：按章節講學術詞彙、句式、改寫與段落結構，附活動紙、海報及可打印版本。原為高中設計，插中一家庭先借「段落結構」一章就夠。</td><td>教育局公開資源</td></tr>
@@ -2832,17 +2864,17 @@ Thank you for your time.</div>
           <tr><td><a href="http://www.hkedcity.net/" target="_blank" rel="noopener">香港教育城首頁（由此進 OQB）</a></td><td>網上試題學習平台 OQB 與考評局合作，含聆聽與綜合能力練習；一般需教城／學校帳號，家長未必能自行登入，先問就讀學校。本站不放未核實的深層連結。</td><td>官方平台 · 需帳號</td></tr>
           <tr><td>學友社 · DSE 網上備試補給站（student.hk）</td><td>免費公開的模擬卷、聆聽資料與評卷參考目錄；<b>該站頁面明示「版權所有 不得轉載」</b>，請到原站下載自用，本站不放任何一份檔案。</td><td>第三方 · 不得轉載</td></tr>
         </tbody>
-      </table>
+      </table></div>
 
       <h3>B. 教材與題庫（只列名稱，不搬內容、不放外鏈）</h3>
-      <table class="mtable">
+      <div class="scroll-x ui-table-scroll"><table class="mtable">
         <thead><tr><th style="width:170px">類別</th><th>名稱（僅作指稱）</th><th style="width:180px">本站處理</th></tr></thead>
         <tbody>
           <tr><td>教科書／補充練習</td><td>Longman English Edge (2nd Edition)／Pearson；Oxford University Press (China) 初中補充練習與 Thematic Anthology；雋思《英文常用前置詞（英漢對照）》</td><td>依校本用書自行選購；不掃描、不摘錄、不提供下載，也不貼封面圖</td></tr>
           <tr><td>試卷／題庫站</td><td>RISEMARK 升分坊、Band1.org 試卷庫、My English Tutor HK（有免費中一練習）</td><td>多為會員／點數制，或由製作者保留版權；不入庫、不爬取、不代理。想練請到原站按其條款取用</td></tr>
           <tr><td>備考文章</td><td>升學機構與媒體的攻略、榜單、家長經驗文</td><td>標題與摘要都不轉載，只用來判斷「有哪些題型」這類事實，再由本站重寫</td></tr>
         </tbody>
-      </table>
+      </table></div>
 
       <h3>C. 備考方向（本站自寫 · 非官方）</h3>
       <div class="gcard">
@@ -3124,15 +3156,20 @@ INTR_QBANK.forEach(function(q,i){q.a=INTR_SAMPLES[i]||'';});
   <!-- 時間線 -->
   <div class="wrap" id="timelineView">
   <!-- ===== v2.75 本週招生動態（2026-11-23–30；逐條聯網核實，具時效性） ===== -->
-  <div class="gsec" id="admissionWeekly">
-    <h2>本週招生動態（2026.11.23–11.30 整理）</h2>
+  <details class="tl-fold tl-gsec" id="admissionWeekly">
+    <summary>📌 本週招生動態（2026.11.23–11.30 整理）</summary>
+    <div class="tl-body">
     <p class="tip" style="margin:6px 0 4px">春季插班（中一至中四，2027 年 1、2 月入學）與 2027/28 中一入學兩條線並行。<b>本區塊有時效性</b>：以下按 2026-11-30 聯網核實整理，<b>✓ 已核實</b>＝取得教育局／校方原頁或官方 PDF，<b>⚠ 待核實</b>＝只見升學資訊彙整、未取得校方原頁，遞交前<b>必須</b>致電或到校網再確認。所有日期以學校／教育局最終公布為準。</p>
+    <details class="tl-fold"><summary>🔴 七日內截止／新開放 · 點開看詳情</summary>
+    <div class="tl-body">
     <div style="padding:9px 13px;background:#fff7ed;border:1px solid #fdba74;border-radius:10px;margin:8px 0 16px;font-size:13px;line-height:1.7">
       <b>🔴 七日內截止／新開放</b>：聖道迦南 <b>11-30 至 12-06 開放 ✓</b>（今日首日）；莫壽增相傳 11-30 截止 ⚠（<b>先致電</b>）；兆基創意中二／中三相傳 11-30 第一輪截止 ⚠；中華基金春季插班 <b>12-02 截止 ✓</b>；<b>12-03 起教育局學位分配組領表 ✓</b>；羅氏基金 <b>12-04 16:00 截止 ✓</b>；香島中學（九龍）<b>12-07 網填截止 ✓</b>；教育局「中一選校」家長講座 <b>12-07 至 12-14 共五場 ✓</b>（名額狀態先上官方頁看）。<br>
       孩子若<b>已在港讀中一</b>，走「學期中插班」（2027 年 1、2 月入學）；若<b>仍在內地或未參加派位</b>，重點是 <b>12-03 起</b>帶三類證明正副本到教育局領表 ✓，另有 <b>11 月中旬起</b>可登記「中一派位電子平台」✓。
-    </div>
+    </div></details>
 
     <h3>一、本週最新開放插班學校清單</h3>
+    <details class="tl-fold"><summary>（A）2026/27 學年下學期插班（2027 年 1／2 月入學）· 12 校</summary>
+    <div class="tl-body">
     <p class="tip" style="margin:2px 0 8px"><b>（A）2026/27 學年下學期插班（2027 年 1 或 2 月入學）</b></p>
     <div style="overflow-x:auto;-webkit-overflow-scrolling:touch">
     <table class="mtable" data-wk-track="1" style="min-width:760px">
@@ -3153,7 +3190,10 @@ INTR_QBANK.forEach(function(q,i){q.a=INTR_SAMPLES[i]||'';});
       </tbody>
     </table>
     </div>
+    </div></details>
 
+    <details class="tl-fold"><summary>（B）2027/28 學年中一入學（2027 年 9 月）· 19 項</summary>
+    <div class="tl-body">
     <p class="tip" style="margin:14px 0 8px"><b>（B）2027/28 學年中一入學（2027 年 9 月）</b></p>
     <div style="overflow-x:auto;-webkit-overflow-scrolling:touch">
     <table class="mtable" data-wk-track="1" style="min-width:700px">
@@ -3181,12 +3221,17 @@ INTR_QBANK.forEach(function(q,i){q.a=INTR_SAMPLES[i]||'';});
       </tbody>
     </table>
     </div>
+    </div></details>
 
+    <details class="tl-fold"><summary>（C）本週已截止·已移除清單（留待下一輪）</summary>
+    <div class="tl-body">
     <p class="tip" style="margin:14px 0 8px"><b>（C）本週已截止，已從上方清單移除（留待下一輪 2027 年 5–7 月或秋季）</b></p>
     <p style="font-size:13.5px;line-height:1.8;margin:0"><b>本週新截止</b>：華仁書院（香港）中一至中四插班 11-16 起網申、<b>11-27 16:00 截止 ✓</b>（<a href="https://web.wahyan.edu.hk/admissions/" target="_blank" rel="noopener">校方頁</a> 11-27 更新，下一輪 1 月／5–6 月）；培僑書院創新課程通道 11-29 ⚠；香港兆基創意中二／中三第一輪 11-30 ⚠（今日，尚未過期，先致電）；香港青年協會李兆基書院 11/06–11/09 ⚠。<br><b>較早截止</b>：香港華人基督教聯會真道書院（中一至中四插班 10/15–11/14，筆試 11-21、面談 11-28；<a href="https://www.logos.edu.hk/index.php/tc?page=6" target="_blank" rel="noopener">校方快訊</a>，<span style="color:#0d9488">✓ 已核實</span>）；東華三院李嘉誠中學（11-13，2027 年 2 月入學 ⚠）；拔萃女書院（11-18）、德望學校（11-13）、福建中學（來源稱 11-21／11-22 不一致，<b>先致電</b>）、宏信書院（11-13）、嘉諾撒聖瑪利書院（11-16）、九龍塘學校（11-06）、拔萃男書院（約 11-15）、優才（楊殷有娣）書院（11-17）。<span style="color:#c2410c">⚠ 除華仁、真道外均為資訊彙整，未逐校核實</span>；下一輪春季／秋季插班通常 2027 年 5–7 月再開，可先備材料。</p>
+    </div></details>
     <div class="src">來源：教育局中學學位分配辦法與家長講座官方頁（12-03 領表、1/4–1/18 自行分配、3-31 正取、7-6 放榜、12/7–14 五場講座）＋校方原頁／PDF（聖道迦南、中華基金、華仁、佛教沈香林、宣基、林裘謀、將軍澳香島、香島中學、羅氏基金、顏寶鈴、聖保羅、真道）＋升學資訊彙整（標 ⚠ 者）｜整理 2026-11-30｜以校方／教育局最終公布為準</div>
 
-    <h3>二、核心申請條件與所需文件</h3>
+    <details class="tl-fold"><summary>二、核心申請條件與所需文件（身份／成績／費用）</summary>
+    <div class="tl-body">
     <div class="gcard">
       <h4 style="margin:2px 0 6px">身份要求</h4>
       <ul style="margin:4px 0 10px;padding-left:22px;font-size:13.5px;line-height:1.8">
@@ -3203,9 +3248,9 @@ INTR_QBANK.forEach(function(q,i){q.a=INTR_SAMPLES[i]||'';});
         <li>小六在學證明或學生紀錄表（聖士提反 2027-01-31 前交，⚠）；已升中者交中一在學證明。佛教沈香林另要證件相及回郵信封，面試通知以電話發出。</li>
         <li>報名費多為 HK$75（中華基金、聖道迦南、兩間香島、羅氏基金皆是），一般不設退還；華仁入學試費亦為 HK$75 且只收現金。直資學費另計：聖保羅 2027/28 中一 HK$44,000、香島中學本地中一 2026 年度 HK$6,130（27/28 待批）。</li>
       </ul>
-    </div>
-    <details class="gcard fold">
-      <summary style="cursor:pointer;font-weight:700">📁 Portfolio 建議（點開／收起 · 8–12 頁為宜）</summary>
+    </div></details>
+    <details class="tl-fold"><summary>📁 Portfolio 建議（點開／收起 · 8–12 頁為宜）</summary>
+    <div class="tl-body">
       <ol style="margin:8px 0 4px;padding-left:22px;font-size:13.5px;line-height:1.8">
         <li><b>封面</b>：姓名、現校、申請年級、聯絡電話；目錄一頁。</li>
         <li><b>個人簡介</b>：中、英各半頁，寫學習特長、課外活動重心、轉校原因與適應準備。</li>
@@ -3214,9 +3259,10 @@ INTR_QBANK.forEach(function(q,i){q.a=INTR_SAMPLES[i]||'';});
         <li><b>佐證</b>：推薦信（班主任或校長）、課程證書、作品照片各一至兩份；聖公會林裘謀中學 11-28 已上載面試樣本題目，可對照準備。</li>
         <li><b>格式</b>：A4、單面、清晰掃描、檔名統一「姓名_文件類型」，避免不同學校版本混用。</li>
       </ol>
-    </details>
+    </div></details>
 
-    <h3>三、重要時間節點與行動清單</h3>
+    <details class="tl-fold"><summary>三、重要時間節點與行動清單（11-30 至 12-29）</summary>
+    <div class="tl-body">
     <div style="overflow-x:auto;-webkit-overflow-scrolling:touch">
     <table class="mtable" style="min-width:560px">
       <thead><tr><th style="width:130px">日期</th><th>必須完成事項</th></tr></thead>
@@ -3233,16 +3279,16 @@ INTR_QBANK.forEach(function(q,i){q.a=INTR_SAMPLES[i]||'';});
         <tr><td>12-24 – 12-29</td><td>顏寶鈴 27/28 中一網申 12-24 截止 ✓；聖道迦南春季插班筆試 12-29 上午 ✓。</td></tr>
       </tbody>
     </table>
-    </div>
-    <div class="gcard">
-      <h4 style="margin:2px 0 6px">備考建議</h4>
+    </div></details>
+    <details class="tl-fold"><summary>備考建議（筆試／面試／下一階段）</summary>
+    <div class="tl-body">
       <ul style="margin:4px 0 4px;padding-left:22px;font-size:13.5px;line-height:1.8">
         <li>筆試以中、英、數三科為主，範圍貼近小六程度：中文重閱讀理解與短文寫作，英文重語法、閱讀與短答，數學重計算與應用題。已核實的三場：中華基金 12-11、華仁 12-16（中四另考科學 12-17，本輪已截止可作下輪參考）、聖道迦南 12-29，可作同一輪訓練目標。</li>
         <li>面試多為個人面談加家長陪同（將軍澳香島 27/28 中一輪明文要求父或母陪同，面試 2027-01-09；羅氏基金有一試、二試及家長面試三輪；佛教沈香林 3/6 面試），準備中英文自我介紹、轉校原因、課外活動具體事例各一分鐘版本。聖公會林裘謀中學已公開面試樣本題目，可直接練。</li>
         <li>若孩子仍在原校就讀，維持正常上課與成績紀錄，插班結果未定前不要辦理退學。</li>
       </ul>
       <p style="font-size:13px;margin:8px 0 0"><b>下一階段（12 月中至 2027 年 2 月）</b>：12-14 中華基金 27/28 中一截止 ✓、12-24 顏寶鈴截止 ✓、12-29 聖道迦南筆試 ✓、2027-01-04 至 01-18 官津自行分配學位遞交 ✓（宣基、佛教沈香林另有校方表格）、01-09 將軍澳香島面試 ✓、01-16 華仁筆試 ✓、01-16 香島中學一試 ✓、02-27 聖保羅面試（校方 PDF ✓）。</p>
-    </div>
+    </div></details>
     <div class="nextstep" id="admissionWeeklyNext">
       <h4>看完本週清單：下一步去哪</h4>
       <div class="ns-btns">
@@ -3252,13 +3298,14 @@ INTR_QBANK.forEach(function(q,i){q.a=INTR_SAMPLES[i]||'';});
       </div>
     </div>
   </div>
+  </details>
 
-  <div class="gsec">
-      <h2>申請時間線（以 2027.9 入中一為例）</h2>
+  <details class="tl-fold tl-gsec">
+    <summary>🎓 申請時間線：中學插班（2027.9 入中一）</summary>
+    <div class="tl-body">
       <p class="tip">適用以 9 月入學為主批、1 月春季為備選。具體日期以教育局及各校官網當年公告為準。<b>兩張表看完後，最下面有「三步定位」</b>——按孩子學段與身份到手時間，找到你這個月該做的那一行。</p>
 
-      <h3>🎓 中學插班（以 2027.9 入中一為例）</h3>
-      <table class="mtable">
+      <div class="scroll-x ui-table-scroll"><table class="mtable">
         <thead><tr><th style="width:90px">階段</th><th style="width:140px">時間</th><th>動作</th></tr></thead>
         <tbody>
           <tr><td>備戰期</td><td>2026.10–12</td><td>確認簽證/身份進度；收集成績單（蓋章）＋繁體/英文翻譯；定 6–8 所衝穩保選校單；語言起步（英文/繁體/粵語聽力）</td></tr>
@@ -3268,17 +3315,19 @@ INTR_QBANK.forEach(function(q,i){q.a=INTR_SAMPLES[i]||'';});
           <tr><td>叩門衝刺</td><td>2027.7–8</td><td>跟進棄位空缺（7 月中下旬最多）；帶全套材料到校務處即場筆面試；收 Offer 後 <b>3–7 天內繳留位費</b></td></tr>
           <tr><td>入學</td><td>2027.9</td><td>辦內地學籍轉出；校服書單；參加新來港學童適應/啟動課程</td></tr>
         </tbody>
-      </table>
+      </table></div>
       <div class="gcard warn">
         <h3>春季插班備選（1 月入學）</h3>
         <p>前一年 <b>10–12 月</b>申請，<b>12 月上旬</b>基本截止，學位約為秋季 30%。⚠️ 本家庭身份 2027.6 到手，<b>2027 年春季批趕不上</b>（申請時無身份）；2028 年春季批可作中途轉校備選。</p>
       </div>
       <div class="src">來源：教育局 2025/2027 中一學位分配辦法（官方）＋區域教育服務處插班安排｜適用 2027/28 學年｜具體以各校官網當年公告為準</div>
     </div>
+  </details>
   <!-- 小學插班時間線（v1.45 曾遷擇校分檔，v1.52 依葉工要求遷回時間線 tab） -->
-  <div class="gsec">
-          <h3>🏫 小學插班時間線（以 2027.9 插小二為例——本家庭適用）</h3>
-      <table class="mtable">
+  <details class="tl-fold tl-gsec">
+    <summary>🏫 小學插班時間線（2027.9 插小二 · 本家庭適用）</summary>
+    <div class="tl-body">
+      <div class="scroll-x ui-table-scroll"><table class="mtable">
         <thead><tr><th style="width:90px">階段</th><th style="width:140px">時間</th><th>動作</th></tr></thead>
         <tbody>
           <tr><td>備戰期</td><td>2026.10–2027.2</td><td>收集成績單（蓋章）＋繁體/英文翻譯；定 6–8 所北區小學選校單（校網 <b>80 = 上水跨境最優</b>）；低小插班看重<b>聽說與識字</b>，英文起步以牛津樹繪本＋日常聽說為主</td></tr>
@@ -3287,7 +3336,7 @@ INTR_QBANK.forEach(function(q,i){q.a=INTR_SAMPLES[i]||'';});
           <tr><td>確認學位</td><td>2027.7–8</td><td>跟進各校空缺答覆；收 Offer 後 <b>3–7 天內繳留位費</b>；⚠️ 校巴/保姆車正期申請 <b>5–6 月</b>，7–8 月只能問補位</td></tr>
           <tr><td>入學</td><td>2027.9</td><td>辦內地學籍轉出；校服書單；跨境生出席首日安排（校巴線路/集合點 8 月底與營辦商確認）</td></tr>
         </tbody>
-      </table>
+      </table></div>
       <div class="gcard warn">
         <h3>小學插班與中學的兩個關鍵區別</h3>
         <p>① <b>沒有統一派位</b>：中學插班還能蹭中一派位放榜後的叩門潮，小學插班全靠<b>逐校直接申請</b>，3–5 月就要動手，不能等 7 月；② <b>呈分試暫不相關</b>：呈分試影響中一派位，P5–P6 才關鍵——低小（P1–P3）插班主要看面談表現＋學位空缺，難度低於中學插班，但熱門校網（80）學位也緊張。</p>
@@ -3312,30 +3361,31 @@ INTR_QBANK.forEach(function(q,i){q.a=INTR_SAMPLES[i]||'';});
     </div>
 
   <!-- ===== v2.75 教育局官方頁拆解：2027 年 9 月入中一 ===== -->
-  <div class="gsec" id="sspaOfficial">
-    <h2>教育局官方拆解：2027 年 9 月入中一（2025/2027 中一學位分配）</h2>
+  <details class="tl-fold tl-gsec" id="sspaOfficial">
+    <summary>教育局官方拆解：2027 年 9 月入中一（A／B／C）</summary>
+    <div class="tl-body">
     <p class="tip" style="margin:6px 0 10px">這一節只整理<a href="https://www.edb.gov.hk/tc/edu-system/primary-secondary/spa-systems/secondary-spa/general-info/index.html" target="_blank" rel="noopener">教育局「中學學位分配辦法內容」官方頁</a>，<b>日期和資格全部有官方出處</b>，整理於 2026-11-29。孩子若在內地／新來港，或就讀的小學<b>不參加派位</b>，看 <b>B 類</b>；已在<b>參加派位</b>小學讀六年級，看 <b>A 類</b>。最終以教育局公布為準。</p>
 
-    <details class="gcard fold" open>
-      <summary>① 先分清 A／B：孩子走哪一條？</summary>
+    <details class="tl-fold"><summary>① 先分清 A／B：孩子走哪一條？</summary>
+    <div class="tl-body">
       <div style="font-size:13.5px;line-height:1.85;margin-top:8px">
         <p style="margin:0 0 6px"><b>A 類 — 適用於參加中學學位分配辦法的學生</b>：即在<b>參加派位小學</b>就讀的六年級學生。可走自行分配學位（2027-01-04 至 01-18）及統一派位。</p>
         <p style="margin:0"><b>B 類 — 適用於不參加中學學位分配辦法的學生</b>：包括<b>新來港兒童</b>，以及在<b>不參加派位小學</b>就讀的六年級學生。要自己向教育局學位分配組領表／申請，或向直資中學直接申請。</p>
       </div>
-    </details>
+    </div></details>
 
-    <details class="gcard fold">
-      <summary>A 類（參加派位）· 官方頁要點</summary>
+    <details class="tl-fold"><summary>A 類（參加派位）· 官方頁要點</summary>
+    <div class="tl-body">
       <div style="font-size:13.5px;line-height:1.85;margin-top:8px">
         <p style="margin:0 0 6px">• 官立、資助、按位津貼中學及<b>參加派位</b>的直資中學：<b>2027 年 1 月 4 日至 1 月 18 日</b>申請自行分配學位。</p>
         <p style="margin:0 0 6px">• 不參加派位的直資中學：申請日期<b>由學校自行訂定</b>，向學校查詢或看學校網頁；官方另設<a href="https://www.edb.gov.hk/attachment/tc/edu-system/primary-secondary/spa-systems/secondary-spa/general-info/NDSS_List_SSPA2027.pdf" target="_blank" rel="noopener">不參加 2025/2027 年度中學學位分配的直資中學名單</a>。</p>
         <p style="margin:0 0 6px">• <b>2027 年 3 月 31 日</b>：參加派位中學以書面（信件／電郵）及電話通知自行分配學位正取學生家長。</p>
         <p style="margin:0">• 官方配套：<a href="https://www.edb.gov.hk/attachment/tc/edu-system/primary-secondary/spa-systems/secondary-spa/general-info/SSPA_2027_leaflet_TC.pdf" target="_blank" rel="noopener">簡介單張</a>、<a href="https://www.edb.gov.hk/tc/edu-system/primary-secondary/spa-systems/secondary-spa/general-info/FAQs.html" target="_blank" rel="noopener">常見問題</a>、<a href="https://www.edb.gov.hk/attachment/tc/edu-system/primary-secondary/spa-systems/secondary-spa/general-info/PPT_SSPA2027_TC.pdf" target="_blank" rel="noopener">簡報（2026 年 9 月）</a>；「中一選校」家長講座在 <b>2026 年 12 月</b>（只有中文版，<a href="https://www.edb.gov.hk/tc/student-parents/events-services/parents-talks/index.html" target="_blank" rel="noopener">講座詳情</a>）。</p>
       </div>
-    </details>
+    </div></details>
 
-    <details class="gcard fold" open>
-      <summary>B 類（不參加派位）· 三條申請途徑（重點）</summary>
+    <details class="tl-fold"><summary>B 類（不參加派位）· 三條申請途徑（重點）</summary>
+    <div class="tl-body">
       <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:8px">
         <table class="mtable" style="min-width:660px">
           <thead><tr><th style="width:170px">途徑</th><th>官方要求與日期</th></tr></thead>
@@ -3354,20 +3404,20 @@ INTR_QBANK.forEach(function(q,i){q.a=INTR_SAMPLES[i]||'';});
           </tbody>
         </table>
       </div>
-    </details>
+    </div></details>
 
-    <details class="gcard fold" open>
-      <summary>C · 中一入學申請電子化（2026 年 11 月中旬起）</summary>
+    <details class="tl-fold"><summary>C · 中一入學申請電子化（2026 年 11 月中旬起）</summary>
+    <div class="tl-body">
       <div style="font-size:13.5px;line-height:1.85;margin-top:8px">
         <p style="margin:0 0 6px">• <b>2026 年 11 月中旬起</b>可登記及登入「中一派位電子平台」。已用<b>智方便+</b>登記綁定帳戶的家長，可透過平台遞交<b>自行分配學位、統一派位及跨網派位（如適用）</b>的申請。</p>
         <p style="margin:0 0 6px">• <b>啟動碼及查詢</b>：向子女就讀小學（適用於參加派位學生）或教育局學位分配組（適用於非參加派位學生）聯絡。</p>
         <p style="margin:0 0 6px">• 家長桌面：<a href="https://esspa.edb.gov.hk" target="_blank" rel="noopener">https://esspa.edb.gov.hk</a>（平台家長指南、常見問題）；學校桌面：<a href="https://esspa.edb.gov.hk/school" target="_blank" rel="noopener">https://esspa.edb.gov.hk/school</a>。</p>
         <p style="margin:0">• 官方另有「中一派位電子平台」及良好工作常規<b>小學／中學簡介會簡報</b>（只有中文版），可在官方頁下載。</p>
       </div>
-    </details>
+    </div></details>
 
-    <div class="gcard" style="margin-top:10px">
-      <b>把官方日期串成一條線</b>
+    <details class="tl-fold"><summary>把官方日期串成一條線（A／B／C 官方日期一覽）</summary>
+    <div class="tl-body">
       <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:6px">
         <table class="mtable" style="min-width:600px">
           <thead><tr><th style="width:130px">時間</th><th>做什麼</th></tr></thead>
@@ -3380,12 +3430,14 @@ INTR_QBANK.forEach(function(q,i){q.a=INTR_SAMPLES[i]||'';});
             <tr><td>2027-07-06／7 月底／8 月中</td><td>三批申請結果公布；其餘個別通知</td></tr>
           </tbody>
         </table>
-      </div>
+    </div></details>
     </div>
     <div class="src">來源：<a href="https://www.edb.gov.hk/tc/edu-system/primary-secondary/spa-systems/secondary-spa/general-info/index.html" target="_blank" rel="noopener">教育局「中學學位分配辦法內容」官方頁</a>（2027 年 9 月入讀中一，A／B／C 三部分）＋葉工提供的官方頁手機截圖｜整理 2026-11-29｜<span style="color:#0d9488">✓ 已核實（教育局官方）</span>｜日期、資格與文件以教育局最終公布為準；本站不代辦申請。</div>
   </div>
+  </details>
 
   </div>
+  </details>
 </div>
 
   <!-- 擇校分檔 -->
@@ -3830,7 +3882,7 @@ INTR_QBANK.forEach(function(q,i){q.a=INTR_SAMPLES[i]||'';});
       <h2>材料清單（按身份類型準備）</h2>
       <p class="tip">⚠️ 簡體成績單<b>無蓋章、無翻譯</b> → 初審直接刷；簽證未到手就遞官津申請 → 不受理。下方清單為通用人型，受養人簽證/單程證/永居家庭共性相同，細節以學校與入境處要求為準。</p>
       <h3>一、必備（缺一不可）</h3>
-      <table class="mtable">
+      <div class="scroll-x ui-table-scroll"><table class="mtable">
         <thead><tr><th style="width:90px">類別</th><th>材料</th></tr></thead>
         <tbody>
           <tr><td>身份類</td><td>孩子港澳通行證＋受養人簽證/香港身份證、出生證明（內地出生需公證/翻譯）、父母證件、親子關係證明</td></tr>
@@ -3838,7 +3890,7 @@ INTR_QBANK.forEach(function(q,i){q.a=INTR_SAMPLES[i]||'';});
           <tr><td>健康類</td><td>疫苗接種記錄（提前核對是否補針，備翻譯本）</td></tr>
           <tr><td>住址類</td><td>香港租約/水電單（官津派位與校網、叩門優先序都看住址）</td></tr>
         </tbody>
-      </table>
+      </table></div>
       <h3>二、加分材料</h3>
       <p>獎狀證書 5–8 項、作品集、孩子中英文自我介紹文書、叩門信（一頁紙，寫具體優勢與擇校理由）、英語證書（KET/PET 等）。</p>
       <div class="gcard warn">
@@ -3862,16 +3914,16 @@ INTR_QBANK.forEach(function(q,i){q.a=INTR_SAMPLES[i]||'';});
         <p>① <b>先定級，再排課</b>——不給級別就給不出排期；② <b>按可用小時數配教材</b>——先算總賬（剩餘週數 × 每週小時＝總預算），超預算一律砍；③ <b>能力線在應試線之前，但應試線絕不省</b>——裸考去叩門是最常見的浪費機會方式。</p>
       </div>
       <h3>定級三連測（約 40 分鐘，一次搞定）</h3>
-      <table class="mtable">
+      <div class="scroll-x ui-table-scroll"><table class="mtable">
         <thead><tr><th style="width:90px">步驟</th><th>做法</th></tr></thead>
         <tbody>
           <tr><td>閱讀定級<br>15 分鐘</td><td>從 Reading Explorer 目標級抽 1 篇正文讀 8 分鐘，用中文口述：講什麼、作者想說什麼、哪句最關鍵。<b>能說出結構與主旨→該級合適；只能複述細節→降一級。</b></td></tr>
           <tr><td>寫作定級<br>20 分鐘</td><td>中性題目（例：*Should students have mobile phones at school?*）限時 20 分鐘、不查詞典。看：句子對不對（主謂一致/時態）→不對從 Foundations 起；有無主題句和支撐→沒有從 Level 1 起；段落銜接→有可直接進 Level 2。</td></tr>
           <tr><td>口語抽樣<br>5 分鐘</td><td>問三題（介紹自己/週末做什麼/為何想來港讀書）錄音，看能否連續講 60 秒不長時間卡頓。</td></tr>
         </tbody>
-      </table>
+      </table></div>
       <h3>學習優先級（P0/P1/P2）</h3>
-      <table class="mtable">
+      <div class="scroll-x ui-table-scroll"><table class="mtable">
         <thead><tr><th style="width:60px">優先</th><th style="width:90px">項目</th><th>目標與動作</th></tr></thead>
         <tbody>
           <tr><td>P0</td><td>英文</td><td>決定走英中還是中文中學過渡。先定級；每日 30–45 分鐘分級閱讀；每週 2 篇寫作；學科詞彙表；量化錨點用 KET/PET（PET 通過約對應 Band 1 英中底線，<b>坊間說法，非官方標準</b>）。</td></tr>
@@ -3880,7 +3932,7 @@ INTR_QBANK.forEach(function(q,i){q.a=INTR_SAMPLES[i]||'';});
           <tr><td>P2</td><td>數學</td><td>短板在語言不在難度。英文題幹拆解＋香港術語/單位（術語表見練習→數學）。</td></tr>
           <tr><td>P2</td><td>面試</td><td>提前 3–6 個月啟動。1 分鐘中英自我介紹、常見問題庫（為何來港/為何選本校/如何適應）、每月 1 次模擬面試。</td></tr>
         </tbody>
-      </table>
+      </table></div>
       <div class="gcard">
         <h3>8 個月壓縮排期（示例：2026.11 → 2027.7.6 叩門）</h3>
         <p>變量：每週 5–8 小時、目標穩妥英中檔。總預算約 36 週 × 6.5 小時 ≈ <b>230 小時</b>（估算）。能力線（80%）＝閱讀精讀＋寫作＋泛讀；應試線（20%）＝題型＋面試＋數學英文術語。每月驗收指標：11 月出定級表、12 月能寫 8–10 句連貫段落、1 月 100–120 詞有主題句、3 月 150 詞結構化短文、6 月材料 8 樣齊＋3 校信封好、7.6–7.9 叩門實戰。</p>
@@ -4225,7 +4277,7 @@ INTR_QBANK.forEach(function(q,i){q.a=INTR_SAMPLES[i]||'';});
       <span class="x" id="licClose">×</span>
       <h2>🔑 解鎖練習額度</h2>
       <p class="lic-sub" id="licSub">本站每類練習可先試 1 套，用完後輸入授權碼或加微信開通。</p>
-      <table class="lic-tbl"><thead><tr><th>練習模塊</th><th>額度狀態</th></tr></thead><tbody id="licTbody"></tbody></table>
+      <div class="scroll-x ui-table-scroll"><table class="lic-tbl"><thead><tr><th>練習模塊</th><th>額度狀態</th></tr></thead><tbody id="licTbody"></tbody></table></div>
       <div class="lic-in">
         <input id="licCode" type="text" placeholder="HKSS-20261231-XXXXXXXX" autocomplete="off" spellcheck="false" aria-label="授權碼">
         <button class="btn" type="button" id="licGo">啟用</button>
@@ -58095,7 +58147,7 @@ window.__pfTest={add:pfAddFiles,render:pfRender,all:pfAll,open:pfOpen,get:pfGetR
 
 // ---- 進度匯出 / 匯入 ----
 document.getElementById('exportBtn').onclick=()=>{
-  const data={pProg,vProg,hProg,mProg,poemDone,mapChk:window.__mapTest?window.__mapTest.get():{},lwteProg:window.__lwteTest?window.__lwteTest.get():{},readFocus:window.__readFocusTest?window.__readFocusTest.get():{},rdArt:window.__rdArtTest?window.__rdArtTest.exportData():{},mCustom:window.__mCustomTest?window.__mCustomTest.exportData():{sets:[]},myWords:window.__myWordsTest?window.__myWordsTest.exportData().words:[],ziWords:window.__ziTest?window.__ziTest.exportData().words:[],lwteWordProg:window.__lwtePackTest?window.__lwtePackTest.prog:{},drillProg:drProg(),drillBest:drBest(),sched:schGet(),wrong:wrongAll(),track:window.__trackTest?window.__trackTest.exportData():null,ver:'hkk_v2.75',exported:new Date().toISOString().slice(0,10)};
+  const data={pProg,vProg,hProg,mProg,poemDone,mapChk:window.__mapTest?window.__mapTest.get():{},lwteProg:window.__lwteTest?window.__lwteTest.get():{},readFocus:window.__readFocusTest?window.__readFocusTest.get():{},rdArt:window.__rdArtTest?window.__rdArtTest.exportData():{},mCustom:window.__mCustomTest?window.__mCustomTest.exportData():{sets:[]},myWords:window.__myWordsTest?window.__myWordsTest.exportData().words:[],ziWords:window.__ziTest?window.__ziTest.exportData().words:[],lwteWordProg:window.__lwtePackTest?window.__lwtePackTest.prog:{},drillProg:drProg(),drillBest:drBest(),sched:schGet(),wrong:wrongAll(),track:window.__trackTest?window.__trackTest.exportData():null,ver:'hkk_v2.76',exported:new Date().toISOString().slice(0,10)};
   const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hkk_progress.json';a.click();URL.revokeObjectURL(a.href);
 };
@@ -62898,5 +62950,60 @@ authBoot();
 })();
 </script>
 
+<button id="uiGoTop" type="button" aria-label="回到頂部" title="回到頂部">↑</button>
+<!-- v2.76 手機界面微調：橫滑提示／頁簽自動滾入／子導航吸頂收起／回到頂部 -->
+<script>
+(function(){
+  var isMobile=function(){return window.matchMedia&&window.matchMedia('(max-width:640px)').matches;};
+  function bars(){return document.querySelectorAll('nav,.subnav');}
+  function visible(el){return el.getClientRects().length>0;}
+  function refreshHints(){
+    var mob=isMobile();
+    bars().forEach(function(el){
+      if(!mob||!visible(el)){el.classList.remove('can-scroll','at-end');return;}
+      var over=el.scrollWidth>el.clientWidth+4;
+      el.classList.toggle('can-scroll',over);
+      el.classList.toggle('at-end',over&&el.scrollLeft+el.clientWidth>=el.scrollWidth-4);
+    });
+  }
+  function ensureVisible(btn){
+    if(!btn||!isMobile())return;
+    try{
+      var box=btn.parentElement;
+      if(!box||box.scrollWidth<=box.clientWidth+4)return;
+      var br=btn.getBoundingClientRect(),pr=box.getBoundingClientRect();
+      var left=box.scrollLeft+(br.left+br.width/2)-(pr.left+pr.width/2);
+      left=Math.max(0,Math.min(left,box.scrollWidth-box.clientWidth));
+      if(Math.abs(box.scrollLeft-left)>2)box.scrollTo({left:left,behavior:'smooth'});
+    }catch(e){}
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target&&e.target.closest?e.target.closest('nav button,.subnav button'):null;
+    if(b)ensureVisible(b);
+  });
+  bars().forEach(function(el){el.addEventListener('scroll',refreshHints,{passive:true});});
+  var lastY=window.scrollY||0;
+  window.addEventListener('scroll',function(){
+    var y=window.scrollY||0;
+    refreshHints();
+    var top=document.getElementById('uiGoTop');
+    if(top)top.classList.toggle('show',y>420);
+    if(isMobile()){
+      var down=y>lastY+4,up=y<lastY-4;
+      document.querySelectorAll('.subnav').forEach(function(el){
+        if(!el.classList.contains('can-scroll')||!visible(el))return;
+        try{if(window.getComputedStyle(el).position!=='sticky')return;}catch(e){return;}
+        if(down&&y>170)el.classList.add('slid-up');
+        else if(up)el.classList.remove('slid-up');
+      });
+    }
+    lastY=y;
+  },{passive:true});
+  window.addEventListener('resize',refreshHints);
+  var btn=document.getElementById('uiGoTop');
+  if(btn)btn.onclick=function(){window.scrollTo({top:0,behavior:'smooth'});};
+  setTimeout(refreshHints,300);
+})();
+</script>
 </body>
 </html>
