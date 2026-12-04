@@ -1490,7 +1490,7 @@ header p{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-ori
   <div class="authFoot">
     <span class="terms" onclick="alert('賬號僅保存在本瀏覽器（不上傳服務器），用於區分不同孩子的學習進度；請勿使用重要密碼。')">使用條款</span><br>
     數據保存在本設備瀏覽器，不上傳 · 換設備需重新註冊<br>
-    © 叶工 SteveHKSZ · 公開版 v2.77
+    © 叶工 SteveHKSZ · 公開版 v2.78
   </div>
 </div>
 <header>
@@ -54554,6 +54554,10 @@ function showMain(m){
   document.getElementById('practiceView').style.display = m==='practice'?'block':'none';
   document.getElementById('progressView').style.display = m==='progress'?'block':'none';
   document.getElementById('funView').style.display = m==='fun'?'block':'none';
+  // v2.78 修：以下子視圖在 planView／practiceView 容器外，主 tab 切換必須手動顯隱
+  var _detP={papers:'papersView',inview:'inView'},_dk;
+  for(_dk in _detP){var _de=document.getElementById(_detP[_dk]); if(_de)_de.style.display=(m==='practice'&&curPractice===_dk)?'block':'none';}
+  ['schools','docs','study','policy','faq'].forEach(function(t){var e=document.getElementById(t+'View'); if(e)e.style.display=(m==='plan'&&curPlan===t)?'block':'none';});
   document.getElementById('guideSub').style.display = m==='guide'?'flex':'none';
   document.getElementById('planSub').style.display = m==='plan'?'flex':'none';
   document.getElementById('practiceSub').style.display = m==='practice'?'flex':'none';
