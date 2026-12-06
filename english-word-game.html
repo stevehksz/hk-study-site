@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--
+  嵌入插口预留（给 22 香港插班 / 01 插班网站 v2.75+，funView 悠閒页）
+  方案：iframe 独立文件，不内联本文件的 script —— 宿主已有 function go()，与游戏 go() 同名，内联必冲突。
+  接入 4 步：
+  1. 把本文件另存一份到宿主同目录，例如 english-word-game.html（跟 index.html 同级）。
+  2. 搜到 <button data-fg="wdl">🔤 單詞猜猜樂</button>，在它后面加：
+       <button data-fg="wordquest">🗡️ 單詞勇者</button>
+  3. 搜到 <div class="gsec" id="wdlCard" style="display:none">，在它前面加：
+       <div id="wordquestGame" style="display:none">
+         <iframe src="english-word-game.html?embed=1" style="width:100%;height:860px;border:0;border-radius:12px;background:#151130"></iframe>
+       </div>
+  4. 在 showFunGame() 的 views 对象里，把 wdl:document.getElementById('wdlCard') 改成：
+       wdl:document.getElementById('wdlCard'),wordquest:document.getElementById('wordquestGame')
+  （可选）宿主 go() 深链加分支：a[0]==='fun' → click('nav button[data-tab="fun"]'); showFunGame(a[1]||'wordquest')
+  编程控制（同源）：iframe.contentWindow.EnglishWordGame.go('p6')；或 postMessage({type:'ewg:go',mode:'p6'},'*')。
+  存档：localStorage key = wordQuestSave_v1，与宿主 hkk_* 完全隔离；游戏进度独立，不互通。
+  游戏支持 ?embed=1 或被 iframe 载入时自动切换紧凑布局。
+-->
+<title>单词勇者 · Word Quest</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#0d0b1a;--bg2:#191536;--card:rgba(255,255,255,.055);--line:rgba(160,140,255,.2);
+  --txt:#eeeaff;--sub:#a9a2c8;--purple:#8b6cff;--gold:#ffc45c;--red:#ff5470;--green:#4ade80;--blue:#5cc8ff;
+  --shadow:0 12px 40px rgba(0,0,0,.45);
+}
+html,body{height:100%;overflow:hidden}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+  background:radial-gradient(1000px 700px at 80% -10%,#3a2a7a55,transparent 60%),
+             radial-gradient(800px 600px at 0% 100%,#1c5a7a44,transparent 60%),
+             linear-gradient(160deg,var(--bg),var(--bg2));
+  color:var(--txt);user-select:none;
+}
+#app{max-width:560px;margin:0 auto;height:100%;display:flex;flex-direction:column;position:relative;padding:10px 14px 14px}
+body.embed #app{max-width:none;padding:6px 8px 8px}
+body.embed .maptitle{padding-top:2px}
+body.embed .maptitle h1{font-size:17px}
+/* ---------- HUD ---------- */
+.hud{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;backdrop-filter:blur(10px);flex-shrink:0}
+.avatar{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#6d5cff,#a06cff);display:grid;place-items:center;flex-shrink:0;box-shadow:0 0 18px #8b6cff66}
+.avatar svg{width:26px;height:26px}
+.pinfo{flex:1;min-width:0}
+.namerow{display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:5px}
+.lvtag{font-size:11px;color:var(--gold);border:1px solid #ffc45c66;border-radius:20px;padding:1px 7px}
+.bar{position:relative;height:9px;border-radius:20px;background:#ffffff14;overflow:hidden;margin-bottom:4px}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:20px;transition:width .45s cubic-bezier(.4,0,.2,1)}
+.bar span{position:absolute;right:6px;top:-2px;font-size:9px;line-height:12px;color:#fff9;text-shadow:0 1px 2px #0009}
+.hpbar i{background:linear-gradient(90deg,#ff3b5c,#ff7a8f);box-shadow:0 0 10px #ff547088}
+.expbar i{background:linear-gradient(90deg,#5cc8ff,#8b6cff);box-shadow:0 0 10px #8b6cff88}
+.hudright{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0}
+.gold{display:flex;align-items:center;gap:5px;font-size:13px;color:var(--gold);font-weight:700}
+.coin{width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#e6a323);box-shadow:0 0 8px #ffc45c77}
+.iconbtns{display:flex;gap:5px}
+.ibtn{font-size:10px;color:var(--sub);background:#ffffff0d;border:1px solid var(--line);border-radius:8px;padding:4px 7px;cursor:pointer}
+.ibtn:active{transform:scale(.94)}
+/* ---------- Views ---------- */
+.view{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.hidden{display:none!important}
+/* ---------- Map ---------- */
+.maptitle{text-align:center;padding:14px 0 8px;flex-shrink:0}
+.maptitle h1{font-size:22px;letter-spacing:2px;background:linear-gradient(90deg,#c9b8ff,#fff,#8fd8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.maptitle p{font-size:11px;color:var(--sub);margin-top:4px}
+.maplist{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:4px 2px 10px}
+.modetabs{display:flex;gap:6px;padding:0 2px 8px;flex-shrink:0}
+.modebtn{flex:1;background:#ffffff0a;border:1px solid var(--line);border-radius:11px;padding:8px 2px;color:var(--sub);font-size:11px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.modebtn.on{background:#8b6cff2b;border-color:#8b6cff88;color:#d6c8ff;font-weight:700}
+.p6head{font-size:12px;color:var(--sub);line-height:1.7;padding:2px 4px 4px}
+.p6head b{color:var(--gold)}
+.p6grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;padding:2px}
+.p6card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 10px;cursor:pointer;text-align:center;transition:.18s;overflow:hidden}
+.p6card:active{transform:scale(.96)}
+.p6card:hover{border-color:var(--purple)}
+.p6card .em{font-size:34px;line-height:1.1;display:block;margin-bottom:6px}
+.p6card .nm{font-size:14px;font-weight:800;color:var(--txt)}
+.p6card .en{font-size:9px;color:var(--sub);letter-spacing:.5px;margin-top:2px}
+.p6card .ct{font-size:10px;color:var(--blue);margin-top:7px}
+.p6card .done{position:absolute;top:6px;right:6px;font-size:9px;background:#4ade8033;color:var(--green);border-radius:20px;padding:1px 6px}
+.p6card.locked{opacity:.45;cursor:not-allowed}
+.modeinfo{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;text-align:center}
+.modeinfo h3{font-size:18px;margin-bottom:8px;color:var(--gold)}
+.modeinfo p{font-size:12px;color:var(--sub);line-height:1.9;margin-bottom:14px}
+.modeinfo .best{font-size:12px;color:var(--blue);margin-bottom:14px}
+.chalhead{display:flex;align-items:center;justify-content:space-between;padding:8px 4px;flex-shrink:0}
+.chalhead span:nth-child(2){font-size:14px;font-weight:700}
+.chalhead .stat{font-size:16px;color:var(--gold);font-weight:800}
+.chalbody{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;padding:2px}
+.chalq{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center;margin-bottom:12px}
+.chalprompt{font-size:27px;font-weight:800;margin-bottom:4px;word-break:break-word}
+.chalprompt.cn{font-size:22px}
+.chalhint{font-size:11px;color:var(--sub)}
+.letterbox{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:14px 0}
+.letter{width:40px;height:44px;border-radius:10px;background:#8b6cff22;border:1px solid #8b6cff66;color:var(--txt);font-size:20px;font-weight:800;cursor:pointer;font-family:inherit}
+.letter:active{transform:scale(.92)}
+.letter.used{opacity:.22;pointer-events:none}
+.ansbox{min-height:48px;border-bottom:2px dashed #8b6cff66;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;padding:6px;font-size:22px;font-weight:800;letter-spacing:2px}
+.ansbox span{cursor:pointer;color:var(--gold)}
+.chalfoot{display:flex;gap:8px;margin-top:auto;padding-top:10px}
+.lvcard{position:relative;display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;cursor:pointer;transition:.2s;overflow:hidden;flex-shrink:0}
+.lvcard:active{transform:scale(.98)}
+.lvcard:not(.locked):hover{border-color:#8b6cff88;box-shadow:0 0 24px #8b6cff22}
+.lvcard.locked{opacity:.45;cursor:not-allowed;filter:grayscale(.6)}
+.lvcard.cleared{border-color:#4ade8066}
+.lvbadge{width:56px;height:56px;border-radius:15px;display:grid;place-items:center;flex-shrink:0;position:relative}
+.lvbadge svg{width:40px;height:40px}
+.lvinfo{flex:1;min-width:0}
+.lvinfo h3{font-size:15px;line-height:1.35;margin-bottom:4px}
+.lvinfo p{font-size:11px;color:var(--sub);line-height:1.5}
+.lvtag2{display:inline-block;font-size:10px;padding:2px 7px;border-radius:20px;margin-top:6px}
+.tag-done{background:#4ade8022;color:var(--green)}
+.tag-open{background:#8b6cff22;color:#b9a6ff}
+.tag-lock{background:#ffffff12;color:var(--sub)}
+.lvarrow{color:var(--sub);font-size:18px;flex-shrink:0}
+.mapfoot{text-align:center;font-size:10px;color:#6d6789;padding:6px 0;flex-shrink:0;line-height:1.9}
+.linkbtn{background:none;border:none;color:#a98bff;font-size:11px;cursor:pointer;padding:0 4px;font-family:inherit;text-decoration:underline;text-underline-offset:3px}
+.field{margin-bottom:10px}
+.field label{display:block;font-size:11px;color:var(--sub);margin-bottom:4px}
+.field input,.field textarea{width:100%;background:#ffffff0f;border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--txt);font-size:14px;font-family:inherit;outline:none}
+.field input:focus,.field textarea:focus{border-color:#8b6cff99}
+.field textarea{min-height:110px;resize:vertical;line-height:1.6;font-size:12px}
+.bulkbox{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.bulkbox summary{font-size:12px;color:var(--blue);cursor:pointer;list-style:none}
+.bulkbox summary::-webkit-details-marker{display:none}
+.rowdel{background:#ff547022;border:1px solid #ff547055;color:#ff8fa0;border-radius:8px;font-size:10px;padding:4px 8px;cursor:pointer;flex-shrink:0}
+.bookitem .w{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bookitem .w b{color:var(--gold);font-size:13px}
+.cathead{font-size:12px;color:var(--gold);padding:9px 2px 5px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.cathead span{color:var(--sub);font-size:10px;margin-left:6px}
+/* ---------- Battle ---------- */
+.battle-top{display:flex;justify-content:space-between;align-items:center;padding:6px 4px;flex-shrink:0;min-height:30px}
+.battle-back{background:#ffffff0d;border:1px solid var(--line);border-radius:10px;color:var(--sub);font-size:12px;padding:5px 10px;cursor:pointer;font-family:inherit;flex-shrink:0}
+.battle-back:active{transform:scale(.95)}
+.wave{font-size:12px;color:var(--sub)}
+.combo{font-size:13px;color:var(--gold);font-weight:800;opacity:0;transform:scale(.6);transition:.2s}
+.combo.show{opacity:1;transform:scale(1)}
+.scene{flex-shrink:0;height:210px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:8px}
+.monster-wrap{position:relative;display:flex;flex-direction:column;align-items:center}
+.monster{width:170px;height:150px;display:grid;place-items:center;animation:float 2.6s ease-in-out infinite;filter:drop-shadow(0 14px 18px #0008)}
+.monster svg{width:100%;height:100%}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.monster.hit{animation:shake .32s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-12px) rotate(-5deg)}40%{transform:translateX(10px) rotate(4deg)}60%{transform:translateX(-7px)}80%{transform:translateX(5px)}}
+.monster.die{animation:die .5s forwards}
+@keyframes die{to{opacity:0;transform:scale(.3) translateY(30px);filter:grayscale(1)}}
+.monhp{width:190px;height:12px;border-radius:20px;background:#0008;border:1px solid #ffffff22;position:relative;overflow:hidden;margin-top:2px}
+.monhp i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#ff3b5c,#ff9a6c);transition:width .4s}
+.monhp span{position:absolute;inset:0;text-align:center;font-size:9px;line-height:10px;color:#fff;text-shadow:0 1px 2px #000}
+.monname{font-size:12px;color:#ffb0b8;margin-top:4px;font-weight:700}
+.bossTag{background:#ff547022;color:#ff8fa0;border:1px solid #ff547055;border-radius:20px;padding:1px 8px;font-size:10px;margin-left:6px}
+.hero{position:absolute;left:14px;bottom:10px;width:70px;height:80px;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 8px 10px #0009)}
+.hero svg{width:100%;height:100%}
+.hero.hurt{animation:herohurt .35s ease}
+@keyframes herohurt{0%,100%{transform:translateX(0)}30%{transform:translateX(10px);filter:drop-shadow(0 0 12px #ff5470)}60%{transform:translateX(-6px)}}
+.flynum{position:absolute;font-weight:900;pointer-events:none;animation:fly 1s ease-out forwards;z-index:20;font-size:24px;text-shadow:0 2px 8px #000}
+@keyframes fly{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1;transform:translateY(-12px) scale(1.2)}100%{opacity:0;transform:translateY(-70px) scale(1)}}
+/* question */
+.qpanel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto}
+.qhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-shrink:0}
+.qtype{font-size:11px;color:var(--blue);background:#5cc8ff18;border-radius:20px;padding:3px 9px}
+.replay{font-size:11px;color:var(--purple);background:#8b6cff1f;border:1px solid #8b6cff44;border-radius:20px;padding:3px 10px;cursor:pointer}
+.qprompt{text-align:center;font-size:30px;font-weight:800;letter-spacing:1px;padding:10px 0 14px;line-height:1.25;word-break:break-word;flex-shrink:0}
+.qprompt.cn{font-size:24px}
+.qprompt small{display:block;font-size:12px;color:var(--sub);font-weight:400;margin-top:4px;letter-spacing:0}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{width:100%;text-align:left;background:#ffffff0d;border:1px solid var(--line);border-radius:13px;padding:12px 14px;color:var(--txt);font-size:15px;cursor:pointer;transition:.15s;display:flex;align-items:center;gap:10px}
+.opt:active{transform:scale(.98)}
+.opt .k{width:22px;height:22px;border-radius:7px;background:#ffffff14;display:grid;place-items:center;font-size:11px;color:var(--sub);flex-shrink:0}
+.opt:hover:not(.disabled){border-color:#8b6cff88;background:#8b6cff18}
+.opt.right{background:#4ade8026;border-color:var(--green);color:#b6ffcf}
+.opt.wrong{background:#ff547026;border-color:var(--red);color:#ffb3c0}
+.opt.disabled{pointer-events:none;opacity:.65}
+/* ---------- Modal ---------- */
+#modal{position:absolute;inset:0;background:#05040ccc;backdrop-filter:blur(6px);z-index:60;display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:.25s}
+#modal.on{opacity:1;pointer-events:auto}
+.mbox{width:100%;max-width:400px;background:linear-gradient(160deg,#221d47,#151130);border:1px solid #8b6cff55;border-radius:22px;padding:22px;box-shadow:var(--shadow);transform:translateY(14px);transition:.25s;max-height:85vh;overflow-y:auto}
+#modal.on .mbox{transform:translateY(0)}
+.mbox h2{font-size:20px;text-align:center;margin-bottom:6px}
+.mbox .msub{text-align:center;font-size:12px;color:var(--sub);margin-bottom:16px}
+.wordcard{background:#ffffff0a;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;text-align:center}
+.wordcard .w{font-size:30px;font-weight:800;color:var(--gold)}
+.wordcard .ipa{font-size:13px;color:var(--blue);margin:4px 0 10px}
+.wordcard .cn{font-size:17px;margin-bottom:10px}
+.wordcard .ex{font-size:12px;color:var(--sub);line-height:1.7;font-style:italic}
+.wordcard .excn{font-size:11px;color:#7d7799;margin-top:3px}
+.btn{width:100%;border:none;border-radius:13px;padding:13px;font-size:15px;font-weight:700;cursor:pointer;color:#fff;background:linear-gradient(90deg,#6d5cff,#a06cff);box-shadow:0 8px 22px #8b6cff44}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:#ffffff12;box-shadow:none;color:var(--sub);margin-top:8px}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 18px}
+.stat{background:#ffffff0a;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:19px;color:var(--gold)}
+.stat span{font-size:10px;color:var(--sub)}
+.booklist{max-height:50vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.bookitem{display:flex;justify-content:space-between;background:#ffffff0a;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:13px}
+.bookitem span{color:var(--sub)}
+.bookitem b{color:var(--red);font-size:11px}
+.empty{text-align:center;color:var(--sub);font-size:13px;padding:26px 0}
+.gold{cursor:pointer}
+.memcard{cursor:pointer;user-select:none;min-height:160px;display:flex;flex-direction:column;justify-content:center}
+.memcard .hint{font-size:11px;color:var(--sub);margin-top:12px}
+.memrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.memrow .btn{margin:0;font-size:13px;padding:11px 4px}
+.memrow .btn.yes{background:linear-gradient(90deg,#1f9d68,#4ade80);box-shadow:0 8px 22px #22a06b33}
+.memrow .btn.no{background:#ffffff12;box-shadow:none;color:var(--sub)}
+.shopgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.gift{background:#ffffff0a;border:1px solid var(--line);border-radius:13px;padding:11px 8px;text-align:center}
+.gift.owned{border-color:#4ade8066;background:#4ade8012}
+.gift .ico{font-size:26px;line-height:1.2}
+.gift .nm{font-size:12px;margin:5px 0 2px}
+.gift .ds{font-size:10px;color:var(--sub);min-height:26px;line-height:1.3}
+.gift .pr{font-size:11px;color:var(--gold);margin:5px 0}
+.gift button{width:100%;border:none;border-radius:9px;padding:6px 0;font-size:11px;cursor:pointer;background:linear-gradient(90deg,#6d5cff,#a06cff);color:#fff;font-family:inherit}
+.gift button:disabled{background:#ffffff12;color:#6d6789;cursor:default}
+.giftmine{display:flex;flex-wrap:wrap;gap:6px;min-height:28px;margin-bottom:12px}
+.giftmine span{background:#ffffff0f;border:1px solid var(--line);border-radius:9px;padding:5px 8px;font-size:11px}
+.pethome{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#8b6cff22,#ffc45c18);border:1px solid #8b6cff44;border-radius:14px;padding:9px 12px;margin-bottom:10px;cursor:pointer;flex-shrink:0}
+.pethome .em{font-size:26px;line-height:1}
+.pethome .tx{flex:1;min-width:0}
+.pethome .tx b{display:block;font-size:13px}
+.pethome .tx small{font-size:10px;color:var(--sub)}
+.pethome .go{color:var(--sub);font-size:20px}
+.pethead{display:flex;align-items:center;justify-content:space-between;padding:8px 0 10px;font-size:14px;font-weight:700;flex-shrink:0}
+.petbody{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-bottom:12px}
+.petbox{background:linear-gradient(160deg,#2a2450,#1a1636);border:1px solid var(--line);border-radius:18px;padding:15px;text-align:center}
+.petemoji{font-size:62px;line-height:1.1;filter:drop-shadow(0 6px 10px #0008)}
+.petname{font-size:16px;font-weight:800;margin-top:4px}
+.pettag{font-size:10px;color:var(--sub);margin-top:2px}
+.petbars{margin-top:12px;display:flex;flex-direction:column;gap:7px}
+.petbar{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--sub)}
+.petbar .track{flex:1;height:8px;background:#ffffff14;border-radius:6px;overflow:hidden}
+.petbar .track i{display:block;height:100%;border-radius:6px;transition:width .3s}
+.petbar b{width:34px;text-align:right;color:var(--txt)}
+.petsection{background:#ffffff08;border:1px solid var(--line);border-radius:16px;padding:12px}
+.petsection h3{font-size:12px;margin:0 0 9px;color:var(--sub);font-weight:700}
+.checkinbox{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.checkinbox .info{font-size:11px;color:var(--sub);line-height:1.6}
+.checkinbox .info b{color:var(--gold)}
+.checkinbox .btn{width:auto;padding:9px 13px;font-size:12px;margin:0;white-space:nowrap}
+.petpick{display:flex;gap:6px;flex-wrap:wrap}
+.petpick button{flex:1;min-width:48px;background:#ffffff0f;border:1px solid var(--line);border-radius:11px;padding:8px 2px;font-size:22px;cursor:pointer}
+.petpick button.on{border-color:#8b6cff99;background:#8b6cff22}
+.snackgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.snack{background:#ffffff0a;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.snack .ico{font-size:24px;line-height:1.1}
+.snack .nm{font-size:11px;margin:3px 0}
+.snack .own{font-size:10px;color:var(--gold)}
+.snack .buy{font-size:10px;color:var(--sub)}
+.snack button{width:100%;margin-top:6px;border:none;border-radius:8px;padding:6px 0;font-size:11px;cursor:pointer;background:#8b6cff;color:#fff;font-family:inherit}
+.snack button:disabled{background:#ffffff12;color:#6d6789;cursor:default}
+#toast{position:absolute;left:50%;top:70px;transform:translateX(-50%) translateY(-10px);background:#000d;border:1px solid var(--line);border-radius:20px;padding:8px 16px;font-size:12px;z-index:80;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:#8b6cff44;border-radius:4px}
+@media(max-height:680px){.scene{height:170px}.monster{width:140px;height:120px}.qprompt{font-size:24px;padding:6px 0 10px}.opt{padding:9px 12px}.maptitle{padding:8px 0 4px}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="hud">
+    <div class="avatar" id="avatar"></div>
+    <div class="pinfo">
+      <div class="namerow"><span>单词勇者</span><span class="lvtag">Lv.<b id="lv">1</b></span></div>
+      <div class="bar hpbar"><i id="hpBar" style="width:100%"></i><span id="hpTxt">100/100</span></div>
+      <div class="bar expbar"><i id="expBar" style="width:0%"></i><span id="expTxt">0/100</span></div>
+    </div>
+    <div class="hudright">
+      <div class="gold" id="shopBtn" title="点开礼物商店"><span class="coin"></span><b id="gold">0</b></div>
+      <div class="iconbtns">
+        <button class="ibtn" id="bookBtn">错词本</button>
+        <button class="ibtn" id="soundBtn">♪ 开</button>
+        <button class="ibtn" id="resetBtn">重置</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="view" id="mapView">
+    <div class="maptitle"><h1>English Word Game</h1><p>WORD QUEST · 答对即出刀，答错就挨揍</p></div>
+    <div class="modetabs" id="modeTabs">
+      <button class="modebtn on" data-mode="quest">闯关打怪</button>
+      <button class="modebtn" data-mode="blitz">极速抢答</button>
+      <button class="modebtn" data-mode="spell">拼写挑战</button>
+      <button class="modebtn" data-mode="p6">P6 场景</button>
+    </div>
+    <div class="pethome" id="petHome"><span class="em" id="petHomeEm">🐱</span><div class="tx"><b>🐾 宠物小窝</b><small id="petHomeTip">每天打卡领金币，买零食养宠物</small></div><span class="go">›</span></div>
+    <div class="maplist" id="mapList"></div>
+    <div class="mapfoot"><button class="linkbtn" id="addWordBtn">＋ 添加单词</button><span>·</span><button class="linkbtn" id="manageBtn">我的词库 <b id="customCount">0</b></button><span>·</span><button class="linkbtn" id="shopLink">🎁 礼物商店</button><br>可给单词分类，每类单独打一关 · 答错的词会进错词本追杀你</div>
+  </section>
+
+  <section class="view hidden" id="battleView">
+    <div class="battle-top"><button class="battle-back" id="battleBack">← 返回</button><div class="wave" id="wave">第 1 / 4 只</div><div class="combo" id="combo">连击 ×2</div></div>
+    <div class="scene" id="scene">
+      <div class="monster-wrap">
+        <div class="monster" id="monster"></div>
+        <div class="monhp"><i id="monHpBar" style="width:100%"></i><span id="monHpTxt"></span></div>
+        <div class="monname" id="monName"></div>
+      </div>
+      <div class="hero" id="hero"></div>
+    </div>
+    <div class="qpanel">
+      <div class="qhead"><span class="qtype" id="qType">选择正确的中文意思</span><button class="replay hidden" id="replayBtn">▶ 再听一次</button></div>
+      <div class="qprompt" id="qPrompt"></div>
+      <div class="opts" id="opts"></div>
+    </div>
+  </section>
+
+  <section class="view hidden" id="challengeView">
+    <div class="chalhead"><button class="ibtn" id="chalBack">← 返回</button><span id="chalTitle">挑战</span><span class="stat" id="chalStat">0</span></div>
+    <div class="chalbody" id="chalBody"></div>
+  </section>
+
+  <section class="view hidden" id="petView">
+    <div class="pethead"><button class="ibtn" id="petBack">← 返回</button><span>🐾 宠物小窝</span><span>🪙 <b id="petGold">0</b></span></div>
+    <div class="petbody" id="petBody"></div>
+  </section>
+
+  <div id="modal"><div class="mbox" id="mbox"></div></div>
+  <div id="toast"></div>
+</div>
+
+<script>
+"use strict";
+/* ============ 词库 ============ */
+const LEVELS = [
+  { id:1, name:"绿野森林", desc:"基础日常词汇 · apple / book / run", color:"#4ade80", icon:"slime",
+    monsters:[["史莱姆","slime"],["史莱姆","slime"],["蘑菇怪","mushroom"]], boss:["森林树精","treant"],
+    words:[
+      {en:"apple",cn:"苹果",ipa:"/ˈæp.əl/",ex:"I eat an apple every day.",exCn:"我每天吃一个苹果。"},
+      {en:"book",cn:"书",ipa:"/bʊk/",ex:"This book is very interesting.",exCn:"这本书很有趣。"},
+      {en:"cat",cn:"猫",ipa:"/kæt/",ex:"The cat is sleeping on the sofa.",exCn:"猫正在沙发上睡觉。"},
+      {en:"dog",cn:"狗",ipa:"/dɒɡ/",ex:"He has a big black dog.",exCn:"他有一只大黑狗。"},
+      {en:"egg",cn:"鸡蛋",ipa:"/eɡ/",ex:"I had an egg for breakfast.",exCn:"我早餐吃了一个鸡蛋。"},
+      {en:"fish",cn:"鱼",ipa:"/fɪʃ/",ex:"We caught a fish in the river.",exCn:"我们在河里抓了一条鱼。"},
+      {en:"green",cn:"绿色",ipa:"/ɡriːn/",ex:"The leaves are green in spring.",exCn:"春天叶子是绿色的。"},
+      {en:"house",cn:"房子",ipa:"/haʊs/",ex:"Their house is near the park.",exCn:"他们的房子在公园附近。"},
+      {en:"milk",cn:"牛奶",ipa:"/mɪlk/",ex:"Drink a glass of milk before bed.",exCn:"睡前喝一杯牛奶。"},
+      {en:"pen",cn:"钢笔",ipa:"/pen/",ex:"Can I borrow your pen?",exCn:"我能借你的钢笔吗？"},
+      {en:"run",cn:"跑",ipa:"/rʌn/",ex:"He runs every morning.",exCn:"他每天早上跑步。"},
+      {en:"sun",cn:"太阳",ipa:"/sʌn/",ex:"The sun is bright today.",exCn:"今天太阳很明亮。"},
+      {en:"teacher",cn:"老师",ipa:"/ˈtiː.tʃər/",ex:"She is a good English teacher.",exCn:"她是位很好的英语老师。"},
+      {en:"water",cn:"水",ipa:"/ˈwɔː.tər/",ex:"I need a glass of water.",exCn:"我需要一杯水。"},
+      {en:"yellow",cn:"黄色",ipa:"/ˈjel.əʊ/",ex:"She likes the yellow dress.",exCn:"她喜欢那条黄色裙子。"}
+    ]},
+  { id:2, name:"暗影矿洞", desc:"生活进阶词汇 · borrow / journey / useful", color:"#a06cff", icon:"bat",
+    monsters:[["蝙蝠怪","bat"],["蝙蝠怪","bat"],["骷髅兵","skeleton"]], boss:["骷髅将军","skeleton"],
+    words:[
+      {en:"borrow",cn:"借入",ipa:"/ˈbɒr.əʊ/",ex:"Can I borrow your phone?",exCn:"我能借你的手机用一下吗？"},
+      {en:"camera",cn:"相机",ipa:"/ˈkæm.ər.ə/",ex:"He bought a new camera last week.",exCn:"他上周买了一台新相机。"},
+      {en:"decision",cn:"决定",ipa:"/dɪˈsɪʒ.ən/",ex:"It was a difficult decision.",exCn:"这是个艰难的决定。"},
+      {en:"dictionary",cn:"字典",ipa:"/ˈdɪk.ʃən.ər.i/",ex:"Look it up in the dictionary.",exCn:"在字典里查一下这个词。"},
+      {en:"engine",cn:"发动机",ipa:"/ˈen.dʒɪn/",ex:"The car engine is very loud.",exCn:"这辆车的发动机很响。"},
+      {en:"future",cn:"未来",ipa:"/ˈfjuː.tʃər/",ex:"What will the future be like?",exCn:"未来会是什么样子？"},
+      {en:"guitar",cn:"吉他",ipa:"/ɡɪˈtɑː/",ex:"She plays the guitar very well.",exCn:"她吉他弹得很好。"},
+      {en:"hospital",cn:"医院",ipa:"/ˈhɒs.pɪ.təl/",ex:"My brother works in a hospital.",exCn:"我哥哥在医院工作。"},
+      {en:"important",cn:"重要的",ipa:"/ɪmˈpɔː.tənt/",ex:"This meeting is very important.",exCn:"这个会议非常重要。"},
+      {en:"journey",cn:"旅程",ipa:"/ˈdʒɜː.ni/",ex:"The journey was long but fun.",exCn:"旅程漫长但有趣。"},
+      {en:"kitchen",cn:"厨房",ipa:"/ˈkɪtʃ.ɪn/",ex:"Mum is cooking in the kitchen.",exCn:"妈妈正在厨房做饭。"},
+      {en:"library",cn:"图书馆",ipa:"/ˈlaɪ.brər.i/",ex:"I study in the library every day.",exCn:"我每天在图书馆学习。"},
+      {en:"mountain",cn:"山",ipa:"/ˈmaʊn.tɪn/",ex:"We climbed the mountain yesterday.",exCn:"我们昨天爬了那座山。"},
+      {en:"notice",cn:"注意到",ipa:"/ˈnəʊ.tɪs/",ex:"Did you notice the new sign?",exCn:"你注意到那个新标志了吗？"},
+      {en:"useful",cn:"有用的",ipa:"/ˈjuːs.fəl/",ex:"This tip is really useful.",exCn:"这个建议真的很有用。"}
+    ]},
+  { id:3, name:"天空之城", desc:"抽象学术词汇 · achieve / freedom / solution", color:"#5cc8ff", icon:"flame",
+    monsters:[["幽灵","ghost"],["幽灵","ghost"],["火元素","flame"]], boss:["天空巨龙","dragon"],
+    words:[
+      {en:"achieve",cn:"实现",ipa:"/əˈtʃiːv/",ex:"You can achieve your goal.",exCn:"你能实现自己的目标。"},
+      {en:"believe",cn:"相信",ipa:"/bɪˈliːv/",ex:"I believe in you.",exCn:"我相信你。"},
+      {en:"challenge",cn:"挑战",ipa:"/ˈtʃæl.ɪndʒ/",ex:"This is a big challenge for us.",exCn:"这对我们是个大挑战。"},
+      {en:"communicate",cn:"沟通",ipa:"/kəˈmjuː.nɪ.keɪt/",ex:"We communicate mostly by email.",exCn:"我们主要用邮件沟通。"},
+      {en:"develop",cn:"发展",ipa:"/dɪˈvel.əp/",ex:"The company develops new apps.",exCn:"这家公司开发新应用。"},
+      {en:"environment",cn:"环境",ipa:"/ɪnˈvaɪə.rən.mənt/",ex:"We should protect the environment.",exCn:"我们应该保护环境。"},
+      {en:"experience",cn:"经验",ipa:"/ɪkˈspɪə.ri.əns/",ex:"He has a lot of work experience.",exCn:"他有很多工作经验。"},
+      {en:"freedom",cn:"自由",ipa:"/ˈfriː.dəm/",ex:"We value freedom very much.",exCn:"我们非常珍视自由。"},
+      {en:"knowledge",cn:"知识",ipa:"/ˈnɒl.ɪdʒ/",ex:"Knowledge is power.",exCn:"知识就是力量。"},
+      {en:"opportunity",cn:"机会",ipa:"/ˌɒp.əˈtjuː.nɪ.ti/",ex:"Don't miss this opportunity.",exCn:"别错过这个机会。"},
+      {en:"quality",cn:"质量",ipa:"/ˈkwɒl.ɪ.ti/",ex:"The quality of this product is excellent.",exCn:"这个产品的质量非常好。"},
+      {en:"responsible",cn:"负责的",ipa:"/rɪˈspɒn.sɪ.bəl/",ex:"I am responsible for this project.",exCn:"我负责这个项目。"},
+      {en:"solution",cn:"解决方案",ipa:"/səˈluː.ʃən/",ex:"We finally found a solution.",exCn:"我们终于找到了解决方案。"},
+      {en:"technology",cn:"科技",ipa:"/tekˈnɒl.ə.dʒi/",ex:"Technology changes very fast.",exCn:"科技变化得非常快。"},
+      {en:"understand",cn:"理解",ipa:"/ˌʌn.dəˈstænd/",ex:"I fully understand the problem.",exCn:"我完全理解这个问题。"}
+    ]},
+  { id:4, name:"城市漫游", desc:"出行问路词汇 · station / passport / receipt", color:"#ff9a6c", icon:"mushroom",
+    monsters:[["史莱姆","slime"],["蘑菇怪","mushroom"],["蝙蝠怪","bat"]], boss:["骷髅将军","skeleton"],
+    words:[
+      {en:"station",cn:"车站",ipa:"/ˈsteɪ.ʃən/",ex:"The train station is over there.",exCn:"火车站在那边。"},
+      {en:"ticket",cn:"票",ipa:"/ˈtɪk.ɪt/",ex:"I bought two tickets online.",exCn:"我在网上买了两张票。"},
+      {en:"platform",cn:"站台",ipa:"/ˈplæt.fɔːm/",ex:"The train arrives at platform 3.",exCn:"火车到达 3 号站台。"},
+      {en:"luggage",cn:"行李",ipa:"/ˈlʌɡ.ɪdʒ/",ex:"My luggage is too heavy.",exCn:"我的行李太重了。"},
+      {en:"passport",cn:"护照",ipa:"/ˈpɑːs.pɔːt/",ex:"Show me your passport, please.",exCn:"请出示你的护照。"},
+      {en:"hotel",cn:"酒店",ipa:"/həʊˈtel/",ex:"We stayed in a small hotel.",exCn:"我们住在一家小酒店。"},
+      {en:"restaurant",cn:"餐厅",ipa:"/ˈres.trɒnt/",ex:"This restaurant is very popular.",exCn:"这家餐厅很受欢迎。"},
+      {en:"menu",cn:"菜单",ipa:"/ˈmen.juː/",ex:"Can I see the menu, please?",exCn:"能给我看看菜单吗？"},
+      {en:"receipt",cn:"收据",ipa:"/rɪˈsiːt/",ex:"Keep the receipt for refunds.",exCn:"保留收据以便退款。"},
+      {en:"crossing",cn:"十字路口",ipa:"/ˈkrɒs.ɪŋ/",ex:"Turn left at the crossing.",exCn:"在十字路口左转。"},
+      {en:"subway",cn:"地铁",ipa:"/ˈsʌb.weɪ/",ex:"I take the subway to work.",exCn:"我坐地铁上班。"},
+      {en:"taxi",cn:"出租车",ipa:"/ˈtæk.si/",ex:"Let's take a taxi to the airport.",exCn:"我们打车去机场吧。"},
+      {en:"flight",cn:"航班",ipa:"/flaɪt/",ex:"The flight was delayed.",exCn:"航班延误了。"},
+      {en:"destination",cn:"目的地",ipa:"/ˌdes.tɪˈneɪ.ʃən/",ex:"What is your destination?",exCn:"你的目的地是哪里？"},
+      {en:"direction",cn:"方向",ipa:"/dəˈrek.ʃən/",ex:"He asked for directions.",exCn:"他问了路。"}
+    ]},
+  { id:5, name:"职场日常", desc:"办公沟通词汇 · deadline / colleague / agenda", color:"#8fd8ff", icon:"skeleton",
+    monsters:[["骷髅兵","skeleton"],["幽灵","ghost"],["蝙蝠怪","bat"]], boss:["天空巨龙","dragon"],
+    words:[
+      {en:"meeting",cn:"会议",ipa:"/ˈmiː.tɪŋ/",ex:"The meeting starts at nine.",exCn:"会议九点开始。"},
+      {en:"schedule",cn:"日程",ipa:"/ˈʃed.juːl/",ex:"My schedule is quite full.",exCn:"我的日程排得很满。"},
+      {en:"email",cn:"邮件",ipa:"/ˈiː.meɪl/",ex:"I sent you an email.",exCn:"我给你发了邮件。"},
+      {en:"colleague",cn:"同事",ipa:"/ˈkɒl.iːɡ/",ex:"She is my new colleague.",exCn:"她是我的新同事。"},
+      {en:"deadline",cn:"截止日期",ipa:"/ˈded.laɪn/",ex:"The deadline is next Friday.",exCn:"截止日期是下周五。"},
+      {en:"report",cn:"报告",ipa:"/rɪˈpɔːt/",ex:"I finished the report.",exCn:"我写完了报告。"},
+      {en:"office",cn:"办公室",ipa:"/ˈɒf.ɪs/",ex:"He is back in the office.",exCn:"他回办公室了。"},
+      {en:"project",cn:"项目",ipa:"/ˈprɒdʒ.ekt/",ex:"This project is important.",exCn:"这个项目很重要。"},
+      {en:"client",cn:"客户",ipa:"/ˈklaɪ.ənt/",ex:"The client called this morning.",exCn:"客户今早打来电话。"},
+      {en:"agenda",cn:"议程",ipa:"/əˈdʒen.də/",ex:"What's on the agenda today?",exCn:"今天的议程是什么？"},
+      {en:"negotiate",cn:"谈判",ipa:"/nɪˈɡəʊ.ʃi.eɪt/",ex:"We need to negotiate the price.",exCn:"我们需要就价格谈判。"},
+      {en:"confirm",cn:"确认",ipa:"/kənˈfɜːm/",ex:"Please confirm the booking.",exCn:"请确认预订。"},
+      {en:"arrange",cn:"安排",ipa:"/əˈreɪndʒ/",ex:"I will arrange a meeting.",exCn:"我来安排会议。"},
+      {en:"efficient",cn:"高效的",ipa:"/ɪˈfɪʃ.ənt/",ex:"She is very efficient.",exCn:"她做事很高效。"},
+      {en:"improve",cn:"改进",ipa:"/ɪmˈpruːv/",ex:"We want to improve the process.",exCn:"我们想改进流程。"}
+    ]},
+  { id:6, name:"工程现场", desc:"工地专业词汇 · beam / concrete / specification", color:"#ffd45c", icon:"treant",
+    monsters:[["蘑菇怪","mushroom"],["火元素","flame"],["骷髅兵","skeleton"]], boss:["森林树精","treant"],
+    words:[
+      {en:"beam",cn:"梁",ipa:"/biːm/",ex:"The steel beam is in place.",exCn:"钢梁已经就位。"},
+      {en:"slab",cn:"楼板",ipa:"/slæb/",ex:"The concrete slab was poured.",exCn:"混凝土楼板已浇筑。"},
+      {en:"concrete",cn:"混凝土",ipa:"/ˈkɒŋ.kriːt/",ex:"We need more concrete.",exCn:"我们需要更多混凝土。"},
+      {en:"steel",cn:"钢材",ipa:"/stiːl/",ex:"The structure uses steel.",exCn:"这个结构使用钢材。"},
+      {en:"foundation",cn:"地基",ipa:"/faʊnˈdeɪ.ʃən/",ex:"The foundation is complete.",exCn:"地基已完成。"},
+      {en:"blueprint",cn:"蓝图",ipa:"/ˈbluː.prɪnt/",ex:"Check the blueprint first.",exCn:"先看蓝图。"},
+      {en:"specification",cn:"规格说明书",ipa:"/ˌspes.ɪ.fɪˈkeɪ.ʃən/",ex:"Follow the specification.",exCn:"按规格说明书施工。"},
+      {en:"site",cn:"工地",ipa:"/saɪt/",ex:"He works on a construction site.",exCn:"他在工地工作。"},
+      {en:"inspection",cn:"检查",ipa:"/ɪnˈspek.ʃən/",ex:"The inspection passed.",exCn:"检查通过了。"},
+      {en:"hazard",cn:"危险源",ipa:"/ˈhæz.əd/",ex:"There is a safety hazard.",exCn:"这里有安全隐患。"},
+      {en:"permit",cn:"许可证",ipa:"/ˈpɜː.mɪt/",ex:"We need a work permit.",exCn:"我们需要工作许可证。"},
+      {en:"structural",cn:"结构的",ipa:"/ˈstrʌk.tʃər.əl/",ex:"It is a structural issue.",exCn:"这是结构问题。"},
+      {en:"load",cn:"荷载",ipa:"/ləʊd/",ex:"Check the load capacity.",exCn:"检查承载能力。"},
+      {en:"reinforcement",cn:"钢筋",ipa:"/ˌriː.ɪnˈfɔːs.mənt/",ex:"The reinforcement is exposed.",exCn:"钢筋外露了。"},
+      {en:"compliance",cn:"合规",ipa:"/kəmˈplaɪ.əns/",ex:"Ensure full compliance.",exCn:"确保完全合规。"}
+    ]},
+  { id:7, name:"初中词汇", desc:"中考基础词 · 精选词库", color:"#7ee787", icon:"slime",
+    monsters:[["史莱姆", "slime"], ["蘑菇怪", "mushroom"], ["蝙蝠怪", "bat"]], boss:["森林树精", "treant"],
+    words:[
+      {en:"ability",cn:"能力，能耐",ipa:"/ə'bɪləti/",ex:"The test measures your mathematical ability.",exCn:"这种测试考查的是数学能力。"},
+      {en:"able",cn:"能",ipa:"/'ebl/",ex:"one of my more able students",exCn:"我班上能力比较强的学生之一"},
+      {en:"about",cn:"关于",ipa:"/ə'baʊt/",ex:"a book about politics",exCn:"一本有关政治的书"},
+      {en:"above",cn:"超过",ipa:"/ə'bʌv/",ex:"Our office is above the hairdresser’s.",exCn:"我们的办公室在理发店上面。"},
+      {en:"abroad",cn:"在国外",ipa:"/ə'brɔd/",ex:"I’ve never lived abroad before.",exCn:"我以前从未在国外生活过。"},
+      {en:"absent",cn:"缺席的",ipa:"/ˈæbsənt/",ex:"The dull, absent look on her face implied boredom.",exCn:"她脸上呆滞、茫然的神情说明她觉得无聊了。"},
+      {en:"accent",cn:"口音",ipa:"/'æksɛnt/",ex:"He had a strong Irish accent",exCn:"他有浓重的爱尔兰口音。"},
+      {en:"accept",cn:"接受",ipa:"/ækˈsɛpt; əkˈsɛpt/",ex:"Rick accepted her offer of coffee.",exCn:"她请里克喝咖啡，他接受了。"},
+      {en:"accident",cn:"事故",ipa:"/'æksədənt/",ex:"I met her quite by accident (=  completely by accident  ) .",exCn:"我遇见她完全是偶然。"},
+      {en:"ache",cn:"疼痛",ipa:"/ek/",ex:"His feet were aching from standing so long.",exCn:"他站了那么久，双脚隐隐作痛。"},
+      {en:"achieve",cn:"取得",ipa:"/ə'tʃiv/",ex:"Frances achieved very good exam results.",exCn:"弗朗西丝考试取得了优异成绩。"},
+      {en:"across",cn:"穿过",ipa:"/ə'krɔs/",ex:"We can gain some time if we cut across this field.",exCn:"我们如果抄近路穿过这片田野可以省下一些时间。"},
+      {en:"act",cn:"扮演",ipa:"/ækt/",ex:"I first started acting when I was 12 years old.",exCn:"我12岁开始演戏。"},
+      {en:"active",cn:"积极的",ipa:"/'æktɪv/",ex:"games for active youngsters",exCn:"活跃好动的年轻人玩的游戏"},
+      {en:"activity",cn:"活动",ipa:"/æk'tɪviti/",ex:"Everyone is free to engage in peaceful political activity.",exCn:"每个人都可以自由参加和平的政治活动。"},
+      {en:"add",cn:"加",ipa:"/æd/",ex:"If the mixture seems dry, add water.",exCn:"如果混合物看上去干，加点水。"},
+      {en:"advice",cn:"建议",ipa:"/ædˈvaɪs; əd'vaɪs/",ex:"You should have followed my advice.",exCn:"你真该听我的建议。"},
+      {en:"advise",cn:"建议",ipa:"/əd'vaɪz/",ex:"She needed someone to advise her.",exCn:"她需要有个人给她出主意。"},
+      {en:"afford",cn:"给予，提供",ipa:"/ə'fɔrd/",ex:"The room affords a beautiful view over the city.",exCn:"这房间可以俯瞰城市美景。"},
+      {en:"afraid",cn:"害怕的",ipa:"/ə'fred/",ex:"There’s no need to be afraid.",exCn:"没有必要害怕。"},
+      {en:"after",cn:"后来",ipa:"/'æftɚ/",ex:"Tomorrow. Or the day after.",exCn:"明天。或者后天。"},
+      {en:"afternoon",cn:"午后",ipa:"/,æftɚ'nun/",ex:"There’s a meeting on Thursday afternoon .",exCn:"星期四下午有个会议。"},
+      {en:"again",cn:"又，此外",ipa:"/ə'ɡɛn/",ex:"Can you say that again? I didn’t hear.",exCn:"你能再说一遍吗？ 我没听见。"},
+      {en:"against",cn:"反对，违反",ipa:"/ə'ɡɛnst/",ex:"There was a ladder propped up against the wall.",exCn:"有一把梯子靠在墙边。"},
+      {en:"age",cn:"年龄",ipa:"/edʒ/",ex:"Francis is the same age as me.",exCn:"弗朗西斯和我同年岁。"},
+      {en:"ago",cn:"以前",ipa:"/ə'ɡo/",ex:"They moved to a new house some time ago (=  a fairly long time ago  ) .",exCn:"他们搬进新居已有些日子了。"},
+      {en:"agree",cn:"同意，赞成",ipa:"/ə'ɡri/",ex:"Teenagers and their parents rarely agree.",exCn:"十几岁的孩子跟父母意见很少一致。"},
+      {en:"agreement",cn:"协议",ipa:"/ə'grimənt/",ex:"It is easier for two parties to reach agreement than for three.",exCn:"两方达成一致比三方达成一致容易。"},
+      {en:"air",cn:"空气，大气",ipa:"/ɛr/",ex:"Let’s go outside and get some fresh air.",exCn:"我们出去呼吸些新鲜空气吧。"},
+      {en:"airline",cn:"航空公司",ipa:"/'ɛrlaɪn/",ex:"an airline pilot",exCn:"航空公司飞行员"},
+      {en:"airplane",cn:"飞机",ipa:"/ˈerpleɪn/",ex:"The airplane cracked up in landing.",exCn:"这架飞机在着陆时坠毁。"},
+      {en:"airport",cn:"机场",ipa:"/'ɛr'pɔrt/",ex:"The plane landed at Heathrow Airport.",exCn:"飞机降落在希思罗机场。"},
+      {en:"alive",cn:"活着的",ipa:"/ə'laɪv/",ex:"It was a bad accident – they’re lucky to be alive.",exCn:"这是一宗严重事故——他们能活着实属幸运。"},
+      {en:"all",cn:"全部的",ipa:"/ɔl/",ex:"You shouldn’t be sitting here by yourself, all alone.",exCn:"你不应该一个人孤零零地坐在这儿。"},
+      {en:"allow",cn:"允许",ipa:"/ə'laʊ/",ex:"We don’t allow diving in the pool.",exCn:"泳池内禁止跳水。"},
+      {en:"almost",cn:"差不多",ipa:"/'ɔlmost/",ex:"Have you almost finished?",exCn:"你差不多完成了吗？"},
+      {en:"alone",cn:"独自的",ipa:"/ə'lon/",ex:"She lives alone .",exCn:"她一个人生活。"},
+      {en:"along",cn:"一起",ipa:"/ə'lɔŋ/",ex:"I was driving along, thinking about Chris.",exCn:"我一边开车，一边想着克里斯。"},
+      {en:"aloud",cn:"大声地",ipa:"/ə'laʊd/",ex:"When we were children, our father read aloud to us.",exCn:"当我们是孩子时，我们的父亲大声地朗读给我们听。"},
+      {en:"also",cn:"也",ipa:"/'ɔlso/",ex:"Information is also available on women’s health care.",exCn:"还可以获得有关女性保健方面的资料。"}
+    ]},
+  { id:8, name:"高中词汇", desc:"高考核心词 · 精选词库", color:"#8fd8ff", icon:"ghost",
+    monsters:[["幽灵", "ghost"], ["蝙蝠怪", "bat"], ["骷髅兵", "skeleton"]], boss:["骷髅将军", "skeleton"],
+    words:[
+      {en:"abnormal",cn:"反常的，不规则的",ipa:"/æbˈnɔːrml/",ex:"abnormal behaviour",exCn:"反常行为"},
+      {en:"aboard",cn:"在飞机上",ipa:"/ə'bɔrd/",ex:"The plane crashed, killing all 200 people aboard.",exCn:"飞机失事，机上200人全部遇难。"},
+      {en:"abolish",cn:"废除，废止",ipa:"/ə'bɑlɪʃ/",ex:"Slavery was abolished in the US in the 19th century.",exCn:"美国于19世纪废除了奴隶制。"},
+      {en:"abortion",cn:"流产，堕胎，小产",ipa:"/ə'bɔrʃən/",ex:"She decided to have an abortion .",exCn:"她决定做人工流产。"},
+      {en:"abrupt",cn:"生硬的",ipa:"/ə'brʌpt/",ex:"an abrupt change of plan",exCn:"计划的突然改变"},
+      {en:"absence",cn:"没有",ipa:"/'æbsns/",ex:"In the absence of any evidence, the police had to let Myers go.",exCn:"警察没有证据，只好把迈尔斯放了。"},
+      {en:"absolute",cn:"绝对的",ipa:"/'æbsəlut/",ex:"I have absolute confidence in her.",exCn:"我对她充满信心。"},
+      {en:"abstract",cn:"摘要",ipa:"/'æbstrækt/",ex:"Talking about crime in the abstract just isn’t enough.",exCn:"抽象地谈论犯罪根本不足以说明问题。"},
+      {en:"absurd",cn:"荒谬的",ipa:"/əbˈsɚd, -ˈzɚd/",ex:"It seems an absurd idea.",exCn:"这似乎是个荒唐的想法。"},
+      {en:"abundant",cn:"丰富的",ipa:"/ə'bʌndənt/",ex:"an abundant supply of fresh water",exCn:"充足的淡水供应"},
+      {en:"abuse",cn:"滥用",ipa:"/ə'bjus/",ex:"several cases of child abuse",exCn:"数宗虐待儿童案"},
+      {en:"academic",cn:"学术的",ipa:"/,ækə'dɛmɪk/",ex:"He possessed no academic qualifications.",exCn:"他没有学历。"},
+      {en:"academy",cn:"学院",ipa:"/ə'kædəmi/",ex:"the American Academy of Arts and Letters",exCn:"美国艺术和文学学会"},
+      {en:"accelerate",cn:"使……加快",ipa:"/əkˈsɛləˌret/",ex:"measures to accelerate the rate of economic growth",exCn:"加快经济增长速度的措施"},
+      {en:"access",cn:"使用",ipa:"/'æksɛs/",ex:"Users can access their voice mail remotely.",exCn:"用户可以远程获取语音邮件。"},
+      {en:"accessible",cn:"易接近的",ipa:"/ək'sɛsəbl/",ex:"The island is only accessible by boat.",exCn:"这个岛只有坐船才能到。"},
+      {en:"anchor",cn:"锚",ipa:"/'æŋkɚ/",ex:"We dropped anchor a few yards offshore.",exCn:"我们在离岸几码远的地方抛锚停航。"},
+      {en:"accommodation",cn:"住处，膳宿",ipa:"/ə,kɑmə'deʃən/",ex:"The price for the holiday includes flights and accommodation.",exCn:"度假的价格包括机票和住宿。"},
+      {en:"accompany",cn:"陪伴，伴随",ipa:"/ə'kʌmpəni/",ex:"Children under 14 must be accompanied by an adult.",exCn:"14岁以下儿童必须有成人陪同。"},
+      {en:"accomplish",cn:"完成",ipa:"/ə'kɑmplɪʃ/",ex:"We have accomplished all we set out to do.",exCn:"所有计划要做的事情，我们都已完成。"},
+      {en:"account",cn:"账户",ipa:"/ə'kaʊnt/",ex:"My salary is paid into my bank account.",exCn:"我的工资直接存入我的银行账户。"},
+      {en:"accountant",cn:"会计师",ipa:"/ə'kaʊntənt/",ex:"The boss dropped an accountant from the payroll.",exCn:"老板把一名会计师从在职人员名单中除了名。"},
+      {en:"accumulate",cn:"累积",ipa:"/ə'kjumjəlet/",ex:"It is unjust that a privileged few should continue to accumulate wealth.",exCn:"少数特权阶级继续积聚财富，这是不公平的。"},
+      {en:"accuracy",cn:"[数] 精确度",ipa:"/'ækjərəsi/",ex:"He passes the ball with unerring accuracy.",exCn:"他传球准确无误。"},
+      {en:"accustomed",cn:"习惯的",ipa:"/ə'kʌstəmd/",ex:"The pans were in their accustomed places.",exCn:"那些锅在老地方。"},
+      {en:"achievement",cn:"成就",ipa:"/ə'tʃivmənt/",ex:"His great achievement is to make all the players into a united team.",exCn:"他的伟大成就在于把所有选手组织成一支团结的队伍。"},
+      {en:"acid",cn:"酸",ipa:"/'æsɪd/",ex:"sulphuric acid",exCn:"硫酸"},
+      {en:"acknowledge",cn:"承认",ipa:"/ək'nɑlɪdʒ/",ex:"The family acknowledge the need for change.",exCn:"全家人都承认需要改变一下。"},
+      {en:"acquaintance",cn:"熟人",ipa:"/ə'kwentəns/",ex:"She was a casual acquaintance of my family in Vienna.",exCn:"她是我们家在维也纳的一个交情不深的朋友。"},
+      {en:"acquire",cn:"获得",ipa:"/ə'kwaɪr/",ex:"Manning hoped to acquire valuable works of art as cheaply as possible.",exCn:"曼宁希望以尽可能低的价格买到有价值的艺术品。"},
+      {en:"acquisition",cn:"获得物，获得",ipa:"/,ækwɪ'zɪʃən/",ex:"the acquisition of language",exCn:"语言的习得"},
+      {en:"acre",cn:"土地，地产",ipa:"/'ekɚ/",ex:"They own 200 acres of farmland.",exCn:"他们拥有200英亩农田。"},
+      {en:"actor",cn:"男演员",ipa:"/'æktɚ/",ex:"His father was an actor in the Cantonese Opera Company.",exCn:"他父亲曾是粤剧团的一名演员。"},
+      {en:"actress",cn:"女演员",ipa:"/'æktrɪs/",ex:"She's not only a great dramatic actress but she's also very funny.",exCn:"她不仅是一位伟大的女戏剧演员，而且也很幽默。"},
+      {en:"actual",cn:"真实的，实际的",ipa:"/'æktʃuəl/",ex:"I’m not joking. Those were his actual words.",exCn:"我没开玩笑，那都是他的原话。"},
+      {en:"acute",cn:"严重的，[医] 急性的",ipa:"/ə'kjut/",ex:"The housing shortage is more acute than first thought.",exCn:"住房短缺情况比一开始想的要严重。"},
+      {en:"adapt",cn:"使适应",ipa:"/ə'dæpt/",ex:"The ability to adapt is a definite asset in this job.",exCn:"适应能力是做这份工作的绝对有利条件。"},
+      {en:"addition",cn:"添加",ipa:"/ə'dɪʃən/",ex:"This is a fine book; a worthy addition to the series.",exCn:"这是一本好书——是对这套丛书有价值的增补。"},
+      {en:"adequate",cn:"充足的",ipa:"/ˈædɪkwət/",ex:"Farmers have been slow to make adequate provision for their retirement.",exCn:"农民们迟迟没有为退休做好适当安排。"},
+      {en:"adjust",cn:"调整，使…适合",ipa:"/ə'dʒʌst/",ex:"Check and adjust the brakes regularly.",exCn:"经常检查并调节刹车装置。"}
+    ]},
+  { id:9, name:"四级词汇", desc:"CET-4 高频词 · 精选词库", color:"#a06cff", icon:"mushroom",
+    monsters:[["蘑菇怪", "mushroom"], ["火元素", "flame"], ["史莱姆", "slime"]], boss:["巨龙", "dragon"],
+    words:[
+      {en:"abruptly",cn:"突然地",ipa:"/ə'brʌptli/",ex:"The path ends off abruptly.",exCn:"这条路突然到头了。"},
+      {en:"accommodate",cn:"适合",ipa:"/ə'kɑmədet/",ex:"The island was used to accommodate child refugees.",exCn:"该岛用于收容儿童难民。"},
+      {en:"accurate",cn:"精确的",ipa:"/'ækjərət/",ex:"The brochure tries to give a fair and accurate description of each hotel.",exCn:"该手册尽量公正、准确地介绍每一家酒店。"},
+      {en:"addiction",cn:"上瘾",ipa:"/ə'dɪkʃən/",ex:"She helped him fight his drug addiction.",exCn:"她帮助了他对抗自己的毒瘾。"},
+      {en:"additional",cn:"额外的",ipa:"/ə'dɪʃənl/",ex:"Additional information can be obtained from the centre.",exCn:"可以从中心获取更多信息。"},
+      {en:"administration",cn:"管理",ipa:"/əd,mɪnɪ'streʃən/",ex:"We’re looking for someone with experience in administration.",exCn:"我们正在寻找一个有管理经验的人。"},
+      {en:"administrative",cn:"管理的",ipa:"/əd'mɪnɪstretɪv/",ex:"The job is mainly administrative.",exCn:"这份工作主要是行政方面的。"},
+      {en:"admire",cn:"钦佩",ipa:"/ədˈmaɪr/",ex:"I really admire the way she brings up those kids all on her own.",exCn:"我十分佩服她独力把那些孩子抚养大。"},
+      {en:"admiration",cn:"钦佩",ipa:"/,ædmə'reʃən/",ex:"Daniel gazed at her in admiration .",exCn:"丹尼尔用爱慕的眼神注视着她。"},
+      {en:"admission",cn:"准许进(加)入",ipa:"/əd'mɪʃən/",ex:"Reese, by his own admission , lacks the necessary experience.",exCn:"里斯自己也承认缺乏必要的经验。"},
+      {en:"admit",cn:"承认",ipa:"/əd'mɪt/",ex:"‘Okay, so maybe I was a little bit scared,’ Jenny admitted.",exCn:"“行了，也许我是有点害怕。”珍妮承认道。"},
+      {en:"advance",cn:"前进",ipa:"/əd'væns/",ex:"I should warn you in advance that I’m not a very good dancer.",exCn:"我要先提醒你，我跳舞不是很好。"},
+      {en:"advanced",cn:"高级的",ipa:"/əd'vænst/",ex:"advanced learners of English",exCn:"高级程度的英语学习者"},
+      {en:"advancement",cn:"进步",ipa:"/əd'vænsmənt/",ex:"career advancement",exCn:"职业发展"},
+      {en:"advisory",cn:"报告",ipa:"/əd'vaɪzəri/",ex:"The State Department issues travel advisories about conditions overseas.",exCn:"国务院就海外局势发布旅游警报。"},
+      {en:"affectionate",cn:"深情的",ipa:"/ə'fɛkʃənət/",ex:"an affectionate hug",exCn:"亲切的拥抱"},
+      {en:"affirm",cn:"断言",ipa:"/ə'fɝm/",ex:"The general affirmed rumors of an attack.",exCn:"将军证实了袭击的传闻。"},
+      {en:"agency",cn:"机构",ipa:"/'edʒənsi/",ex:"a UN agency responsible for helping refugees",exCn:"负责为难民提供帮助的联合国机构"},
+      {en:"aggressive",cn:"挑衅的，好斗的",ipa:"/ə'ɡrɛsɪv/",ex:"Jim’s voice became aggressive.",exCn:"吉姆的声音凶了起来。"},
+      {en:"album",cn:"粘贴簿",ipa:"/'ælbəm/",ex:"a photograph album",exCn:"相册"},
+      {en:"alcohol",cn:"酒精",ipa:"/'ælkəhɔl/",ex:"I don’t drink alcohol anymore.",exCn:"我不再喝酒了。"},
+      {en:"alert",cn:"提醒",ipa:"/ə'lɝt/",ex:"The animal raised its head, suddenly alert.",exCn:"那只动物突然警觉地抬起头来。"},
+      {en:"alter",cn:"改变",ipa:"/'ɔltɚ/",ex:"Her face hadn’t altered much over the years.",exCn:"过了这么多年，她的容貌并没有多大改变。"},
+      {en:"altitude",cn:"海拔",ipa:"/'æltɪtud/",ex:"The aircraft had reached its cruising altitude of about 39,000 feet.",exCn:"那架飞机已经达到了大约三万九千英尺的巡航高度。"},
+      {en:"ambitious",cn:"有雄心的",ipa:"/æm'bɪʃəs/",ex:"Alfred was intensely ambitious, obsessed with the idea of becoming rich.",exCn:"艾尔弗雷德雄心勃勃，一心想着发财。"},
+      {en:"analyze",cn:"分析",ipa:"/'ænə,laɪz/",ex:"How do you analyze this change?",exCn:"你该如何分析这种变化？"},
+      {en:"ancient",cn:"古代的",ipa:"/ˈeɪnʃənt/",ex:"the ancient civilizations of Asia",exCn:"亚洲的古代文明"},
+      {en:"announce",cn:"宣布",ipa:"/ə'naʊns/",ex:"They announced their engagement in ‘The Times’.",exCn:"他们在《泰晤士报》上宣布了订婚的消息。"},
+      {en:"annual",cn:"每年的",ipa:"/'ænjuəl/",ex:"The school trip has become an annual event.",exCn:"学校组织的旅行成了一年一度的活动。"},
+      {en:"annually",cn:"每年",ipa:"/'ænjuəli/",ex:"This is a perennating rhizome from which flowering shoots arise annually.",exCn:"这是一种每年发芽开花的多年生根茎。"},
+      {en:"anticipate",cn:"预感",ipa:"/æn'tɪsə'pet/",ex:"Sales are better than anticipated.",exCn:"销量比预期要好。"},
+      {en:"antique",cn:"古玩",ipa:"/æn'tik/",ex:"The palace is full of priceless antiques.",exCn:"宫殿里到处都是价值连城的古董。"},
+      {en:"apartment",cn:"公寓",ipa:"/ə'pɑrtmənt/",ex:"She lives in a small apartment.",exCn:"她住在一套小公寓里。"},
+      {en:"appearance",cn:"外表",ipa:"/ə'pɪrəns/",ex:"He was always criticising his wife’s appearance.",exCn:"他老是批评妻子的外表。"},
+      {en:"appetite",cn:"欲望",ipa:"/'æpɪtaɪt/",ex:"Her husband always had a huge appetite.",exCn:"她丈夫向来胃口极大。"},
+      {en:"applicant",cn:"申请人",ipa:"/'æplɪkənt/",ex:"We have had lots of applicants for these positions.",exCn:"对这些职位我们已有了很多申请人。"},
+      {en:"application",cn:"申请",ipa:"/ˌæpləˈkeʃən/",ex:"We receive hundreds of job applications each year.",exCn:"我们每年收到数百封求职信。"},
+      {en:"apply",cn:"应用",ipa:"/ə'plaɪ/",ex:"We need to apply for planning permission to build a garage.",exCn:"我们建车库需要申请规划许可。"},
+      {en:"appoint",cn:"任命，委派",ipa:"/ə'pɔɪnt/",ex:"officials appointed by the government",exCn:"政府任命的官员"},
+      {en:"appointment",cn:"约会",ipa:"/ə'pɔɪntmənt/",ex:"All consultations are by appointment only .",exCn:"就诊必须预约。"}
+    ]},
+  { id:10, name:"六级词汇", desc:"CET-6 进阶词 · 精选词库", color:"#ff9a6c", icon:"flame",
+    monsters:[["火元素", "flame"], ["幽灵", "ghost"], ["蘑菇怪", "mushroom"]], boss:["巨龙", "dragon"],
+    words:[
+      {en:"abandonment",cn:"放弃",ipa:"/ə'bændənmənt/",ex:"...memories of her father's complete abandonment of her.",exCn:"…她父亲对她的彻底抛弃的那些记忆。"},
+      {en:"abnormally",cn:"不正常的",ipa:"/æb'nɔ:məlɪ/",ex:"Both were big at birth but were not abnormally large.",exCn:"这两个孩子出生时都比较大，但并非异常的大。"},
+      {en:"absolutely",cn:"当然",ipa:"/'æbsəlutli/",ex:"‘Do you let your kids travel alone at night?’ ‘Absolutely not!’",exCn:"“你会让孩子们晚上单独外出吗？”“当然不行！”"},
+      {en:"accrue",cn:"积累",ipa:"/ə'kru/",ex:"Interest will accrue until payment is made.",exCn:"利息将会累计增加，直至付清款项。"},
+      {en:"accustom",cn:"使习惯",ipa:"/ə'kʌstəm/",ex:"She tried to accustom herself to the tight bandages.",exCn:"她尝试着使自己习惯那些紧绷的绷带。"},
+      {en:"activate",cn:"激活",ipa:"/'æktə'vet/",ex:"Cooking fumes may activate the alarm.",exCn:"烹调时的油烟可能会触发警报器。"},
+      {en:"adopt",cn:"采纳",ipa:"/ə'dɑpt/",ex:"The courts were asked to adopt a more flexible approach to young offenders.",exCn:"法庭被要求对少年犯采取更为灵活的处理方法。"},
+      {en:"adventure",cn:"冒险",ipa:"/əd'vɛntʃɚ/",ex:"a great adventure",exCn:"一大奇遇"},
+      {en:"adventurer",cn:"冒险者",ipa:"/əd'vɛntʃərɚ/",ex:"an adventurer travelling the world",exCn:"周游世界的冒险家"},
+      {en:"adverse",cn:"相反的",ipa:"/ædˈvɚs, ˈædˌvɚs/",ex:"They fear it could have an adverse effect on global financial markets.",exCn:"他们担心这会对全球金融市场产生不利影响。"},
+      {en:"affection",cn:"喜爱",ipa:"/ə'fɛkʃən/",ex:"She looked back on those days with affection .",exCn:"她深情地回顾那些日子。"},
+      {en:"agenda",cn:"议程",ipa:"/ə'dʒɛndə/",ex:"The Republicans have stuck to their conservative agenda.",exCn:"共和党人坚持自己的保守议题。"},
+      {en:"aggravate",cn:"加重",ipa:"/'æɡrəvet/",ex:"Their money problems were further aggravated by a rise in interest rates.",exCn:"由于利率上调，他们的财务问题更加严重。"},
+      {en:"agonize",cn:"使痛苦",ipa:"/'æɡənaɪz/",ex:"As a mother, I agonize over what my children will inherit.",exCn:"作为一个母亲，我对我的孩子们将要继承的东西感到极度痛苦。"},
+      {en:"aid",cn:"援助",ipa:"/ed/",ex:"an index to aid the reader",exCn:"方便读者的索引"},
+      {en:"alien",cn:"陌生的",ipa:"/ˈeliən,ˈeljən/",ex:"the alien environment of the city",exCn:"城里陌生的环境"},
+      {en:"allergic",cn:"过敏的",ipa:"/ə'lɝdʒɪk/",ex:"an allergic reaction to nuts",exCn:"对坚果的过敏性反应"},
+      {en:"alternative",cn:"代替品",ipa:"/ɔl'tɝnətɪv/",ex:"New ways to treat arthritis may provide an alternative to painkillers.",exCn:"治疗关节炎的新方法可能会提供一种止痛药的替代品。"},
+      {en:"analytical",cn:"分析的",ipa:"/,ænə'lɪtɪkl/",ex:"She’s got an analytical mind.",exCn:"她思维缜密。"},
+      {en:"ankle",cn:"脚踝",ipa:"/'æŋkl/",ex:"slender ankles",exCn:"纤细的脚踝"},
+      {en:"anonymous",cn:"匿名的",ipa:"/ə'nɑnəməs/",ex:"the anonymous author of a collection of poems",exCn:"一本诗集的佚名作者"},
+      {en:"anxiety",cn:"焦虑",ipa:"/æŋ'zaɪəti/",ex:"his feelings of anxiety",exCn:"他焦虑的心情"},
+      {en:"apathy",cn:"冷漠",ipa:"/'æpəθi/",ex:"The campaign failed because of public apathy.",exCn:"由于公众反应冷淡，这次运动失败了。"},
+      {en:"apologize",cn:"道歉",ipa:"/ə'pɑlədʒaɪz/",ex:"I’m so sorry, I do apologize.",exCn:"非常对不起，我真心道歉。"},
+      {en:"applicable",cn:"可应用的",ipa:"/'æplɪkəbl/",ex:"What is a reasonable standard for one family is not applicable for another.",exCn:"对一个家庭合理的标准对于另一个家庭并不适用。"},
+      {en:"appreciative",cn:"表示赞赏的",ipa:"/ə'priʃətɪv/",ex:"There is a murmur of appreciative laughter.",exCn:"有一阵低低的赞赏的笑声。"},
+      {en:"appropriate",cn:"适当的",ipa:"/əˈpropriɪt/",ex:"The timing of the announcement was particularly appropriate .",exCn:"通告发布的时机很合适。"},
+      {en:"approve",cn:"赞同",ipa:"/ə'prʊv/",ex:"You've never approved of Henry, have you?",exCn:"你从未赞赏过亨利，是吧？"},
+      {en:"arouse",cn:"唤起",ipa:"/ə'raʊz/",ex:"Matt’s behavior was arousing the interest of the neighbors.",exCn:"马特的行为渐渐引起了邻居的兴趣。"},
+      {en:"arrogant",cn:"傲慢无礼的",ipa:"/'ærəɡənt/",ex:"He was unbearably arrogant.",exCn:"他的傲慢让人无法忍受。"},
+      {en:"artificial",cn:"人造的",ipa:"/,ɑrtɪ'fɪʃl/",ex:"artificial flowers",exCn:"假花"},
+      {en:"aspect",cn:"方面",ipa:"/'æspɛkt/",ex:"a south-facing aspect",exCn:"朝南方向"},
+      {en:"assassinate",cn:"刺杀",ipa:"/ə'sæsn'et/",ex:"a plot to assassinate the President",exCn:"刺杀总统的阴谋"},
+      {en:"assemble",cn:"收集",ipa:"/ə'sɛmbl/",ex:"The aircraft will continue to be assembled in France.",exCn:"飞机将继续在法国组装。"},
+      {en:"assessment",cn:"评估",ipa:"/ə'sɛsmənt/",ex:"a reading assessment test",exCn:"阅读评估测试"},
+      {en:"association",cn:"联系",ipa:"/ə,soʃɪ'eʃən/",ex:"Scotland has all kinds of happy associations for me.",exCn:"苏格兰给我各种各样愉快的联想。"},
+      {en:"athletic",cn:"运动的",ipa:"/æθ'lɛtɪk/",ex:"a tall athletic man",exCn:"一个高大强壮的男子"},
+      {en:"atmosphere",cn:"气氛",ipa:"/'ætməsfɪr/",ex:"The hotel had a lovely relaxed atmosphere .",exCn:"那家宾馆的气氛轻松愉快。"},
+      {en:"attendant",cn:"服务人员",ipa:"/ə'tɛndənt/",ex:"a car park attendant",exCn:"停车场的服务员"},
+      {en:"authorities",cn:"当局",ipa:"/ə'θɔrətɪz/",ex:"This provided a pretext for the authorities to cancel the elections.",exCn:"这给当局提供了一个取消选举的借口。"}
+    ]},
+  { id:11, name:"考研词汇", desc:"考研英语词 · 精选词库", color:"#ffc45c", icon:"treant",
+    monsters:[["森林树精", "treant"], ["骷髅兵", "skeleton"], ["蝙蝠怪", "bat"]], boss:["天空巨龙", "dragon"],
+    words:[
+      {en:"interact",cn:"互相作用",ipa:"/,ɪntɚ'ækt/",ex:"While the other children interacted and played together, Ted ignored them.",exCn:"当其他孩子们相互交往、一起玩耍时，泰德却不理他们。"},
+      {en:"radioactive",cn:"放射性",ipa:"/'redɪo'æktɪv/",ex:"the problem of how to dispose of radioactive waste",exCn:"如何处理放射性废物的问题"},
+      {en:"react",cn:"反应,起作用",ipa:"/ri'ækt/",ex:"He reacted angrily to the suggestion that he had lied.",exCn:"说他撒谎，他非常生气。"},
+      {en:"transaction",cn:"办理,处理",ipa:"/træn'zækʃən/",ex:"The bank charges a fixed rate for each transaction.",exCn:"银行对每一笔业务收取固定费用。"},
+      {en:"character",cn:"性格,品质,特性",ipa:"/'kærəktɚ/",ex:"He has a cheerful but quiet character.",exCn:"他的性格乐观文静。"},
+      {en:"characteristic",cn:"特有的",ipa:"/,kærəktə'rɪstɪk/",ex:"the highly characteristic (= very typical ) flint walls of the local houses",exCn:"当地房子非常有特色的燧石墙"},
+      {en:"characterize",cn:"表示…的特性",ipa:"/'kærəktə'raɪz/",ex:"Bright colours characterize his paintings.",exCn:"明亮的色彩是他绘画作品的特点。"},
+      {en:"agent",cn:"代理人",ipa:"/'edʒənt/",ex:"Our agent in Rio deals with all our Brazilian business.",exCn:"我们在里约热内卢的业务代表处理我们在巴西的全部业务。"},
+      {en:"agony",cn:"(精神或肉体的)极大痛苦",ipa:"/'æɡəni/",ex:"the agony of arthritis",exCn:"关节炎的剧烈疼痛"},
+      {en:"agitate",cn:"摇动(液体)",ipa:"/ˈædʒɪˌteɪt/",ex:"I must warn you that any mention of Clare agitates your grandmother.",exCn:"我必须提醒你，一提到克莱尔你奶奶就会不安。"},
+      {en:"art",cn:"艺术，美术",ipa:"/ɑrt/",ex:"the Museum of Modern Art in New York",exCn:"纽约现代艺术博物馆"},
+      {en:"artery",cn:"动脉",ipa:"/'ɑrtəri/",ex:"...Connecticut Ave., one of the main arteries of Washington.",exCn:"…康涅狄格大道，华盛顿的主干道之一。"},
+      {en:"articulate",cn:"善于表达的",ipa:"/ɑr'tɪkjulet/",ex:"She is an articulate young woman.",exCn:"她是个善表达的年轻女子。"},
+      {en:"artist",cn:"艺术家，美术家",ipa:"/'ɑrtɪst/",ex:"an exhibition of paintings by local artists",exCn:"当地画家的画展"},
+      {en:"ban",cn:"取缔,查禁",ipa:"/bæn/",ex:"Smoking is banned in the building.",exCn:"大楼内禁止吸烟。"},
+      {en:"abandon",cn:"离弃，丢弃",ipa:"/ə'bændən/",ex:"How could she abandon her own child?",exCn:"她怎么能抛弃自己的孩子？"},
+      {en:"band",cn:"条,带",ipa:"/bænd/",ex:"The band was playing old Beatles songs.",exCn:"乐队正在演奏披头士的老歌。"},
+      {en:"bandage",cn:"绷带",ipa:"/'bændɪdʒ/",ex:"We put some ointment and a bandage on his knee.",exCn:"我们在他的膝盖上涂了些药膏，还缠了一条绷带。"},
+      {en:"bank",cn:"银行",ipa:"/bæŋk/",ex:"the river bank",exCn:"河岸"},
+      {en:"bankrupt",cn:"破产的",ipa:"/'bæŋkrʌpt/",ex:"The firm went bankrupt before the building work was completed.",exCn:"建筑工程尚未竣工，公司就破产了。"},
+      {en:"banner",cn:"旗(帜)",ipa:"/'bænɚ/",ex:"The oil-producing countries joined together under the banner of OPEC.",exCn:"产油国都加入了石油输出国组织。"},
+      {en:"husband",cn:"丈夫",ipa:"/'hʌzbənd/",ex:"Have you met my husband Roy?",exCn:"你见过我的丈夫罗伊吗？"},
+      {en:"urban",cn:"城市的",ipa:"/'ɝbən/",ex:"unemployment in urban areas",exCn:"城市地区的失业状况"},
+      {en:"bar",cn:"条,杆,闩",ipa:"/bɑr/",ex:"...Devil's Herd, the city's most popular country and western bar.",exCn:"…“魔鬼群”，全城最受欢迎的西部乡村酒吧。"},
+      {en:"barbecue",cn:"烤肉",ipa:"/'bɑrbɪkju/",ex:"On New Year's Eve we had a barbecue on the beach.",exCn:"除夕那天我们在海滩上举行了烧烤野餐。"},
+      {en:"bare",cn:"赤裸的,空的",ipa:"/bɛr/",ex:"a ragged child with bare feet",exCn:"一个衣衫褴褛、光着脚的小孩"},
+      {en:"barely",cn:"赤裸裸地,无遮蔽地",ipa:"/'bɛrli/",ex:"She was very old and barely able to walk.",exCn:"她年纪非常大，只能勉强走几步路。"},
+      {en:"bargain",cn:"廉价货",ipa:"/ˈbɑːɡɪn/",ex:"I’ve kept my side of the bargain and I expect you to keep yours.",exCn:"我履行了我的承诺，希望你也履行你的承诺。"},
+      {en:"barn",cn:"谷仓",ipa:"/bɑrn/",ex:"The barn was heaped with grain.",exCn:"谷仓里堆满了粮食。"},
+      {en:"barrel",cn:"桶",ipa:"/'bærəl/",ex:"The wine is aged in oak barrels.",exCn:"这种葡萄酒是用橡木酒桶放陈的。"},
+      {en:"barren",cn:"贫瘠的",ipa:"/'bærən/",ex:"Thousands of years ago the surface was barren desert.",exCn:"很久很久以前，地面还是一片荒漠。"},
+      {en:"barrier",cn:"栅栏,屏障",ipa:"/'bærɪɚ/",ex:"He advocated the removal of trade barriers.",exCn:"他提倡消除贸易壁垒。"},
+      {en:"embarrass",cn:"使困窘,使局促不安",ipa:"/ɪm'bærəs/",ex:"He didn’t want to embarrass her by asking questions.",exCn:"他不想提问让她尴尬。"},
+      {en:"base",cn:"基础,底部",ipa:"/bes/",ex:"India has a good scientific research base.",exCn:"印度有良好的科研基础。"},
+      {en:"ambassador",cn:"大使",ipa:"/æm'bæsədɚ/",ex:"...the German ambassador to Poland.",exCn:"…德国驻波兰大使。"},
+      {en:"baseball",cn:"棒球",ipa:"/'besbɔl/",ex:"His cane answered for a baseball bat.",exCn:"他的手杖可代用棒球棒。"},
+      {en:"basic",cn:"基本的",ipa:"/'besɪk/",ex:"the basic principles of chemistry",exCn:"化学的基本原理"},
+      {en:"basin",cn:"盆,脸盆",ipa:"/'besn/",ex:"a wash basin",exCn:"洗脸盆"},
+      {en:"basis",cn:"基础",ipa:"/'besɪs/",ex:"Their claim had no basis in fact (=  it was not true  ) .",exCn:"他们的说法没有事实根据。"},
+      {en:"basket",cn:"筐",ipa:"/'bæskɪt/",ex:"a shopping basket",exCn:"购物篮"}
+    ]},
+  { id:12, name:"托福词汇", desc:"TOEFL 学术词 · 精选词库", color:"#c9b8ff", icon:"bat",
+    monsters:[["蝙蝠怪", "bat"], ["幽灵", "ghost"], ["火元素", "flame"]], boss:["巨龙", "dragon"],
+    words:[
+      {en:"back",cn:"回原处",ipa:"/bæk/",ex:"I’ll be back in a minute.",exCn:"我马上回来。"},
+      {en:"skill",cn:"技能",ipa:"/skɪl/",ex:"Reading and writing are two different skills.",exCn:"阅读和写作是两种不同的技能。"},
+      {en:"go",cn:"去",ipa:"/go/",ex:"The plate went crashing to the floor.",exCn:"盘子哗啦一声掉在地板上。"},
+      {en:"fish",cn:"鱼",ipa:"/fɪʃ/",ex:"Over 1,500 different species of fish inhabit the waters around the reef.",exCn:"那片礁石周围的水域生活着1,500多种不同的鱼类。"},
+      {en:"set",cn:"(一)套",ipa:"/sɛt/",ex:"a chess set",exCn:"一副国际象棋"},
+      {en:"once",cn:"一次",ipa:"/wʌns/",ex:"I’ve only met her once.",exCn:"我只见过她一面。"},
+      {en:"table",cn:"桌子",ipa:"/'tebl/",ex:"The food was served on long tables.",exCn:"食物放在长餐桌上供应。"},
+      {en:"demand",cn:"要求",ipa:"/dɪ'mænd/",ex:"Production is still increasing faster than demand.",exCn:"生产仍比需求增长快。"},
+      {en:"day",cn:"天",ipa:"/de/",ex:"We spent three days in Paris.",exCn:"我们在巴黎度过了三天。"},
+      {en:"south",cn:"南部",ipa:"/saʊθ/",ex:"Which way is south?",exCn:"哪面是南？"},
+      {en:"local",cn:"当地的",ipa:"/ˈloʊkl/",ex:"local hospital",exCn:"当地医院"},
+      {en:"open",cn:"开的",ipa:"/'opən/",ex:"He threw the door open and ran down the stairs.",exCn:"他猛地打开门，往楼下跑去。"},
+      {en:"cover",cn:"(掩)盖",ipa:"/'kʌvɚ/",ex:"a course covering business law",exCn:"一门包括商业法的课程"},
+      {en:"purpose",cn:"目的",ipa:"/'pɝpəs/",ex:"Nick had no particular purpose in mind when he started.",exCn:"尼克开始的时候头脑中并没有明确的目标。"},
+      {en:"reach",cn:"到达",ipa:"/ritʃ/",ex:"Chelsea could reach the final of the European Cup.",exCn:"切尔西队会进入欧洲杯决赛。"},
+      {en:"various",cn:"不同的",ipa:"/'vɛrɪəs/",ex:"The jacket is available in various colours.",exCn:"这种夹克有好多种颜色可选。"},
+      {en:"late",cn:"晚的",ipa:"/let/",ex:"Sorry I’m late – I overslept.",exCn:"对不起，来晚了——我睡过头了。"},
+      {en:"sometime",cn:"将来(或过去)某个时候",ipa:"/'sʌmtaɪm/",ex:"The sales figures won't be released until sometime next month.",exCn:"销售数据要到下个月的某个时候才会公布。"},
+      {en:"home",cn:"家(乡)",ipa:"/hom/",ex:"They have a beautiful home in California.",exCn:"他们在加州有个美丽的家。"},
+      {en:"European",cn:"欧洲的",ipa:"/'jʊrə'piən/",ex:"European languages",exCn:"欧洲的语言"},
+      {en:"reason",cn:"原因v分析",ipa:"/ˈrizən/",ex:"She has reason to feel guilty.",exCn:"她有理由感到内疚。"},
+      {en:"member",cn:"成员",ipa:"/'mɛmbɚ/",ex:"The majority of union members voted in favour of a strike.",exCn:"大多数工会成员投票赞成罢工。"},
+      {en:"house",cn:"房屋",ipa:"/haʊs/",ex:"a four-bedroom house",exCn:"一幢有四间卧室的房子"},
+      {en:"last",cn:"刚过去的",ipa:"/læst/",ex:"Much has changed since my last visit.",exCn:"自我上次来访后，变化很大。"},
+      {en:"location",cn:"位置",ipa:"/lo'keʃən/",ex:"His apartment is in a really good location.",exCn:"他的公寓地段很好。"},
+      {en:"today",cn:"今天",ipa:"/tə'de/",ex:"Today is my birthday!",exCn:"今天是我的生日！"},
+      {en:"infant",cn:"婴儿",ipa:"/'ɪnfənt/",ex:"An infant’s skin is very sensitive.",exCn:"幼儿的皮肤非常敏感。"},
+      {en:"left",cn:"左边的",ipa:"/lɛft/",ex:"She held out her left hand.",exCn:"她伸出左手。"},
+      {en:"recent",cn:"近来的",ipa:"/'risnt/",ex:"Irving’s most recent book",exCn:"欧文最新的书"},
+      {en:"Europe",cn:"欧洲",ipa:"/'jʊrəp/",ex:"eastern Europe",exCn:"东欧"},
+      {en:"family",cn:"家",ipa:"/'fæməli/",ex:"Do you know the family next door?",exCn:"你认识隔壁那家人吗？"},
+      {en:"site",cn:"位置",ipa:"/saɪt/",ex:"an archaeological site",exCn:"考古现场"},
+      {en:"incorrect",cn:"不正确的",ipa:"/,ɪnkə'rɛkt/",ex:"The information you gave us was incorrect.",exCn:"你给我们的信息不准确。"},
+      {en:"agricultural",cn:"农业的",ipa:"/,ægrɪ'kʌltʃərəl/",ex:"Farmers struggling for survival strip the forests for agricultural land.",exCn:"为生存而挣扎的农民们把森林伐光来作农业用地。"},
+      {en:"generally",cn:"通常",ipa:"/'dʒɛnrəli/",ex:"It could be five years before the drug is generally available.",exCn:"这种药可能还要过五年才能广泛投入市场。"},
+      {en:"themselves",cn:"他(她、它)们自己",ipa:"/ðɛm'sɛlvz/",ex:"Teachers have no choice but to take measures to protect themselves.",exCn:"教师们别无选择，只能采取措施来保护自己。"},
+      {en:"though",cn:"尽管",ipa:"/ðo/",ex:"Though she’s almost 40, she still plans to compete.",exCn:"尽管已经快40岁了，她仍然打算参加比赛。"},
+      {en:"strong",cn:"强烈的",ipa:"/strɔŋ/",ex:"He was a big strong man.",exCn:"他高大健壮。"},
+      {en:"clear",cn:"清晰的(地)",ipa:"/klɪr/",ex:"Snowplows have been out clearing the roads.",exCn:"扫雪机已经出动，去清扫路面了。"},
+      {en:"reduce",cn:"减少",ipa:"/rɪ'dʊs/",ex:"The governor announced a new plan to reduce crime.",exCn:"州长宣布了一项降低犯罪率的新计划。"}
+    ]},
+  { id:13, name:"SAT 词汇", desc:"SAT 高阶词 · 精选词库", color:"#ff8fa8", icon:"skeleton",
+    monsters:[["骷髅兵", "skeleton"], ["蘑菇怪", "mushroom"], ["史莱姆", "slime"]], boss:["森林树精", "treant"],
+    words:[
+      {en:"pharmacy",cn:"药房",ipa:"/'fɑrməsi/",ex:"an all-night pharmacy",exCn:"通宵药店"},
+      {en:"efface",cn:"抹去，抹掉",ipa:"/ɪ'fes/",ex:"Nothing can efface the last picture I have of them from my mind.",exCn:"没有什么能抹去他们在我脑海中留下的最后印象。"},
+      {en:"plastic",cn:"塑料的",ipa:"/'plæstɪk/",ex:"a plastic spoon",exCn:"塑料汤匙"},
+      {en:"clutter",cn:"杂乱",ipa:"/'klʌtɚ/",ex:"Could you get rid of some of that clutter in your bedroom?",exCn:"你能把你卧室那些杂物清理掉一些吗？"},
+      {en:"profession",cn:"职业，专业",ipa:"/prə'fɛʃən/",ex:"people who work in the professions",exCn:"从事专业性工作的人"},
+      {en:"bravo",cn:"喝彩",ipa:"/,brɑ'vo/",ex:"Bravo! Encore!",exCn:"好极了！ 再来一个！"},
+      {en:"augment",cn:"增加",ipa:"/ɔɡ'mɛnt/",ex:"Any surplus was sold to augment their income.",exCn:"所有多余的东西被售卖一空来增加他们的收入。"},
+      {en:"quarrelsome",cn:"喜欢吵架的",ipa:"/'kwɔrəlsəm/",ex:"He became quarrelsome after drinking too much.",exCn:"他喝多了就爱找人吵架。"},
+      {en:"unaccountable",cn:"无责任的",ipa:"/'ʌnə'kaʊntəbl/",ex:"the unaccountable shyness she always felt in Louise’s presence",exCn:"她在路易丝面前总是感到的莫名羞涩"},
+      {en:"surmise",cn:"猜测",ipa:"/sɝ'maɪz/",ex:"There's so little to go on, we can only surmise what happened.",exCn:"几乎没有什么可继续进行的，我们只能猜测发生过的事。"},
+      {en:"celebrity",cn:"名人",ipa:"/sə'lɛbrəti/",ex:"a sporting celebrity",exCn:"体育明星"},
+      {en:"laborious",cn:"勤劳的",ipa:"/lə'bɔrɪəs/",ex:"the laborious business of drying the crops",exCn:"把收获的庄稼晒干这一艰苦的工作"},
+      {en:"petulant",cn:"暴躁的",ipa:"/'pɛtʃələnt/",ex:"His critics say he's just being silly and petulant.",exCn:"批评他的人说，他真是又愚蠢又任性。"},
+      {en:"slope",cn:"斜坡",ipa:"/slop/",ex:"a steep slope",exCn:"陡坡"},
+      {en:"scathe",cn:"损伤",ipa:"/skeið/",ex:"Safety, little scathe on the fabric strength.",exCn:"使用安全，对织物强度的损伤极小。"},
+      {en:"generation",cn:"一代",ipa:"/'dʒɛnə'reʃən/",ex:"Like most of my generation, I had never known a war.",exCn:"和我们这一代的大多数人一样，我并没有经历过战争。"},
+      {en:"brigade",cn:"旅",ipa:"/brɪ'ged/",ex:"Snowmobile brigades delivered food and medicine.",exCn:"雪车队送来了食物和药品。"},
+      {en:"impugn",cn:"指责，非难",ipa:"/ɪm'pjuːn/",ex:"I did not mean to impugn her professional abilities.",exCn:"我并不是怀疑她的专业能力。"},
+      {en:"altimeter",cn:"测高仪",ipa:"/æl'tɪmətɚ/",ex:"And that is where the altimeter stayed for most of the 14-hour journey.",exCn:"在14个小时旅途中的大部分时间里高度计都停留在那个位置。"},
+      {en:"orthodoxy",cn:"正统",ipa:"/'ɔrθədɑksi/",ex:"He challenged the political orthodoxy of his time.",exCn:"他对同时代的正统政治观念提出了质疑。"},
+      {en:"gasoline",cn:"汽油",ipa:"/'gæsəlin/",ex:"A gasoline engine drives the motorboat.",exCn:"汽油引擎推动汽船。"},
+      {en:"hindrance",cn:"障碍",ipa:"/'hɪndrəns/",ex:"A degree is more of a hindrance than a help in British industry.",exCn:"在英国工业界，学位反倒是个累赘。"},
+      {en:"flaunt",cn:"炫耀",ipa:"/flɔnt/",ex:"The rich flaunted their wealth while the poor starved on the streets.",exCn:"富人摆阔，穷人却在大街上饿肚子。"},
+      {en:"toll",cn:"通行费",ipa:"/tol/",ex:"The death toll has risen to 83.",exCn:"死亡人数已上升到83人。"},
+      {en:"assertive",cn:"肯定的",ipa:"/ə'sɝtɪv/",ex:"Women have become more assertive in the past decade.",exCn:"妇女在过去十年已变得更坚定自信。"},
+      {en:"median",cn:"n中值，中位数",ipa:"/'midɪən/",ex:"The median age of the group is 42.",exCn:"该组的中间年龄为42岁。"},
+      {en:"salient",cn:"显著的",ipa:"/'selɪənt/",ex:"the salient points of the report",exCn:"这份报告的要点"},
+      {en:"constructive",cn:"建设性的",ipa:"/kən'strʌktɪv/",ex:"The meeting was very constructive.",exCn:"这次会议很有建设性。"},
+      {en:"anathema",cn:"诅咒",ipa:"/ə'næθəmə/",ex:"Violence was anathema to them.",exCn:"暴力是他们非常厌恶的事。"},
+      {en:"retrograde",cn:"倒退的",ipa:"/'rɛtrəɡred/",ex:"The closure of the factories is seen as a retrograde step .",exCn:"工厂的关闭被认为是一个退步。"},
+      {en:"wherever",cn:"无论什么地方",ipa:"/wɛr'ɛvɚ/",ex:"Children will play wherever they happen to be.",exCn:"小孩子走到哪里玩到哪里。"},
+      {en:"effeminate",cn:"柔弱的",ipa:"/ɪ'fɛmɪnət/",ex:"...a skinny, effeminate guy in lipstick and earrings.",exCn:"...一个抹口红、戴耳环，骨瘦如柴的娘娘腔男人。"},
+      {en:"torrid",cn:"晒热的",ipa:"/'tɔrɪd/",ex:"a torrid love affair",exCn:"狂热的风流韵事"},
+      {en:"dynamic",cn:"动态的",ipa:"/daɪ'næmɪk/",ex:"a dynamic and unstable process",exCn:"不断变化的、不稳定的过程"},
+      {en:"resignation",cn:"辞职",ipa:"/,rɛzɪɡ'neʃən/",ex:"Illness forced his resignation.",exCn:"他不得不因病辞职。"},
+      {en:"literacy",cn:"读写能力",ipa:"/'lɪtərəsi/",ex:"a new adult literacy campaign",exCn:"新一轮成人识字[扫盲]运动"},
+      {en:"dissipate",cn:"浪费",ipa:"/'dɪsɪpet/",ex:"As he thought it over, his anger gradually dissipated.",exCn:"他想明白后，怒气就渐渐消了。"},
+      {en:"imaginary",cn:"虚构的，假想的",ipa:"/ɪ'mædʒɪnɛri/",ex:"As she listened, she played an imaginary piano on her knees.",exCn:"她边听边在膝盖上作弹钢琴状。"},
+      {en:"purposeful",cn:"有目的的",ipa:"/'pɝpəsfl/",ex:"a purposeful and consistent foreign policy",exCn:"明确而一贯的外交政策"},
+      {en:"pervade",cn:"遍及",ipa:"/pɚ'ved/",ex:"A spirit of hopelessness pervaded the country.",exCn:"一种无望的情绪笼罩着该国。"}
+    ]},
+];
+const P6_SCENES = [
+  {id:200, p6:true, name:"校园生活", en:"School Life", emoji:"🏫", color:"#4ade80",
+   desc:"School Life · 12 词", icon:"slime",
+   monsters:[["作业史莱姆","slime"],["粉笔幽灵","ghost"],["考卷蝙蝠","bat"]], boss:["校长巨龙","dragon"],
+   words:[
+     {en:"classroom",cn:"教室",ipa:"/ˈklɑːsruːm/",ex:"We have lessons in the classroom.",exCn:"我们在教室里上课。"},
+     {en:"teacher",cn:"老师",ipa:"/ˈtiːtʃə/",ex:"My teacher is very kind.",exCn:"我的老师很和蔼。"},
+     {en:"homework",cn:"功课",ipa:"/ˈhəʊmwɜːk/",ex:"I do my homework after dinner.",exCn:"我晚饭后做功课。"},
+     {en:"library",cn:"图书馆",ipa:"/ˈlaɪbrəri/",ex:"I borrow books from the library.",exCn:"我从图书馆借书。"},
+     {en:"playground",cn:"操场",ipa:"/ˈpleɪɡraʊnd/",ex:"We play games on the playground.",exCn:"我们在操场上玩游戏。"},
+     {en:"exam",cn:"考试",ipa:"/ɪɡˈzæm/",ex:"I have an English exam tomorrow.",exCn:"我明天有英语考试。"},
+     {en:"subject",cn:"科目",ipa:"/ˈsʌbdʒɪkt/",ex:"My favourite subject is Science.",exCn:"我最喜欢的科目是科学。"},
+     {en:"classmate",cn:"同学",ipa:"/ˈklɑːsmeɪt/",ex:"She is my classmate.",exCn:"她是我的同学。"},
+     {en:"uniform",cn:"校服",ipa:"/ˈjuːnɪfɔːm/",ex:"All students wear a uniform.",exCn:"所有学生都穿校服。"},
+     {en:"lesson",cn:"课",ipa:"/ˈlesn/",ex:"The lesson starts at nine.",exCn:"课九点开始。"},
+     {en:"blackboard",cn:"黑板",ipa:"/ˈblækbɔːd/",ex:"The teacher writes on the blackboard.",exCn:"老师在黑板上写字。"},
+     {en:"recess",cn:"课间休息",ipa:"/rɪˈses/",ex:"We play at recess.",exCn:"我们在课间休息时玩耍。"}
+   ]},
+  {id:201, p6:true, name:"我的家", en:"My Home", emoji:"🏠", color:"#ffb057",
+   desc:"My Home · 12 词", icon:"slime",
+   monsters:[["灰尘史莱姆","slime"],["拖鞋蘑菇","mushroom"],["冰箱幽灵","ghost"]], boss:["屋主巨龙","dragon"],
+   words:[
+     {en:"kitchen",cn:"厨房",ipa:"/ˈkɪtʃɪn/",ex:"Mum is cooking in the kitchen.",exCn:"妈妈在厨房做饭。"},
+     {en:"bedroom",cn:"卧室",ipa:"/ˈbedruːm/",ex:"My bedroom is small but tidy.",exCn:"我的卧室小但整洁。"},
+     {en:"bathroom",cn:"浴室",ipa:"/ˈbɑːθruːm/",ex:"I brush my teeth in the bathroom.",exCn:"我在浴室刷牙。"},
+     {en:"sofa",cn:"沙发",ipa:"/ˈsəʊfə/",ex:"Dad is reading on the sofa.",exCn:"爸爸在沙发上看书。"},
+     {en:"fridge",cn:"冰箱",ipa:"/frɪdʒ/",ex:"The milk is in the fridge.",exCn:"牛奶在冰箱里。"},
+     {en:"balcony",cn:"阳台",ipa:"/ˈbælkəni/",ex:"We grow plants on the balcony.",exCn:"我们在阳台种植物。"},
+     {en:"neighbour",cn:"邻居",ipa:"/ˈneɪbə/",ex:"Our neighbour is very friendly.",exCn:"我们的邻居很友好。"},
+     {en:"pillow",cn:"枕头",ipa:"/ˈpɪləʊ/",ex:"I sleep with a soft pillow.",exCn:"我用软枕头睡觉。"},
+     {en:"wardrobe",cn:"衣柜",ipa:"/ˈwɔːdrəʊb/",ex:"My clothes are in the wardrobe.",exCn:"我的衣服在衣柜里。"},
+     {en:"staircase",cn:"楼梯",ipa:"/ˈsteəkeɪs/",ex:"We walk up the staircase.",exCn:"我们走上楼梯。"},
+     {en:"doorbell",cn:"门铃",ipa:"/ˈdɔːbel/",ex:"Someone rang the doorbell.",exCn:"有人按了门铃。"},
+     {en:"rooftop",cn:"屋顶",ipa:"/ˈruːftɒp/",ex:"We play on the rooftop.",exCn:"我们在屋顶玩。"}
+   ]},
+  {id:202, p6:true, name:"美食", en:"Food & Drinks", emoji:"🍜", color:"#ff8fa8",
+   desc:"Food & Drinks · 12 词", icon:"slime",
+   monsters:[["饭团史莱姆","slime"],["浓汤蘑菇","mushroom"],["油炸蝙蝠","bat"]], boss:["零食巨龙","dragon"],
+   words:[
+     {en:"breakfast",cn:"早餐",ipa:"/ˈbrekfəst/",ex:"I have breakfast at seven.",exCn:"我七点吃早餐。"},
+     {en:"lunch",cn:"午餐",ipa:"/lʌntʃ/",ex:"We eat lunch at school.",exCn:"我们在学校吃午餐。"},
+     {en:"dinner",cn:"晚餐",ipa:"/ˈdɪnə/",ex:"Dinner is ready.",exCn:"晚餐准备好了。"},
+     {en:"noodles",cn:"面条",ipa:"/ˈnuːdlz/",ex:"I like noodles for lunch.",exCn:"我午餐喜欢吃面条。"},
+     {en:"rice",cn:"米饭",ipa:"/raɪs/",ex:"We eat rice every day.",exCn:"我们每天吃米饭。"},
+     {en:"vegetable",cn:"蔬菜",ipa:"/ˈvedʒtəbl/",ex:"Eat more vegetables.",exCn:"多吃蔬菜。"},
+     {en:"snack",cn:"零食",ipa:"/snæk/",ex:"Don't eat too many snacks.",exCn:"别吃太多零食。"},
+     {en:"dessert",cn:"甜点",ipa:"/dɪˈzɜːt/",ex:"We had ice cream for dessert.",exCn:"我们吃冰淇淋当甜点。"},
+     {en:"beverage",cn:"饮料",ipa:"/ˈbevərɪdʒ/",ex:"Water is a healthy beverage.",exCn:"水是健康饮料。"},
+     {en:"recipe",cn:"食谱",ipa:"/ˈresəpi/",ex:"Mum follows a recipe.",exCn:"妈妈照着食谱做菜。"},
+     {en:"chopsticks",cn:"筷子",ipa:"/ˈtʃɒpstɪks/",ex:"I can use chopsticks.",exCn:"我会用筷子。"},
+     {en:"delicious",cn:"美味的",ipa:"/dɪˈlɪʃəs/",ex:"The cake is delicious.",exCn:"蛋糕很好吃。"}
+   ]},
+  {id:203, p6:true, name:"运动", en:"Sports", emoji:"⚽", color:"#5cc8ff",
+   desc:"Sports · 12 词", icon:"slime",
+   monsters:[["汗水史莱姆","slime"],["跑鞋蘑菇","mushroom"],["哨子蝙蝠","bat"]], boss:["冠军巨龙","dragon"],
+   words:[
+     {en:"football",cn:"足球",ipa:"/ˈfʊtbɔːl/",ex:"They play football after school.",exCn:"他们放学后踢足球。"},
+     {en:"basketball",cn:"篮球",ipa:"/ˈbɑːskɪtbɔːl/",ex:"He is playing basketball.",exCn:"他在打篮球。"},
+     {en:"swimming",cn:"游泳",ipa:"/ˈswɪmɪŋ/",ex:"Swimming is good exercise.",exCn:"游泳是很好的运动。"},
+     {en:"running",cn:"跑步",ipa:"/ˈrʌnɪŋ/",ex:"I go running every morning.",exCn:"我每天早上跑步。"},
+     {en:"badminton",cn:"羽毛球",ipa:"/ˈbædmɪntən/",ex:"We play badminton at the park.",exCn:"我们在公园打羽毛球。"},
+     {en:"team",cn:"队伍",ipa:"/tiːm/",ex:"Our team won the game.",exCn:"我们队赢了比赛。"},
+     {en:"coach",cn:"教练",ipa:"/kəʊtʃ/",ex:"The coach trains us hard.",exCn:"教练严格训练我们。"},
+     {en:"match",cn:"比赛",ipa:"/mætʃ/",ex:"The match starts at three.",exCn:"比赛三点开始。"},
+     {en:"victory",cn:"胜利",ipa:"/ˈvɪktəri/",ex:"We celebrated our victory.",exCn:"我们庆祝胜利。"},
+     {en:"exercise",cn:"运动",ipa:"/ˈeksəsaɪz/",ex:"Exercise keeps you healthy.",exCn:"运动让你健康。"},
+     {en:"referee",cn:"裁判",ipa:"/ˌrefəˈriː/",ex:"The referee blew the whistle.",exCn:"裁判吹了哨子。"},
+     {en:"practice",cn:"练习",ipa:"/ˈpræktɪs/",ex:"Practice makes perfect.",exCn:"熟能生巧。"}
+   ]},
+  {id:204, p6:true, name:"天气", en:"Weather", emoji:"🌤️", color:"#8b6cff",
+   desc:"Weather · 12 词", icon:"slime",
+   monsters:[["雨滴史莱姆","slime"],["云朵蘑菇","mushroom"],["风妖蝙蝠","bat"]], boss:["台风巨龙","dragon"],
+   words:[
+     {en:"sunny",cn:"晴朗的",ipa:"/ˈsʌni/",ex:"It is a sunny day.",exCn:"今天是晴天。"},
+     {en:"rainy",cn:"下雨的",ipa:"/ˈreɪni/",ex:"It is a rainy afternoon.",exCn:"这是个下雨的下午。"},
+     {en:"cloudy",cn:"多云的",ipa:"/ˈklaʊdi/",ex:"The sky is cloudy.",exCn:"天空多云。"},
+     {en:"windy",cn:"有风的",ipa:"/ˈwɪndi/",ex:"It is windy today.",exCn:"今天有风。"},
+     {en:"storm",cn:"暴风雨",ipa:"/stɔːm/",ex:"A storm is coming.",exCn:"暴风雨要来了。"},
+     {en:"forecast",cn:"预报",ipa:"/ˈfɔːkɑːst/",ex:"The weather forecast says rain.",exCn:"天气预报说有雨。"},
+     {en:"temperature",cn:"温度",ipa:"/ˈtemprətʃə/",ex:"The temperature is high.",exCn:"温度很高。"},
+     {en:"humid",cn:"潮湿的",ipa:"/ˈhjuːmɪd/",ex:"Hong Kong is humid in summer.",exCn:"香港夏天很潮湿。"},
+     {en:"typhoon",cn:"台风",ipa:"/taɪˈfuːn/",ex:"A typhoon hit the city.",exCn:"台风袭击了城市。"},
+     {en:"rainbow",cn:"彩虹",ipa:"/ˈreɪnbəʊ/",ex:"We saw a rainbow after the rain.",exCn:"雨后我们看到了彩虹。"},
+     {en:"breeze",cn:"微风",ipa:"/briːz/",ex:"A cool breeze blew.",exCn:"吹来一阵凉风。"},
+     {en:"shower",cn:"阵雨",ipa:"/ˈʃaʊə/",ex:"There was a short shower.",exCn:"下了一阵短雨。"}
+   ]},
+  {id:205, p6:true, name:"交通", en:"Transport", emoji:"🚌", color:"#4dd0c1",
+   desc:"Transport · 12 词", icon:"slime",
+   monsters:[["尾气史莱姆","slime"],["路障蘑菇","mushroom"],["喇叭蝙蝠","bat"]], boss:["堵车巨龙","dragon"],
+   words:[
+     {en:"bus",cn:"公交车",ipa:"/bʌs/",ex:"I take the bus to school.",exCn:"我坐公交车上学。"},
+     {en:"train",cn:"火车",ipa:"/treɪn/",ex:"The train is fast.",exCn:"火车很快。"},
+     {en:"ferry",cn:"渡轮",ipa:"/ˈferi/",ex:"We took a ferry to the island.",exCn:"我们坐渡轮去岛上。"},
+     {en:"taxi",cn:"出租车",ipa:"/ˈtæksi/",ex:"Let's take a taxi.",exCn:"我们打车吧。"},
+     {en:"station",cn:"车站",ipa:"/ˈsteɪʃn/",ex:"The station is nearby.",exCn:"车站在附近。"},
+     {en:"ticket",cn:"车票",ipa:"/ˈtɪkɪt/",ex:"I bought a ticket.",exCn:"我买了车票。"},
+     {en:"platform",cn:"站台",ipa:"/ˈplætfɔːm/",ex:"The train is at platform two.",exCn:"火车在二号站台。"},
+     {en:"traffic",cn:"交通",ipa:"/ˈtræfɪk/",ex:"There is a lot of traffic.",exCn:"交通很拥堵。"},
+     {en:"passenger",cn:"乘客",ipa:"/ˈpæsɪndʒə/",ex:"The bus has many passengers.",exCn:"公交车上有很多乘客。"},
+     {en:"crossing",cn:"人行横道",ipa:"/ˈkrɒsɪŋ/",ex:"Use the crossing to cross the road.",exCn:"走人行横道过马路。"},
+     {en:"bicycle",cn:"自行车",ipa:"/ˈbaɪsɪkl/",ex:"He rides a bicycle.",exCn:"他骑自行车。"},
+     {en:"MTR",cn:"港铁",ipa:"/ˌem tiː ˈɑː/",ex:"I take the MTR to work.",exCn:"我坐港铁上班。"}
+   ]},
+  {id:206, p6:true, name:"购物", en:"Shopping", emoji:"🛒", color:"#ffc45c",
+   desc:"Shopping · 12 词", icon:"slime",
+   monsters:[["标签史莱姆","slime"],["价签蘑菇","mushroom"],["收银蝙蝠","bat"]], boss:["购物车巨龙","dragon"],
+   words:[
+     {en:"price",cn:"价格",ipa:"/praɪs/",ex:"What is the price?",exCn:"多少钱？"},
+     {en:"discount",cn:"折扣",ipa:"/ˈdɪskaʊnt/",ex:"There is a discount today.",exCn:"今天有折扣。"},
+     {en:"receipt",cn:"收据",ipa:"/rɪˈsiːt/",ex:"Keep the receipt.",exCn:"保留收据。"},
+     {en:"cashier",cn:"收银员",ipa:"/kæˈʃɪə/",ex:"Pay at the cashier.",exCn:"在收银员处付款。"},
+     {en:"coupon",cn:"优惠券",ipa:"/ˈkuːpɒn/",ex:"I have a coupon.",exCn:"我有优惠券。"},
+     {en:"refund",cn:"退款",ipa:"/ˈriːfʌnd/",ex:"I asked for a refund.",exCn:"我要求退款。"},
+     {en:"size",cn:"尺寸",ipa:"/saɪz/",ex:"What size do you want?",exCn:"你要什么尺寸？"},
+     {en:"fitting",cn:"试衣",ipa:"/ˈfɪtɪŋ/",ex:"The fitting room is there.",exCn:"试衣间在那边。"},
+     {en:"bargain",cn:"便宜货",ipa:"/ˈbɑːɡɪn/",ex:"This is a real bargain.",exCn:"这真是个便宜货。"},
+     {en:"trolley",cn:"手推车",ipa:"/ˈtrɒli/",ex:"Grab a trolley at the entrance.",exCn:"在入口拿辆手推车。"},
+     {en:"aisle",cn:"过道",ipa:"/aɪl/",ex:"The snacks are in aisle five.",exCn:"零食在五号过道。"},
+     {en:"checkout",cn:"结账",ipa:"/ˈtʃekaʊt/",ex:"We went to the checkout.",exCn:"我们去结账。"}
+   ]},
+  {id:207, p6:true, name:"家人", en:"Family", emoji:"👨‍👩‍👧", color:"#ff7a9c",
+   desc:"Family · 12 词", icon:"slime",
+   monsters:[["袜子史莱姆","slime"],["家务蘑菇","mushroom"],["唠叨蝙蝠","bat"]], boss:["大家长巨龙","dragon"],
+   words:[
+     {en:"parents",cn:"父母",ipa:"/ˈpeərənts/",ex:"My parents work hard.",exCn:"我父母工作努力。"},
+     {en:"sibling",cn:"兄弟姐妹",ipa:"/ˈsɪblɪŋ/",ex:"I have one sibling.",exCn:"我有一个兄弟姐妹。"},
+     {en:"grandparents",cn:"祖父母",ipa:"/ˈɡrænpeərənts/",ex:"My grandparents live nearby.",exCn:"我祖父母住在附近。"},
+     {en:"cousin",cn:"堂表兄弟姐妹",ipa:"/ˈkʌzn/",ex:"My cousin is my age.",exCn:"我表姐和我同龄。"},
+     {en:"uncle",cn:"叔叔",ipa:"/ˈʌŋkl/",ex:"My uncle is a doctor.",exCn:"我叔叔是医生。"},
+     {en:"aunt",cn:"阿姨",ipa:"/ɑːnt/",ex:"My aunt lives in Shenzhen.",exCn:"我阿姨住在深圳。"},
+     {en:"relative",cn:"亲戚",ipa:"/ˈrelətɪv/",ex:"We have many relatives.",exCn:"我们有很多亲戚。"},
+     {en:"teenager",cn:"青少年",ipa:"/ˈtiːneɪdʒə/",ex:"He is a teenager now.",exCn:"他现在是青少年了。"},
+     {en:"elderly",cn:"年长的",ipa:"/ˈeldəli/",ex:"We help the elderly.",exCn:"我们帮助老人。"},
+     {en:"household",cn:"家庭",ipa:"/ˈhaʊshəʊld/",ex:"There are five in our household.",exCn:"我们家有五口人。"},
+     {en:"newborn",cn:"新生儿",ipa:"/ˈnjuːbɔːn/",ex:"The newborn baby sleeps a lot.",exCn:"新生儿睡很多。"},
+     {en:"together",cn:"一起",ipa:"/təˈɡeðə/",ex:"We eat dinner together.",exCn:"我们一起吃晚饭。"}
+   ]},
+  {id:208, p6:true, name:"动物", en:"Animals", emoji:"🐾", color:"#7dd87d",
+   desc:"Animals · 12 词", icon:"slime",
+   monsters:[["爪印史莱姆","slime"],["象鼻蘑菇","mushroom"],["夜行蝙蝠","bat"]], boss:["丛林巨龙","dragon"],
+   words:[
+     {en:"puppy",cn:"小狗",ipa:"/ˈpʌpi/",ex:"The puppy is cute.",exCn:"小狗很可爱。"},
+     {en:"kitten",cn:"小猫",ipa:"/ˈkɪtn/",ex:"The kitten is sleeping.",exCn:"小猫在睡觉。"},
+     {en:"elephant",cn:"大象",ipa:"/ˈelɪfənt/",ex:"The elephant is huge.",exCn:"大象很巨大。"},
+     {en:"giraffe",cn:"长颈鹿",ipa:"/dʒəˈrɑːf/",ex:"The giraffe is tall.",exCn:"长颈鹿很高。"},
+     {en:"tiger",cn:"老虎",ipa:"/ˈtaɪɡə/",ex:"The tiger is strong.",exCn:"老虎很强壮。"},
+     {en:"panda",cn:"熊猫",ipa:"/ˈpændə/",ex:"Pandas eat bamboo.",exCn:"熊猫吃竹子。"},
+     {en:"dolphin",cn:"海豚",ipa:"/ˈdɒlfɪn/",ex:"Dolphins are clever.",exCn:"海豚很聪明。"},
+     {en:"eagle",cn:"鹰",ipa:"/ˈiːɡl/",ex:"An eagle flew high.",exCn:"一只鹰飞得很高。"},
+     {en:"jungle",cn:"丛林",ipa:"/ˈdʒʌŋɡl/",ex:"The jungle is dark.",exCn:"丛林很暗。"},
+     {en:"habitat",cn:"栖息地",ipa:"/ˈhæbɪtæt/",ex:"This is the panda's habitat.",exCn:"这是熊猫的栖息地。"},
+     {en:"wild",cn:"野生的",ipa:"/waɪld/",ex:"Wild animals live here.",exCn:"野生动物住在这里。"},
+     {en:"feed",cn:"喂养",ipa:"/fiːd/",ex:"Don't feed the animals.",exCn:"不要喂动物。"}
+   ]},
+  {id:209, p6:true, name:"节日", en:"Festivals", emoji:"🎉", color:"#ff6b8b",
+   desc:"Festivals · 12 词", icon:"slime",
+   monsters:[["灯谜史莱姆","slime"],["月饼蘑菇","mushroom"],["焰火蝙蝠","bat"]], boss:["年兽巨龙","dragon"],
+   words:[
+     {en:"birthday",cn:"生日",ipa:"/ˈbɜːθdeɪ/",ex:"Today is my birthday.",exCn:"今天是我的生日。"},
+     {en:"celebration",cn:"庆祝",ipa:"/ˌselɪˈbreɪʃn/",ex:"The celebration was fun.",exCn:"庆祝活动很好玩。"},
+     {en:"firework",cn:"烟花",ipa:"/ˈfaɪəwɜːk/",ex:"We watched fireworks.",exCn:"我们看了烟花。"},
+     {en:"decoration",cn:"装饰",ipa:"/ˌdekəˈreɪʃn/",ex:"We put up decorations.",exCn:"我们挂了装饰品。"},
+     {en:"gift",cn:"礼物",ipa:"/ɡɪft/",ex:"I got a nice gift.",exCn:"我收到了一份好礼物。"},
+     {en:"lantern",cn:"灯笼",ipa:"/ˈlæntən/",ex:"The lantern is red.",exCn:"灯笼是红色的。"},
+     {en:"parade",cn:"游行",ipa:"/pəˈreɪd/",ex:"There was a parade.",exCn:"有一场游行。"},
+     {en:"costume",cn:"戏服",ipa:"/ˈkɒstjuːm/",ex:"He wore a costume.",exCn:"他穿着戏服。"},
+     {en:"reunion",cn:"团聚",ipa:"/ˌriːˈjuːniən/",ex:"We had a family reunion.",exCn:"我们家庭团聚了。"},
+     {en:"greeting",cn:"问候",ipa:"/ˈɡriːtɪŋ/",ex:"I sent a greeting card.",exCn:"我寄了贺卡。"},
+     {en:"party",cn:"聚会",ipa:"/ˈpɑːti/",ex:"We had a birthday party.",exCn:"我们办了生日派对。"},
+     {en:"tradition",cn:"传统",ipa:"/trəˈdɪʃn/",ex:"It is an old tradition.",exCn:"这是个古老的传统。"}
+   ]},
+  {id:210, p6:true, name:"科技", en:"Technology", emoji:"💻", color:"#6ca8ff",
+   desc:"Technology · 12 词", icon:"slime",
+   monsters:[["乱码史莱姆","slime"],["像素蘑菇","mushroom"],["弹窗蝙蝠","bat"]], boss:["系统巨龙","dragon"],
+   words:[
+     {en:"computer",cn:"电脑",ipa:"/kəmˈpjuːtə/",ex:"I use a computer.",exCn:"我用电脑。"},
+     {en:"smartphone",cn:"智能手机",ipa:"/ˈsmɑːtfəʊn/",ex:"My smartphone is new.",exCn:"我的智能手机是新的。"},
+     {en:"internet",cn:"互联网",ipa:"/ˈɪntənet/",ex:"I search the internet.",exCn:"我上网搜索。"},
+     {en:"password",cn:"密码",ipa:"/ˈpɑːswɜːd/",ex:"Keep your password safe.",exCn:"保管好你的密码。"},
+     {en:"message",cn:"消息",ipa:"/ˈmesɪdʒ/",ex:"I sent a message.",exCn:"我发了条消息。"},
+     {en:"camera",cn:"相机",ipa:"/ˈkæmərə/",ex:"She has a camera.",exCn:"她有一台相机。"},
+     {en:"download",cn:"下载",ipa:"/ˌdaʊnˈləʊd/",ex:"I download the app.",exCn:"我下载了这个应用。"},
+     {en:"charging",cn:"充电",ipa:"/ˈtʃɑːdʒɪŋ/",ex:"My phone is charging.",exCn:"我的手机在充电。"},
+     {en:"app",cn:"应用",ipa:"/æp/",ex:"This app is useful.",exCn:"这个应用很有用。"},
+     {en:"screen",cn:"屏幕",ipa:"/skriːn/",ex:"Don't stare at the screen.",exCn:"别盯着屏幕。"},
+     {en:"keyboard",cn:"键盘",ipa:"/ˈkiːbɔːd/",ex:"The keyboard is clean.",exCn:"键盘很干净。"},
+     {en:"online",cn:"在线的",ipa:"/ˌɒnˈlaɪn/",ex:"We have an online class.",exCn:"我们有一节网课。"}
+   ]},
+  {id:211, p6:true, name:"健康", en:"Health", emoji:"🏥", color:"#59d6a0",
+   desc:"Health · 12 词", icon:"slime",
+   monsters:[["细菌史莱姆","slime"],["药丸蘑菇","mushroom"],["病毒蝙蝠","bat"]], boss:["病魔巨龙","dragon"],
+   words:[
+     {en:"doctor",cn:"医生",ipa:"/ˈdɒktə/",ex:"The doctor helped me.",exCn:"医生帮助了我。"},
+     {en:"nurse",cn:"护士",ipa:"/nɜːs/",ex:"The nurse is kind.",exCn:"护士很和蔼。"},
+     {en:"medicine",cn:"药",ipa:"/ˈmedsn/",ex:"Take the medicine.",exCn:"吃药。"},
+     {en:"headache",cn:"头痛",ipa:"/ˈhedeɪk/",ex:"I have a headache.",exCn:"我头痛。"},
+     {en:"fever",cn:"发烧",ipa:"/ˈfiːvə/",ex:"She has a fever.",exCn:"她发烧了。"},
+     {en:"healthy",cn:"健康的",ipa:"/ˈhelθi/",ex:"Stay healthy.",exCn:"保持健康。"},
+     {en:"hygiene",cn:"卫生",ipa:"/ˈhaɪdʒiːn/",ex:"Good hygiene is important.",exCn:"良好的卫生很重要。"},
+     {en:"dentist",cn:"牙医",ipa:"/ˈdentɪst/",ex:"I visit the dentist.",exCn:"我去看牙医。"},
+     {en:"vaccine",cn:"疫苗",ipa:"/ˈvæksiːn/",ex:"The vaccine protects you.",exCn:"疫苗保护你。"},
+     {en:"recovery",cn:"康复",ipa:"/rɪˈkʌvəri/",ex:"His recovery was quick.",exCn:"他康复得很快。"},
+     {en:"rest",cn:"休息",ipa:"/rest/",ex:"You need more rest.",exCn:"你需要多休息。"},
+     {en:"balanced",cn:"均衡的",ipa:"/ˈbælənst/",ex:"Eat a balanced diet.",exCn:"饮食要均衡。"}
+   ]}
+];
+const ALL_WORDS = LEVELS.flatMap(l=>l.words.map(w=>({...w,lv:l.id})));
+const P6_WORDS = P6_SCENES.flatMap(l=>l.words.map(w=>({...w,lv:l.id})));
+const keyOf = w => w.en.toLowerCase();
+
+/* ============ 自定义词库 / 动态关卡 ============ */
+function catOf(w){ const c=String(w.cat||"").trim(); return c||"未分类"; }
+function groupByCat(words){
+  const g={}; words.forEach(w=>{const c=catOf(w);(g[c]=g[c]||[]).push(w);});
+  return Object.keys(g).sort((a,b)=>a.localeCompare(b,"zh")).map(c=>({cat:c,words:g[c]}));
+}
+function getLevels(){
+  const list=[...LEVELS];
+  if(!S.custom.length)return list;
+  const mk=(id,name,desc,words)=>({
+    id, custom:true, name, desc, color:"#ffc45c", icon:"flame",
+    monsters:[["火元素","flame"],["幽灵","ghost"],["蝙蝠怪","bat"]], boss:["巨龙","dragon"],
+    words, per:words.length<6?2:3, bossPer:Math.max(3,Math.min(5,words.length))
+  });
+  const groups=groupByCat(S.custom);
+  const short=c=>c.length>10?c.slice(0,10)+"…":c;
+  if(groups.length<=1){
+    const g=groups[0]||{cat:"未分类",words:S.custom};
+    list.push(mk(99,"我的词库",`${g.cat} · ${g.words.length} 个词`,g.words));
+  }else{
+    groups.forEach((g,i)=>list.push(mk(100+i,`我的词库·${short(g.cat)}`,`${g.cat} 分类 · ${g.words.length} 个词`,g.words)));
+    list.push(mk(99,"我的词库·全部混合",`全部 ${S.custom.length} 词混合`,S.custom));
+  }
+  return list;
+}
+function findWord(k){ return ALL_WORDS.concat(P6_WORDS,S.custom).find(w=>keyOf(w)===String(k).toLowerCase()); }
+function normWord(w){
+  return {en:String(w.en||"").trim(),cn:String(w.cn||"").trim(),cat:catOf(w),
+    ipa:String(w.ipa||"").trim(),ex:String(w.ex||"").trim(),exCn:String(w.exCn||"").trim()};
+}
+
+/* ============ 状态 ============ */
+const SAVE_KEY = "wordQuestSave_v1";
+const S = {
+  view:"map", lv:1, exp:0, expNext:100, hp:100, maxHp:100, atk:12, gold:0,
+  unlocked:1, cleared:[], wrong:{}, muted:false, battle:null, custom:[],
+  mode:"quest", best:{blitz:0,spell:0},   chal:null, gifts:[], pet:defaultPet()
+};
+let MEM=null;
+const PET_TYPES=[
+  {id:"cat",em:"🐱",name:"咪咪"},{id:"dog",em:"🐶",name:"汪汪"},
+  {id:"rabbit",em:"🐰",name:"白白"},{id:"fox",em:"🦊",name:"小狐"},
+  {id:"panda",em:"🐼",name:"团团"},{id:"dragon",em:"🐉",name:"阿龙"}
+];
+const SNACKS=[
+  {id:"apple",em:"🍎",nm:"苹果",price:10,hunger:12,mood:2,exp:2},
+  {id:"milk",em:"🥛",nm:"牛奶",price:15,hunger:15,mood:5,exp:3},
+  {id:"fish",em:"🐟",nm:"小鱼干",price:25,hunger:25,mood:10,exp:5},
+  {id:"cake",em:"🎂",nm:"蛋糕",price:40,hunger:20,mood:25,exp:8}
+];
+function defaultPet(){return {type:"cat",hunger:60,mood:60,exp:0,snacks:{},checkin:{last:"",streak:0},lastSettle:"",fedAt:""};}
+function normPet(p){
+  const b=defaultPet(); if(!p||typeof p!=="object")return b;
+  const o={...b,...p};
+  o.type=PET_TYPES.some(x=>x.id===o.type)?o.type:"cat";
+  o.hunger=Math.max(0,Math.min(100,+o.hunger||0));
+  o.mood=Math.max(0,Math.min(100,+o.mood||0));
+  o.exp=Math.max(0,+o.exp||0);
+  o.snacks=(o.snacks&&typeof o.snacks==="object")?o.snacks:{};
+  o.checkin=(o.checkin&&typeof o.checkin==="object")?{last:String(o.checkin.last||""),streak:Math.max(0,+o.checkin.streak||0)}:b.checkin;
+  o.lastSettle=String(o.lastSettle||""); o.fedAt=String(o.fedAt||"");
+  return o;
+}
+function petName(){const t=PET_TYPES.find(x=>x.id===S.pet.type);return t?t.name:"咪咪";}
+function petEmoji(){const t=PET_TYPES.find(x=>x.id===S.pet.type);return t?t.em:"🐱";}
+function petLevel(){return Math.min(10,Math.floor(S.pet.exp/50)+1);}
+function todayStr(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function dayDiff(a,b){
+  const A=String(a).split("-").map(Number),B=String(b).split("-").map(Number);
+  if(A.length<3||B.length<3||A.some(isNaN)||B.some(isNaN))return 0;
+  return Math.round((Date.UTC(B[0],B[1]-1,B[2])-Date.UTC(A[0],A[1]-1,A[2]))/86400000);
+}
+function save(){
+  try{localStorage.setItem(SAVE_KEY,JSON.stringify({lv:S.lv,exp:S.exp,expNext:S.expNext,hp:S.hp,maxHp:S.maxHp,atk:S.atk,gold:S.gold,unlocked:S.unlocked,cleared:S.cleared,wrong:S.wrong,muted:S.muted,custom:S.custom,best:S.best,gifts:S.gifts,pet:S.pet}));}catch(e){}
+}
+function load(){
+  S.pet=normPet(S.pet);
+  try{
+    const d=JSON.parse(localStorage.getItem(SAVE_KEY)||"null");
+    if(!d)return;
+    ["lv","exp","expNext","hp","maxHp","atk","gold","unlocked"].forEach(k=>{if(typeof d[k]==="number")S[k]=d[k];});
+    if(Array.isArray(d.cleared))S.cleared=d.cleared;
+    if(d.wrong&&typeof d.wrong==="object")S.wrong=d.wrong;
+    if(typeof d.muted==="boolean")S.muted=d.muted;
+    if(Array.isArray(d.custom))S.custom=d.custom.filter(w=>w&&w.en&&w.cn).map(normWord);
+    if(d.best&&typeof d.best==="object")S.best={blitz:+d.best.blitz||0,spell:+d.best.spell||0};
+    S.gifts=Array.isArray(d.gifts)?d.gifts.filter(x=>typeof x==="string"):[];
+    S.pet=normPet(d.pet);
+    if(S.hp>S.maxHp)S.hp=S.maxHp;
+  }catch(e){}
+}
+
+/* ============ SVG 素材 ============ */
+const EYES = (cx1,cx2,cy,r)=>`<ellipse cx="${cx1}" cy="${cy}" rx="${r}" ry="${r*1.25}" fill="#fff"/><ellipse cx="${cx2}" cy="${cy}" rx="${r}" ry="${r*1.25}" fill="#fff"/><circle cx="${cx1+1}" cy="${cy+2}" r="${r*.5}" fill="#1a1030"/><circle cx="${cx2+1}" cy="${cy+2}" r="${r*.5}" fill="#1a1030"/>`;
+const ART = {
+  slime:`<svg viewBox="0 0 200 160"><ellipse cx="100" cy="142" rx="60" ry="9" fill="#0005"/><path d="M40 130 Q32 62 100 52 Q168 62 160 130 Z" fill="#4ade80"/><path d="M40 130 Q32 62 100 52 Q168 62 160 130 Z" fill="url(#g1)" opacity=".35"/><defs><linearGradient id="g1" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>${EYES(78,122,96,11)}<path d="M86 115 Q100 126 114 115" stroke="#1a5c34" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="58" cy="112" rx="9" ry="5" fill="#ff8fa8" opacity=".55"/><ellipse cx="142" cy="112" rx="9" ry="5" fill="#ff8fa8" opacity=".55"/><ellipse cx="74" cy="70" rx="12" ry="6" fill="#fff" opacity=".35" transform="rotate(-20 74 70)"/></svg>`,
+  mushroom:`<svg viewBox="0 0 200 160"><ellipse cx="100" cy="142" rx="55" ry="8" fill="#0005"/><path d="M78 92 h44 v40 q0 12 -22 12 t-22 -12 z" fill="#f3e6cf"/><path d="M32 92 Q40 26 100 26 Q160 26 168 92 Z" fill="#ff6b6b"/><circle cx="70" cy="62" r="11" fill="#fff1d6"/><circle cx="125" cy="52" r="13" fill="#fff1d6"/><circle cx="105" cy="80" r="8" fill="#fff1d6"/>${EYES(86,114,110,8)}<path d="M92 125 Q100 131 108 125" stroke="#a35454" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+  treant:`<svg viewBox="0 0 200 160"><ellipse cx="100" cy="145" rx="62" ry="9" fill="#0005"/><path d="M76 145 L82 84 h36 l6 61 z" fill="#7a4a2b"/><path d="M84 70 Q55 42 42 62 Q62 58 74 82 Z M116 70 Q145 42 158 62 Q138 58 126 82 Z" fill="#8b5a34"/><circle cx="100" cy="48" r="42" fill="#3f9d5a"/><circle cx="70" cy="60" r="26" fill="#4db568"/><circle cx="132" cy="58" r="27" fill="#4db568"/><circle cx="100" cy="32" r="28" fill="#57c67a"/>${EYES(86,114,58,9)}<path d="M88 76 Q100 86 112 76" stroke="#20552f" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
+  bat:`<svg viewBox="0 0 200 160"><ellipse cx="100" cy="142" rx="52" ry="8" fill="#0005"/><path d="M82 78 Q40 46 20 76 Q40 70 52 92 Q62 74 82 96 Z M118 78 Q160 46 180 76 Q160 70 148 92 Q138 74 118 96 Z" fill="#7b5cc4"/><ellipse cx="100" cy="92" rx="30" ry="38" fill="#9380e0"/><path d="M80 60 L74 34 L92 52 Z M120 60 L126 34 L108 52 Z" fill="#9380e0"/><circle cx="89" cy="84" r="6" fill="#ff5470"/><circle cx="111" cy="84" r="6" fill="#ff5470"/><circle cx="89" cy="84" r="2.5" fill="#fff"/><circle cx="111" cy="84" r="2.5" fill="#fff"/><path d="M92 104 l8 8 8 -8" stroke="#3a2a6b" stroke-width="3" fill="none"/></svg>`,
+  skeleton:`<svg viewBox="0 0 200 160"><ellipse cx="100" cy="144" rx="50" ry="8" fill="#0005"/><path d="M84 96 h32 v32 h-32z" fill="#e8e2d4"/><path d="M88 100 h24 M88 108 h24 M88 116 h24" stroke="#b9b09d" stroke-width="2"/><path d="M72 100 l-14 26 M128 100 l14 26" stroke="#e8e2d4" stroke-width="9" stroke-linecap="round"/><ellipse cx="100" cy="62" rx="36" ry="34" fill="#f2ecdd"/><path d="M68 76 q32 22 64 0" stroke="#cfc6b2" stroke-width="3" fill="none"/><ellipse cx="86" cy="58" rx="10" ry="11" fill="#2a2038"/><ellipse cx="114" cy="58" rx="10" ry="11" fill="#2a2038"/><circle cx="86" cy="58" r="4" fill="#ff5470"/><circle cx="114" cy="58" r="4" fill="#ff5470"/><path d="M100 70 l-5 9 h10 z" fill="#2a2038"/><path d="M88 84 h24 M94 84 v7 M100 84 v7 M106 84 v7" stroke="#a89e8a" stroke-width="2"/></svg>`,
+  ghost:`<svg viewBox="0 0 200 160"><ellipse cx="100" cy="142" rx="48" ry="8" fill="#0005"/><path d="M58 138 Q50 60 100 44 Q150 60 142 138 l-14 -12 -14 12 -14 -12 -14 12 -14 -12 z" fill="#cfe8ff" opacity=".92"/><ellipse cx="84" cy="80" rx="9" ry="12" fill="#3a4a7a"/><ellipse cx="116" cy="80" rx="9" ry="12" fill="#3a4a7a"/><ellipse cx="100" cy="104" rx="9" ry="12" fill="#3a4a7a"/><ellipse cx="64" cy="98" rx="8" ry="5" fill="#8fd8ff" opacity=".6"/><ellipse cx="136" cy="98" rx="8" ry="5" fill="#8fd8ff" opacity=".6"/></svg>`,
+  flame:`<svg viewBox="0 0 200 160"><ellipse cx="100" cy="142" rx="52" ry="8" fill="#0005"/><path d="M100 22 Q132 60 132 90 Q132 124 100 132 Q68 124 68 90 Q68 62 92 40 Q88 64 100 72 Q112 56 100 22 Z" fill="#ff7a3d"/><path d="M100 60 Q118 82 118 100 Q118 120 100 124 Q82 120 82 100 Q82 82 100 60 Z" fill="#ffd45c"/><ellipse cx="88" cy="100" rx="6" ry="8" fill="#5a2410"/><ellipse cx="112" cy="100" rx="6" ry="8" fill="#5a2410"/><path d="M90 114 Q100 120 110 114" stroke="#8a3410" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+  dragon:`<svg viewBox="0 0 200 160"><ellipse cx="100" cy="146" rx="66" ry="9" fill="#0005"/><path d="M56 96 Q18 54 14 92 Q34 84 48 112 Z M144 96 Q182 54 186 92 Q166 84 152 112 Z" fill="#6b4fd8"/><path d="M58 138 Q52 74 100 56 Q148 74 142 138 Z" fill="#8b6cff"/><path d="M76 78 L70 44 L94 66 Z M124 78 L130 44 L106 66 Z" fill="#a98bff"/><path d="M100 66 L92 40 L108 40 Z" fill="#ffc45c"/><circle cx="84" cy="94" r="9" fill="#fff"/><circle cx="116" cy="94" r="9" fill="#fff"/><circle cx="86" cy="96" r="4" fill="#1a1030"/><circle cx="118" cy="96" r="4" fill="#1a1030"/><path d="M84 114 Q100 126 116 114" stroke="#3a2a6b" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M90 112 l3 8 4 -8 M106 112 l4 8 3 -8" fill="#fff"/></svg>`
+};
+const HERO_SVG = `<svg viewBox="0 0 80 100"><ellipse cx="40" cy="94" rx="26" ry="5" fill="#0006"/><path d="M24 88 L28 56 h24 l4 32 z" fill="#4a63b8"/><path d="M22 58 h36 l-4 -12 h-28 z" fill="#6d84db"/><path d="M40 20 q18 0 18 20 v8 h-36 v-8 q0 -20 18 -20z" fill="#8fa5f0"/><path d="M40 20 v28" stroke="#5a72c9" stroke-width="2"/><path d="M30 34 h20" stroke="#c9d6ff" stroke-width="5" stroke-linecap="round"/><ellipse cx="34" cy="42" rx="3" ry="4" fill="#1b2450"/><ellipse cx="46" cy="42" rx="3" ry="4" fill="#1b2450"/><path d="M64 30 L70 78" stroke="#d8e0ff" stroke-width="6" stroke-linecap="round"/><path d="M64 28 l10 -8 -2 12 z" fill="#fff"/><path d="M58 72 h14" stroke="#ffc45c" stroke-width="5" stroke-linecap="round"/></svg>`;
+const SHIELD_SVG = `<svg viewBox="0 0 32 32"><path d="M16 3 L27 7 v9 q0 8 -11 13 Q5 24 5 16 V7z" fill="#fff"/></svg>`;
+
+/* ============ 音效 ============ */
+let AC=null;
+function ac(){ if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}} return AC; }
+function tone(freq,dur,type,vol,delay){
+  if(S.muted)return; const c=ac(); if(!c)return;
+  const t=c.currentTime+(delay||0), o=c.createOscillator(), g=c.createGain();
+  o.type=type||"sine"; o.frequency.setValueAtTime(freq,t);
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol||.08,t+.012);
+  g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g); g.connect(c.destination); o.start(t); o.stop(t+dur+.02);
+}
+const SFX={
+  hit(){tone(180,.12,"square",.09);tone(90,.18,"sawtooth",.06,.04);},
+  crit(){tone(320,.1,"square",.09);tone(480,.1,"square",.08,.07);tone(720,.16,"triangle",.07,.14);},
+  hurt(){tone(140,.22,"sawtooth",.1);tone(70,.26,"square",.06,.03);},
+  win(){[523,659,784,1047].forEach((f,i)=>tone(f,.28,"triangle",.08,i*.1));},
+  lose(){[400,330,260,180].forEach((f,i)=>tone(f,.3,"sine",.08,i*.12));},
+  level(){[659,880,1175].forEach((f,i)=>tone(f,.35,"sine",.09,i*.11));},
+  click(){tone(520,.05,"sine",.04);}
+};
+function speak(txt){
+  if(S.muted||!("speechSynthesis" in window))return;
+  try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(txt); u.lang="en-US"; u.rate=.82; speechSynthesis.speak(u); }catch(e){}
+}
+
+/* ============ 工具 ============ */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),1700);}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function pickUnique(pool,n,exclude){
+  const src=shuffle(pool.filter(x=>!exclude||keyOf(x)!==keyOf(exclude)));
+  return src.slice(0,n);
+}
+// 干扰项：先本关、再全局兜底，保证永远凑够 n 个且不与正确答案重复
+function optsFor(word,pool,field,n){
+  const right=word[field], seen=new Set([right]), out=[];
+  for(const src of [shuffle(pool),shuffle(ALL_WORDS),shuffle(S.custom)]){
+    for(const w of src){
+      if(out.length>=n)break;
+      const v=w[field]; if(!v||seen.has(v))continue;
+      seen.add(v); out.push(v);
+    }
+    if(out.length>=n)break;
+  }
+  let i=1;
+  while(out.length<n){const v=right+"·"+i++;if(!seen.has(v)){seen.add(v);out.push(v);}}
+  return out;
+}
+function showModal(html){$("mbox").innerHTML=html;$("modal").classList.add("on");}
+function hideModal(){$("modal").classList.remove("on");}
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))hideModal();});
+
+/* ============ HUD / 地图 ============ */
+function renderHUD(){
+  $("avatar").innerHTML=SHIELD_SVG;
+  $("lv").textContent=S.lv;
+  $("hpBar").style.width=Math.max(0,S.hp/S.maxHp*100)+"%";
+  $("hpTxt").textContent=Math.max(0,Math.round(S.hp))+"/"+S.maxHp;
+  $("expBar").style.width=Math.min(100,S.exp/S.expNext*100)+"%";
+  $("expTxt").textContent=Math.round(S.exp)+"/"+S.expNext;
+  $("gold").textContent=S.gold;
+  $("soundBtn").textContent=S.muted?"♪ 关":"♪ 开";
+}
+function renderMap(){
+  $("customCount").textContent=S.custom.length;
+  $("petHomeEm").textContent=petEmoji();
+  const done=S.pet.checkin.last===todayStr();
+  $("petHomeTip").textContent=done?`已打卡 · 连续 ${S.pet.checkin.streak} 天 · 点进去喂${petName()}`:`每天打卡领金币，买零食养${petName()}`;
+  if(S.mode==="p6"){
+    const doneCount=P6_SCENES.filter(l=>S.cleared.includes(l.id)).length;
+    $("mapList").innerHTML=`<div class="p6head">小六专属 · <b>12 个生活场景</b>，点一个就开打<br>已通关 <b>${doneCount}/12</b> 个场景 · 答错的词会进错词本追杀你</div>
+      <div class="p6grid">${P6_SCENES.map(l=>{
+        const done=S.cleared.includes(l.id);
+        return `<div class="p6card ${done?'done':''}" data-p6="${l.id}" style="border-color:${done?'#4ade8066':l.color+'55'}">
+          ${done?'<span class="done">✓ 已通关</span>':''}
+          <span class="em">${l.emoji}</span><div class="nm">${l.name}</div><div class="en">${l.en}</div><div class="ct">12 词 · 3 小怪 + Boss</div></div>`;
+      }).join("")}</div>`;
+    document.querySelectorAll(".p6card").forEach(c=>c.onclick=()=>{
+      SFX.click(); startBattle(+c.dataset.p6);
+    });
+    return;
+  }
+  if(S.mode!=="quest"){
+    const isB=S.mode==="blitz";
+    $("mapList").innerHTML=`<div class="modeinfo"><h3>${isB?"极速抢答":"拼写挑战"}</h3>
+      <p>${isB?"60 秒内尽可能多答对。答对 +1，答错扣 3 秒。<br>题目来自已解锁关卡和你的自建词库。":"10 道题，点字母块拼出单词。<br>拼对 +1 分，拼错会显示正确答案。"}</p>
+      <div class="best">最高纪录：${S.best[S.mode]||0} ${isB?"题":"分"}</div>
+      <button class="btn" id="chalStart">开始挑战</button></div>`;
+    $("chalStart").onclick=()=>{SFX.click();isB?startBlitz():startSpell();};
+    return;
+  }
+  $("mapList").innerHTML=getLevels().map(l=>{
+    const done=S.cleared.includes(l.id), locked=!l.custom&&l.id>S.unlocked;
+    const tag=done?'<span class="lvtag2 tag-done">已通关</span>':locked?'<span class="lvtag2 tag-lock">未解锁</span>':l.custom?'<span class="lvtag2 tag-open">自建关卡</span>':'<span class="lvtag2 tag-open">可挑战</span>';
+    const fine=ART[l.icon].replace('<svg ','<svg style="pointer-events:none" ');
+    const title=l.custom?l.name:`${l.id}. ${l.name}`;
+    return `<div class="lvcard ${locked?'locked':''} ${done?'cleared':''}" data-lv="${l.id}">
+      <div class="lvbadge" style="background:${l.color}22;border:1px solid ${l.color}66">${fine}</div>
+      <div class="lvinfo"><h3>${title}</h3><p>${l.desc}<br>${l.words.length} 词 · 3 小怪 + 1 Boss</p>${tag}</div>
+      <div class="lvarrow">${locked?'🔒':'›'}</div></div>`;
+  }).join("");
+  document.querySelectorAll(".lvcard").forEach(c=>c.addEventListener("click",()=>{
+    const id=+c.dataset.lv, lv=getLevels().find(x=>x.id===id);
+    if(!lv||(!lv.custom&&id>S.unlocked)){toast("先打通前面的关卡");return;}
+    SFX.click(); startBattle(id);
+  }));
+}
+function go(view){
+  S.view=view;
+  $("mapView").classList.toggle("hidden",view!=="map");
+  $("battleView").classList.toggle("hidden",view!=="battle");
+  $("challengeView").classList.toggle("hidden",view!=="challenge");
+  $("petView").classList.toggle("hidden",view!=="pet");
+}
+
+/* ============ 出词 ============ */
+function pickWord(pool){
+  // 错词优先：当前关卡内错词有 55% 概率被抽中
+  const wrongInPool=pool.filter(w=>(S.wrong[keyOf(w)]||0)>0);
+  if(wrongInPool.length&&Math.random()<.55)return wrongInPool[Math.floor(Math.random()*wrongInPool.length)];
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+function makeQuestion(word,pool){
+  const types=["en2cn","cn2en","spell","listen"];
+  let type=types[Math.floor(Math.random()*types.length)];
+  if(type==="listen"&&!("speechSynthesis" in window))type="en2cn";
+  const q={type,word,answer:0,opts:[]};
+  if(type==="en2cn"||type==="listen"){
+    q.opts=[word.cn,...optsFor(word,pool,"cn",3)];
+    q.label=type==="listen"?"听发音，选出正确的中文意思":"选择正确的中文意思";
+    q.prompt=type==="listen"?"🔊 点击播放":"<b>"+word.en+"</b>";
+    q.promptCls=type==="listen"?"cn":"";
+  }else if(type==="cn2en"){
+    q.opts=[word.en,...optsFor(word,pool,"en",3)];
+    q.label="选出正确的英文单词"; q.prompt="<b>"+word.cn+"</b>"; q.promptCls="cn";
+  }else{
+    const near=optsFor(word,pool.filter(w=>Math.abs(w.en.length-word.en.length)<=3),"en",3);
+    q.opts=[word.en,...near].concat(optsFor(word,pool,"en",3)).filter((v,i,a)=>a.indexOf(v)===i).slice(0,4);
+    q.label="选出正确的拼写"; q.prompt="<b>"+word.cn+"</b><small>"+word.en[0]+" _ ".repeat(Math.max(0,word.en.length-2))+word.en[word.en.length-1]+"</small>";
+    q.promptCls="cn";
+  }
+  shuffle(q.opts); q.answer=q.opts.indexOf(type==="en2cn"||type==="listen"?word.cn:type==="cn2en"||type==="spell"?word.en:word.cn);
+  return q;
+}
+
+/* ============ 战斗 ============ */
+function startBattle(levelId){
+  const lv=getLevels().find(l=>l.id===levelId)||P6_SCENES.find(l=>l.id===levelId); if(!lv)return;
+  const tier=lv.p6?0:lv.custom?2:levelId-1;
+  const mons=[...lv.monsters,[lv.boss[1],lv.boss[0],true]].map(m=>{
+    const isBoss=!!m[2], hp=Math.round((isBoss?3.4:2.2)*S.atk*(1+tier*.15));
+    return {name:m[1],art:m[0],hp,maxHp:hp,isBoss,words:[]};
+  });
+  // 每只怪绑定若干道题（Boss 更多），词少时循环取词
+  const bag=shuffle([...lv.words]); if(!bag.length){toast("先加几个词再开打");return;}
+  let cursor=0;
+  mons.forEach(m=>{
+    const n=m.isBoss?(lv.bossPer||5):(lv.per||3);
+    for(let i=0;i<n;i++){m.words.push(bag[cursor%bag.length]);cursor++;}
+  });
+  S.battle={level:lv,mons,idx:0,qidx:0,q:null,answered:false,correct:0,total:0,loot:null};
+  S.hp=S.maxHp; S.combo=0; save();
+  go("battle"); nextMonster();
+}
+function nextMonster(){
+  const b=S.battle; if(!b)return;
+  if(b.idx>=b.mons.length){levelComplete();return;}
+  const m=b.mons[b.idx];
+  $("wave").textContent=`第 ${b.idx+1} / ${b.mons.length} 只`+(m.isBoss?" · BOSS":"");
+  $("monster").innerHTML=ART[m.art]||ART.slime;
+  $("monster").className="monster";
+  $("monName").innerHTML=m.name+(m.isBoss?'<span class="bossTag">BOSS</span>':"");
+  $("monHpBar").style.width="100%";
+  $("monHpTxt").textContent=Math.round(m.hp)+" / "+Math.round(m.maxHp);
+  b.qidx=0; nextQuestion();
+}
+function nextQuestion(){
+  const b=S.battle; if(!b)return;
+  const m=b.mons[b.idx];
+  if(b.qidx>=m.words.length||m.hp<=0){killMonster();return;}
+  const word=pickWord(m.words.length>1?m.words:b.mons.flatMap(x=>x.words));
+  // 尽量用本怪没考过的词
+  const used=b.usedWords||(b.usedWords=new Set());
+  let w=word; for(let i=0;i<8&&used.has(keyOf(w));i++)w=pickWord(m.words);
+  used.add(keyOf(w));
+  b.q=makeQuestion(w,b.level.words); b.answered=false;
+  $("qType").textContent=b.q.label;
+  $("qPrompt").className="qprompt "+b.q.promptCls;
+  $("qPrompt").innerHTML=b.q.prompt;
+  $("replayBtn").classList.toggle("hidden",b.q.type!=="listen");
+  $("opts").innerHTML=b.q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${"ABCD"[i]}</span><span>${o}</span></button>`).join("");
+  document.querySelectorAll(".opt").forEach(btn=>btn.addEventListener("click",()=>answer(+btn.dataset.i)));
+  if(b.q.type==="listen")setTimeout(()=>speak(b.q.word.en),250);
+  updateCombo();
+}
+function updateCombo(){const c=$("combo");c.textContent="连击 ×"+S.combo;c.classList.toggle("show",S.combo>=2);}
+function fly(txt,color,x,y){
+  const el=document.createElement("div");el.className="flynum";el.textContent=txt;el.style.color=color;
+  el.style.left=(x||120)+"px";el.style.top=(y||70)+"px";$("scene").appendChild(el);
+  setTimeout(()=>el.remove(),1000);
+}
+function answer(i){
+  const b=S.battle; if(!b||b.answered||!b.q)return; b.answered=true; b.total++;
+  const q=b.q, ok=i===q.answer, m=b.mons[b.idx];
+  document.querySelectorAll(".opt").forEach((el,idx)=>{
+    el.classList.add("disabled");
+    if(idx===q.answer)el.classList.add("right"); else if(idx===i)el.classList.add("wrong");
+  });
+  const wr=$("monster").getBoundingClientRect(), sc=$("scene").getBoundingClientRect();
+  const px=wr.left-sc.left+wr.width/2-20, py=wr.top-sc.top+40;
+  if(ok){
+    b.correct++; S.combo++;
+    const crit=Math.random()<.18, mult=1+Math.min(S.combo-1,5)*.15, dmg=Math.round(S.atk*mult*(crit?2:1));
+    m.hp=Math.max(0,m.hp-dmg);
+    crit?SFX.crit():SFX.hit();
+    fly((crit?"暴击 ":"")+"-"+dmg,crit?"#ffc45c":"#fff",px,py);
+    $("monster").classList.add("hit");setTimeout(()=>$("monster").classList.remove("hit"),320);
+    $("monHpBar").style.width=(m.hp/m.maxHp*100)+"%";
+    $("monHpTxt").textContent=Math.round(m.hp)+" / "+Math.round(m.maxHp);
+    const k=keyOf(q.word); if(S.wrong[k]){S.wrong[k]--;if(S.wrong[k]<=0)delete S.wrong[k];}
+    addExp(m.isBoss?12:6);
+    updateCombo(); save();
+  }else{
+    S.combo=0;
+    const dmg=(b.level.p6?10:8+(b.level.id-1)*4)+Math.floor(Math.random()*5);
+    S.hp=Math.max(0,S.hp-dmg); SFX.hurt();
+    fly("-"+dmg+" HP","#ff5470",12,60);
+    $("hero").classList.add("hurt");setTimeout(()=>$("hero").classList.remove("hurt"),350);
+    const k=keyOf(q.word); S.wrong[k]=Math.min(3,(S.wrong[k]||0)+2);
+    addExp(2); updateCombo(); renderHUD(); save();
+  }
+  setTimeout(()=>{
+    if(S.battle!==b)return;
+    if(S.hp<=0){battleFail();return;}
+    if(m.hp<=0){killMonster();return;}
+    b.qidx++; nextQuestion();
+  }, ok?620:900);
+}
+function killMonster(){
+  const b=S.battle,m=b.mons[b.idx],w=m.words[b.qidx%m.words.length]||m.words[0];
+  $("monster").classList.add("die"); SFX.win();
+  const gold=m.isBoss?50:15; S.gold+=gold; addExp(m.isBoss?60:25); save();
+  toast("+"+gold+" 金币  +"+(m.isBoss?60:25)+" 经验");
+  setTimeout(()=>{
+    if(S.battle!==b)return;
+    showLoot(w,m.isBoss,()=>{
+      if(S.battle!==b)return;
+      b.idx++; b.usedWords=new Set(); nextMonster();
+    });
+  },450);
+}
+function showLoot(word,isBoss,cb){
+  SFX.win();
+  showModal(`<h2>战利品 · 词卡</h2><p class="msub">${isBoss?"击败 BOSS 获得":"击败怪物获得"} · 点击继续</p>
+    <div class="wordcard"><div class="w">${word.en}</div><div class="ipa">${word.ipa}</div><div class="cn">${word.cn}</div><div class="ex">${word.ex}</div><div class="excn">${word.exCn}</div></div>
+    <button class="btn" id="lootGo">继续冒险 →</button>`);
+  $("lootGo").onclick=()=>{hideModal();speak(word.en);cb();};
+}
+function addExp(n){
+  S.exp+=n;
+  while(S.exp>=S.expNext){
+    S.exp-=S.expNext; S.lv++; S.expNext=Math.round(S.expNext*1.4);
+    S.maxHp+=15; S.hp=S.maxHp; S.atk+=3; SFX.level();
+    toast("升级！Lv."+S.lv+" 攻击 +3 生命 +15");
+  }
+  renderHUD(); save();
+}
+function levelComplete(){
+  const b=S.battle,rate=Math.round(b.correct/Math.max(1,b.total)*100);
+  if(!S.cleared.includes(b.level.id))S.cleared.push(b.level.id);
+  if(!b.level.custom&&b.level.id<LEVELS.length&&S.unlocked<b.level.id+1)S.unlocked=b.level.id+1;
+  const bonus=b.level.p6?80:40+b.level.id*20; S.gold+=bonus; addExp(bonus); save();
+  SFX.win(); go("map"); renderHUD(); renderMap();
+  showModal(`<h2>关卡通关！</h2><p class="msub">${b.level.name} · 已清空</p>
+    <div class="statgrid"><div class="stat"><b>${rate}%</b><span>正确率</span></div><div class="stat"><b>${b.correct}/${b.total}</b><span>答对题数</span></div><div class="stat"><b>+${bonus}</b><span>通关金币</span></div><div class="stat"><b>Lv.${S.lv}</b><span>当前等级</span></div></div>
+    <button class="btn" id="goMap">${!b.level.custom&&b.level.id<LEVELS.length?"前往下一关 →":"回到地图"}</button>`);
+  $("goMap").onclick=()=>{hideModal();};
+}
+function battleFail(){
+  SFX.lose(); go("map"); renderHUD(); renderMap();
+  showModal(`<h2>被打败了…</h2><p class="msub">没关系，错词本已经记下你的弱点</p>
+    <div class="statgrid"><div class="stat"><b>${S.wrong?Object.keys(S.wrong).length:0}</b><span>待复习词</span></div><div class="stat"><b>Lv.${S.lv}</b><span>等级保留</span></div></div>
+    <button class="btn" id="retryBtn">满血再战</button><button class="btn ghost" id="backBtn">回到地图</button>`);
+  $("retryBtn").onclick=()=>{hideModal();startBattle(S.battle.level.id);};
+  $("backBtn").onclick=()=>hideModal();
+}
+
+/* ============ 错词本 / 重置 ============ */
+function openBook(){
+  const list=Object.keys(S.wrong).filter(k=>S.wrong[k]>0);
+  const rows=list.map(findWord).filter(Boolean);
+  if(!rows.length){showModal(`<h2>错词本</h2><p class="msub">目前是空的 · 说明你还没打过败仗</p><div class="empty">答错的词会自动进这里<br>下次战斗优先抽它们来追杀你</div><button class="btn" id="closeBook">知道了</button>`);}
+  else{
+    showModal(`<h2>错词本</h2><p class="msub">共 ${rows.length} 个词 · 背会一个就减一点顽固度</p>
+      <div class="booklist">${rows.map(w=>`<div class="bookitem"><b>${esc(w.en)}</b><span>${esc(w.cn)} · 顽固度 ${S.wrong[keyOf(w)]}</span></div>`).join("")}</div>
+      <button class="btn" id="startMem">🧠 开始背诵</button><button class="btn ghost" id="closeBook">关闭</button>`);
+    $("startMem").onclick=()=>{SFX.click();startMem();};
+  }
+  $("closeBook").onclick=hideModal;
+}
+/* ============ 错词本背诵 ============ */
+function startMem(){
+  const list=Object.keys(S.wrong).filter(k=>S.wrong[k]>0).map(findWord).filter(Boolean);
+  if(!list.length){toast("错词本是空的");return;}
+  MEM={list,idx:0,flipped:false,known:0};
+  renderMem();
+}
+function renderMem(){
+  if(!MEM)return;
+  if(MEM.idx>=MEM.list.length){
+    const left=Object.keys(S.wrong).filter(k=>S.wrong[k]>0).length;
+    showModal(`<h2>背诵完成！</h2><p class="msub">这一轮过了 ${MEM.list.length} 个词 · 记住 ${MEM.known} 个</p>
+      <div class="statgrid"><div class="stat"><b>${MEM.known}</b><span>认识了</span></div><div class="stat"><b>${left}</b><span>还剩待复习</span></div></div>
+      <button class="btn" id="memAgain">${left?"再来一轮":"全部拿下"}</button><button class="btn ghost" id="memClose">返回错词本</button>`);
+    $("memAgain").onclick=()=>{if(left){startMem();}else{MEM=null;openBook();}};
+    $("memClose").onclick=()=>{MEM=null;openBook();};
+    return;
+  }
+  const w=MEM.list[MEM.idx];
+  showModal(`<h2>背单词</h2><p class="msub">${MEM.idx+1} / ${MEM.list.length} · 点卡片翻面看意思</p>
+    <div class="wordcard memcard" id="memCard">${MEM.flipped
+      ? `<div class="w" style="font-size:22px">${esc(w.cn)}</div><div class="ipa">${esc(w.ipa||"")}</div><div class="ex">${esc(w.ex)}</div><div class="excn">${esc(w.exCn)}</div>`
+      : `<div class="w">${esc(w.en)}</div><div class="hint">${w.ipa?esc(w.ipa)+"<br>":""}点一下卡片翻面</div>`}</div>
+    <div class="memrow"><button class="btn yes" id="memYes">✓ 认识了</button><button class="btn no" id="memNo">✗ 再练练</button></div>
+    <button class="btn ghost" id="memSpeak">🔊 听发音</button><button class="btn ghost" id="memQuit">退出背诵</button>`);
+  $("memCard").onclick=()=>{MEM.flipped=!MEM.flipped;renderMem();};
+  $("memSpeak").onclick=e=>{e.stopPropagation();speak(w.en);};
+  $("memYes").onclick=()=>{memMark(w,-1);};
+  $("memNo").onclick=()=>{memMark(w,1);};
+  $("memQuit").onclick=()=>{MEM=null;openBook();};
+}
+function memMark(w,delta){
+  const k=keyOf(w), v=(S.wrong[k]||0)+delta;
+  if(v<=0)delete S.wrong[k]; else S.wrong[k]=Math.min(9,v);
+  if(delta<0)MEM.known++;
+  MEM.idx++; MEM.flipped=false;
+  save(); renderHUD(); renderMem();
+}
+/* ============ 金币礼物商店 ============ */
+const GIFTS=[
+  {id:"sprout",ico:"🌱",nm:"小树苗",ds:"初来乍到，先种棵小树",price:50},
+  {id:"bronze",ico:"🥉",nm:"铜勋章",ds:"打怪小能手",price:120},
+  {id:"silver",ico:"🥈",nm:"银勋章",ds:"词汇量稳步上升",price:250},
+  {id:"gold",ico:"🥇",nm:"金勋章",ds:"错词都难不倒你",price:500},
+  {id:"crown",ico:"👑",nm:"王者皇冠",ds:"单词勇者的终点",price:1000}
+];
+/* ============ 宠物小窝 ============ */
+function settlePet(){
+  const p=S.pet,t=todayStr();
+  if(!p.lastSettle){p.lastSettle=t;save();return;}
+  const d=dayDiff(p.lastSettle,t);
+  if(d<=0)return;
+  p.hunger=Math.max(0,p.hunger-d*15);
+  p.mood=Math.max(0,p.mood-d*10);
+  p.lastSettle=t; save();
+}
+function renderPet(){
+  $("petGold").textContent=S.gold;
+  const p=S.pet,t=todayStr(),done=p.checkin.last===t;
+  const reward=20+Math.min(20,Math.max(0,(p.checkin.streak||1)-1)*5);
+  const bar=(label,val,color)=>`<div class="petbar"><span>${label}</span><div class="track"><i style="width:${val}%;background:${color}"></i></div><b>${Math.round(val)}</b></div>`;
+  $("petBody").innerHTML=`
+    <div class="petsection"><div class="checkinbox"><div class="info">连续打卡 <b>${p.checkin.streak||0}</b> 天<br><span>${done?"今天已领，明天再来":"今日奖励 <b>"+reward+"</b> 金币"}</span></div>
+      <button class="btn" id="petCheckin" ${done?"disabled":""}>${done?"✓ 已打卡":"打卡 +"+reward}</button></div></div>
+    <div class="petbox"><div class="petemoji">${petEmoji()}</div><div class="petname">${petName()}</div>
+      <div class="pettag">Lv.${petLevel()} · 成长 ${p.exp} · 换宠物不会重置成长</div>
+      <div class="petbars">${bar("饱食",p.hunger,"#4ade80")}${bar("心情",p.mood,"#ff8fa8")}${bar("成长",Math.min(100,p.exp%50/50*100),"#ffc45c")}</div></div>
+    <div class="petsection"><h3>换个宠物</h3><div class="petpick">${PET_TYPES.map(x=>`<button data-pet="${x.id}" class="${x.id===p.type?"on":""}">${x.em}</button>`).join("")}</div></div>
+    <div class="petsection"><h3>零食背包 · 点一下喂给${petName()}</h3><div class="snackgrid">${SNACKS.map(s=>{
+      const n=+p.snacks[s.id]||0;
+      return `<div class="snack"><div class="ico">${s.em}</div><div class="nm">${s.nm}</div><div class="own">库存 ${n}</div>
+        <button data-feed="${s.id}" ${n?"":"disabled"}>${n?"喂一个":"没存货"}</button>
+        <div class="buy">🪙 ${s.price} · 饱食+${s.hunger} 心情+${s.mood}</div></div>`;
+    }).join("")}</div></div>
+    <div class="petsection"><h3>零食小店 · 金币买零食</h3><div class="snackgrid">${SNACKS.map(s=>`
+      <div class="snack"><div class="ico">${s.em}</div><div class="nm">${s.nm}</div><div class="buy">🪙 ${s.price}</div>
+        <button data-buy="${s.id}" ${S.gold<s.price?"disabled":""}>${S.gold<s.price?"差 "+(s.price-S.gold):"买一个"}</button></div>`).join("")}</div></div>`;
+  $("petCheckin").onclick=doCheckin;
+  document.querySelectorAll("#petBody [data-pet]").forEach(b=>b.onclick=()=>choosePet(b.dataset.pet));
+  document.querySelectorAll("#petBody [data-feed]").forEach(b=>b.onclick=()=>feedPet(b.dataset.feed));
+  document.querySelectorAll("#petBody [data-buy]").forEach(b=>b.onclick=()=>buySnack(b.dataset.buy));
+}
+function openPet(){settlePet();go("pet");renderPet();}
+function doCheckin(){
+  const p=S.pet,t=todayStr(),c=p.checkin;
+  if(c.last===t){toast("今天已经打过卡啦，明天再来");return;}
+  const diff=c.last?dayDiff(c.last,t):0;
+  c.streak=diff===1?(c.streak||0)+1:1; c.last=t;
+  const reward=20+Math.min(20,(c.streak-1)*5);
+  S.gold+=reward; save(); renderHUD(); renderPet(); SFX.win();
+  toast("打卡 +"+reward+" 金币 · 连续 "+c.streak+" 天");
+}
+function choosePet(id){
+  if(!PET_TYPES.some(x=>x.id===id))return;
+  S.pet.type=id; save(); renderPet(); SFX.click(); toast("换成了 "+petName());
+}
+function buySnack(id){
+  const s=SNACKS.find(x=>x.id===id); if(!s)return;
+  if(S.gold<s.price){toast("金币不够，还差 "+(s.price-S.gold));return;}
+  S.gold-=s.price; S.pet.snacks[id]=(+S.pet.snacks[id]||0)+1;
+  save(); renderHUD(); renderPet(); SFX.click(); toast("买了 "+s.nm);
+}
+function feedPet(id){
+  const s=SNACKS.find(x=>x.id===id); if(!s)return;
+  if((+S.pet.snacks[id]||0)<=0){toast("没有"+s.nm+"了，先去买");return;}
+  S.pet.snacks[id]--;
+  S.pet.hunger=Math.min(100,S.pet.hunger+s.hunger);
+  S.pet.mood=Math.min(100,S.pet.mood+s.mood);
+  S.pet.exp+=s.exp; S.pet.fedAt=todayStr();
+  const lv=petLevel(); if(lv>+(S.pet._lv||1)){S.pet._lv=lv;save();toast(petName()+" 升到 Lv."+lv+"！");}
+  if(!S.pet._lv){S.pet._lv=1;save();}
+  save(); renderPet(); SFX.win(); toast(petName()+" 吃得好开心！");
+}
+function openShop(){renderShop();}
+function renderShop(){
+  const owned=Array.isArray(S.gifts)?S.gifts:[];
+  showModal(`<h2>🎁 礼物商店</h2><p class="msub">现有金币 ${S.gold} · 兑换的礼物收进我的收藏</p>
+    <div class="shopgrid">${GIFTS.map(g=>{
+      const has=owned.includes(g.id), poor=S.gold<g.price;
+      return `<div class="gift ${has?"owned":""}"><div class="ico">${g.ico}</div><div class="nm">${g.nm}</div><div class="ds">${g.ds}</div>
+        <div class="pr">🪙 ${g.price}</div><button data-g="${g.id}" ${has?"disabled":""}>${has?"已拥有":poor?"差 "+(g.price-S.gold):"兑换"}</button></div>`;
+    }).join("")}</div>
+    <h3 style="font-size:12px;color:var(--sub);margin:0 0 6px">我的收藏 ${owned.length}/${GIFTS.length}</h3>
+    <div class="giftmine">${owned.length?GIFTS.filter(g=>owned.includes(g.id)).map(g=>`<span>${g.ico} ${g.nm}</span>`).join(""):'<span style="color:#6d6789">还没有礼物，去打怪攒金币</span>'}</div>
+    <button class="btn ghost" id="shopClose">关闭</button>`);
+  document.querySelectorAll("#mbox .gift button[data-g]").forEach(b=>b.onclick=()=>buyGift(b.dataset.g));
+  $("shopClose").onclick=hideModal;
+}
+function buyGift(id){
+  const g=GIFTS.find(x=>x.id===id); if(!g)return;
+  if(!Array.isArray(S.gifts))S.gifts=[];
+  if(S.gifts.includes(id)){toast("已经拥有这个礼物了");return;}
+  if(S.gold<g.price){toast("金币不够，还差 "+(g.price-S.gold));return;}
+  S.gold-=g.price; S.gifts.push(id);
+  save(); renderHUD(); SFX.win(); renderShop(); toast("兑换成功："+g.nm);
+}
+/* ============ 挑战模式：极速抢答 / 拼写挑战 ============ */
+function challengePool(){
+  const all=getLevels();
+  const base=all.filter(l=>!l.custom&&l.id<=S.unlocked).flatMap(l=>l.words);
+  const custom=all.filter(l=>l.custom).flatMap(l=>l.words);
+  const pool=[...new Map([...base,...custom].map(w=>[keyOf(w),w])).values()];
+  return pool.length?pool:ALL_WORDS;
+}
+function startBlitz(){
+  S.chal={mode:"blitz",score:0,correct:0,total:0,time:60,q:null,answered:false,pool:challengePool(),timer:null};
+  go("challenge"); $("chalTitle").textContent="极速抢答"; $("chalStat").textContent="60s";
+  blitzNext();
+  S.chal.timer=setInterval(()=>{
+    const c=S.chal; if(!c||c.mode!=="blitz")return;
+    c.time--; $("chalStat").textContent=Math.max(0,c.time)+"s";
+    if(c.time<=0)finishBlitz();
+  },1000);
+}
+function blitzNext(){
+  const c=S.chal; if(!c||c.mode!=="blitz")return;
+  const w=c.pool[Math.floor(Math.random()*c.pool.length)];
+  c.q=makeQuestion(w,c.pool); c.answered=false;
+  const pr=c.q.type==="listen"?"听发音选中文":c.q.type==="en2cn"?esc(w.en):esc(w.cn);
+  $("chalBody").innerHTML=`<div class="chalq"><div class="chalprompt ${c.q.type==="listen"?"cn":""}">${pr}</div><div class="chalhint">${esc(c.q.label)}</div></div><div class="chalopts" id="chalOpts"></div>`;
+  $("chalOpts").innerHTML=c.q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${"ABCD"[i]}</span><span>${esc(o)}</span></button>`).join("");
+  document.querySelectorAll("#chalOpts .opt").forEach(b=>b.onclick=()=>blitzAnswer(+b.dataset.i));
+  if(c.q.type==="listen")speak(w.en);
+}
+function blitzAnswer(i){
+  const c=S.chal; if(!c||c.mode!=="blitz"||c.answered)return; c.answered=true; c.total++;
+  const ok=i===c.q.answer;
+  document.querySelectorAll("#chalOpts .opt").forEach((el,idx)=>{el.classList.add("disabled");if(idx===c.q.answer)el.classList.add("right");else if(idx===i)el.classList.add("wrong");});
+  if(ok){c.correct++;c.score++;SFX.hit();}else{c.time=Math.max(0,c.time-3);SFX.hurt();}
+  $("chalStat").textContent=Math.max(0,c.time)+"s";
+  setTimeout(()=>{if(S.chal===c&&c.time>0)blitzNext();},300);
+}
+function finishBlitz(){
+  const c=S.chal; if(!c)return; clearInterval(c.timer); S.chal=null;
+  const best=Math.max(S.best.blitz||0,c.score); S.best.blitz=best; save(); SFX.win();
+  showModal(`<h2>时间到！</h2><p class="msub">极速抢答 · 成绩结算</p>
+    <div class="statgrid"><div class="stat"><b>${c.score}</b><span>答对题数</span></div><div class="stat"><b>${c.total?Math.round(c.correct/c.total*100):0}%</b><span>正确率</span></div><div class="stat"><b>${best}</b><span>最高纪录</span></div><div class="stat"><b>${c.total}</b><span>总答题数</span></div></div>
+    <button class="btn" id="chalAgain">再来一局</button><button class="btn ghost" id="chalBack2">返回</button>`);
+  $("chalAgain").onclick=()=>{hideModal();startBlitz();};
+  $("chalBack2").onclick=()=>{hideModal();go("map");renderMap();};
+}
+function startSpell(){
+  const pool=challengePool(), words=shuffle([...pool]).slice(0,10);
+  if(!words.length){toast("词库是空的");return;}
+  S.chal={mode:"spell",words,idx:0,score:0,word:null,input:[],available:[]};
+  go("challenge"); $("chalTitle").textContent="拼写挑战"; spellNext();
+}
+function spellNext(){
+  const c=S.chal; if(!c||c.mode!=="spell")return;
+  if(c.idx>=c.words.length){finishSpell();return;}
+  c.word=c.words[c.idx]; c.input=[];
+  c.available=shuffle([...c.word.en.split("")]).map((ch,i)=>({ch,i,used:false}));
+  $("chalStat").textContent=(c.idx+1)+"/"+c.words.length;
+  renderSpell(); speak(c.word.en);
+}
+function renderSpell(){
+  const c=S.chal,w=c.word;
+  $("chalBody").innerHTML=`<div class="chalq"><div class="chalprompt cn">${esc(w.cn)}</div><div class="chalhint">${esc(w.ipa)} · 点字母拼出单词</div></div>
+    <div class="ansbox" id="ansBox">${c.input.length?c.input.map((x,i)=>`<span data-i="${i}">${esc(x.ch)}</span>`).join(""):'<span style="color:#6d6789;font-size:13px;font-weight:400;letter-spacing:0">点击下方字母</span>'}</div>
+    <div class="letterbox" id="letterBox">${c.available.map((x,i)=>`<button class="letter ${x.used?"used":""}" data-i="${i}">${esc(x.ch)}</button>`).join("")}</div>
+    <div class="chalfoot"><button class="btn ghost" id="spellSkip">跳过</button><button class="btn" id="spellCheck">确认拼写</button></div>`;
+  document.querySelectorAll("#letterBox .letter").forEach(b=>b.onclick=()=>{
+    const x=c.available[+b.dataset.i]; if(!x||x.used)return;
+    x.used=true; c.input.push(x); renderSpell(); SFX.click();
+  });
+  document.querySelectorAll("#ansBox span[data-i]").forEach(b=>b.onclick=()=>{
+    const x=c.input[+b.dataset.i]; if(!x)return;
+    x.used=false; c.input=c.input.filter(y=>y!==x); renderSpell();
+  });
+  $("spellSkip").onclick=()=>{c.idx++;spellNext();};
+  $("spellCheck").onclick=()=>{
+    const got=c.input.map(x=>x.ch).join("").toLowerCase();
+    if(got===w.en.toLowerCase()){c.score++;SFX.crit();}else{SFX.hurt();toast("正确答案："+w.en);}
+    c.idx++; spellNext();
+  };
+}
+function finishSpell(){
+  const c=S.chal; if(!c)return; S.chal=null;
+  const best=Math.max(S.best.spell||0,c.score); S.best.spell=best; save(); SFX.win();
+  showModal(`<h2>拼写完成</h2><p class="msub">拼写挑战 · 成绩结算</p>
+    <div class="statgrid"><div class="stat"><b>${c.score}/${c.words.length}</b><span>拼对</span></div><div class="stat"><b>${best}</b><span>最高纪录</span></div></div>
+    <button class="btn" id="spellAgain">再来一局</button><button class="btn ghost" id="spellBack">返回</button>`);
+  $("spellAgain").onclick=()=>{hideModal();startSpell();};
+  $("spellBack").onclick=()=>{hideModal();go("map");renderMap();};
+}
+$("chalBack").onclick=()=>{
+  if(S.chal&&S.chal.timer)clearInterval(S.chal.timer);
+  S.chal=null; SFX.click(); go("map"); renderMap();
+};
+/* ============ 战斗退出 ============ */
+function quitBattle(){
+  const b=S.battle;
+  if(!b)return;
+  S.battle=null;               // 使进行中的异步回调失效（它们检查 S.battle!==b 就 return）
+  SFX.click(); go("map"); renderHUD(); renderMap();
+}
+$("battleBack").onclick=()=>{
+  SFX.click();
+  showModal(`<h2>离开战斗？</h2><p class="msub">当前进度不会保存，错词本会保留</p>
+    <button class="btn" id="quitYes">返回地图</button><button class="btn ghost" id="quitNo">继续打</button>`);
+  $("quitYes").onclick=()=>{hideModal();quitBattle();};
+  $("quitNo").onclick=hideModal;
+};
+document.querySelectorAll(".modebtn").forEach(b=>b.onclick=()=>{
+  S.mode=b.dataset.mode;
+  document.querySelectorAll(".modebtn").forEach(x=>x.classList.toggle("on",x===b));
+  SFX.click(); renderMap();
+});
+
+/* ============ 自建词库 UI ============ */
+function addWords(list){
+  let added=0,dup=0;
+  list.forEach(raw=>{
+    const w=normWord(raw); if(!w.en||!w.cn)return;
+    if(S.custom.some(x=>keyOf(x)===keyOf(w))){dup++;return;}
+    S.custom.push(w); added++;
+  });
+  save(); renderMap(); return {added,dup};
+}
+function openAdd(){
+  const catOpts=groupByCat(S.custom).map(g=>`<option value="${esc(g.cat)}">`).join("");
+  showModal(`<h2>加入我的词库</h2><p class="msub">按分类自动生成关卡 · 不填分类就进「未分类」</p>
+    <div class="field"><label>英文 *</label><input id="wEn" placeholder="apple" autocomplete="off"></div>
+    <div class="field"><label>中文 *</label><input id="wCn" placeholder="苹果" autocomplete="off"></div>
+    <div class="field"><label>分类（可选）</label><input id="wCat" placeholder="工程术语 / 日常口语 / 考牌词汇" list="catOpts" autocomplete="off"><datalist id="catOpts">${catOpts}</datalist></div>
+    <div class="field"><label>音标（可选）</label><input id="wIpa" placeholder="/ˈæp.əl/" autocomplete="off"></div>
+    <div class="field"><label>例句（可选）</label><input id="wEx" placeholder="I eat an apple every day." autocomplete="off"></div>
+    <button class="btn" id="addOne">添加到词库</button>
+    <details class="bulkbox"><summary>批量粘贴导入（每行一个）</summary>
+      <div class="field" style="margin-top:10px"><textarea id="wBulk" placeholder="apple,苹果, /ˈæp.əl/, I eat an apple.,日常口语&#10;book,书, /bʊk/, This book is good.,日常口语&#10;specification,规格, , ,工程术语&#10;run 跑"></textarea></div>
+      <p class="msub" style="margin:4px 0 8px">格式：英文, 中文, 音标, 例句, 分类（后三项可留空）</p>
+      <button class="btn" id="addBulk">批量添加</button>
+    </details>
+    <button class="btn ghost" id="closeAdd">关闭</button>`);
+  $("addOne").onclick=()=>{
+    const en=$("wEn").value.trim(), cn=$("wCn").value.trim();
+    if(!en||!cn){toast("英文和中文都要填");return;}
+    const cat=$("wCat").value;
+    const r=addWords([{en,cn,cat,ipa:$("wIpa").value,ex:$("wEx").value}]);
+    toast(r.added?"已加入："+en+" · "+catOf({cat}):"这个词已经在词库里"); hideModal();
+  };
+  $("addBulk").onclick=()=>{
+    const lines=$("wBulk").value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+    const parsed=lines.map(line=>{
+      let p=line.split(/[,，\t|｜]+|\s{2,}/).map(s=>s.trim());
+      if(p.length<2)p=line.split(/\s+/).filter(Boolean);
+      return {en:p[0],cn:p[1],ipa:p[2]||"",ex:p[3]||"",cat:p[4]||"未分类"};
+    });
+    const r=addWords(parsed);
+    toast(`导入 ${r.added} 个${r.dup?"，跳过重复 "+r.dup:""}`); hideModal();
+  };
+  $("closeAdd").onclick=hideModal;
+  setTimeout(()=>{const el=$("wEn");if(el)el.focus();},80);
+}
+function openManage(){
+  if(!S.custom.length){
+    showModal(`<h2>我的词库</h2><p class="msub">还没有自建单词</p><div class="empty">加几个词，就能打专属关卡</div><button class="btn" id="goAdd">＋ 添加单词</button><button class="btn ghost" id="closeM">关闭</button>`);
+    $("goAdd").onclick=openAdd; $("closeM").onclick=hideModal; return;
+  }
+  const groups=groupByCat(S.custom);
+  showModal(`<h2>我的词库</h2><p class="msub">共 ${S.custom.length} 词 · ${groups.length} 个分类 · 每类一关</p>
+    <div class="booklist">${groups.map(g=>`<div class="cathead">${esc(g.cat)}<span>${g.words.length} 词</span></div>
+      ${g.words.map(w=>`<div class="bookitem"><span class="w"><b>${esc(w.en)}</b> · ${esc(w.cn)}</span><button class="rowdel" data-i="${S.custom.indexOf(w)}">删除</button></div>`).join("")}`).join("")}</div>
+    <button class="btn" id="goAdd2">＋ 继续添加</button><button class="btn ghost" id="clearAll">清空词库</button>`);
+  $("goAdd2").onclick=openAdd;
+  document.querySelectorAll(".rowdel").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; if(!S.custom[i])return;
+    const en=S.custom[i].en; S.custom.splice(i,1);
+    Object.keys(S.wrong).forEach(k=>{if(k===en.toLowerCase())delete S.wrong[k];});
+    save(); renderMap(); hideModal(); toast("已删除 "+en); openManage();
+  });
+  $("clearAll").onclick=()=>{
+    showModal(`<h2>清空整个词库？</h2><p class="msub">删除全部 ${S.custom.length} 个自建词，不可撤销</p><button class="btn" id="doClear">确认清空</button><button class="btn ghost" id="noClear">取消</button>`);
+    $("doClear").onclick=()=>{
+      S.custom=[]; Object.keys(S.wrong).forEach(k=>{if(!findWord(k))delete S.wrong[k];});
+      save(); renderMap(); hideModal(); toast("词库已清空");
+    };
+    $("noClear").onclick=openManage;
+  };
+}
+$("addWordBtn").onclick=()=>{SFX.click();openAdd();};
+$("manageBtn").onclick=()=>{SFX.click();openManage();};
+$("bookBtn").onclick=()=>{SFX.click();openBook();};
+$("shopBtn").onclick=()=>{SFX.click();openShop();};
+$("shopLink").onclick=()=>{SFX.click();openShop();};
+$("petHome").onclick=()=>{SFX.click();openPet();};
+$("petBack").onclick=()=>{SFX.click();go("map");renderMap();};
+$("soundBtn").onclick=()=>{S.muted=!S.muted;$("soundBtn").textContent=S.muted?"♪ 关":"♪ 开";save();if(!S.muted){ac();SFX.click();}};
+$("resetBtn").onclick=()=>{
+  showModal(`<h2>重置存档？</h2><p class="msub">等级、金币、通关进度、错词本全部清空，不可撤销</p>
+    <button class="btn" id="doReset">确认重置</button><button class="btn ghost" id="noReset">取消</button>`);
+  $("doReset").onclick=()=>{
+    Object.assign(S,{lv:1,exp:0,expNext:100,hp:100,maxHp:100,atk:12,gold:0,unlocked:1,cleared:[],wrong:{},battle:null,custom:[],mode:"quest",best:{blitz:0,spell:0},chal:null,gifts:[],pet:defaultPet()});
+    if(S.chal&&S.chal.timer)clearInterval(S.chal.timer);
+    document.querySelectorAll(".modebtn").forEach(x=>x.classList.toggle("on",x.dataset.mode==="quest"));
+    save();hideModal();renderHUD();renderMap();toast("存档已重置");
+  };
+  $("noReset").onclick=hideModal;
+};
+$("replayBtn").onclick=()=>{if(S.battle&&S.battle.q)speak(S.battle.q.word.en);};
+
+/* ============ 启动 ============ */
+load(); renderHUD(); renderMap(); go("map");
+
+/* ============ 嵌入插口（宿主站接入用，独立打开时无副作用） ============ */
+(function(){
+  try{
+    const q=new URLSearchParams(location.search);
+    if(q.get("embed")==="1"||window.self!==window.top)document.body.classList.add("embed");
+  }catch(e){}
+  const API={
+    ready:true,
+    version:"1.0",
+    saveKey:SAVE_KEY,
+    getState:function(){return JSON.parse(JSON.stringify(S));},
+    go:function(mode){
+      if(mode==="pet"){openPet();return true;}
+      if(mode==="map"||mode==="battle"||mode==="challenge"){go(mode);return true;}
+      if(["quest","blitz","spell","p6"].indexOf(mode)>=0){
+        S.mode=mode; go("map"); renderMap();
+        document.querySelectorAll(".modebtn").forEach(x=>x.classList.toggle("on",x.dataset.mode===mode));
+        return true;
+      }
+      return false;
+    },
+    mount:function(el){
+      if(!el)return false;
+      el.appendChild(document.getElementById("app"));
+      document.body.classList.add("embed");
+      return true;
+    },
+    focus:function(){try{document.getElementById("app").scrollIntoView();}catch(e){}return true;}
+  };
+  window.EnglishWordGame=API;
+  window.addEventListener("message",function(e){
+    const d=e&&e.data; if(!d||typeof d!=="object")return;
+    if(d.type==="ewg:go")API.go(d.mode);
+    else if(d.type==="ewg:embed")document.body.classList.add("embed");
+  });
+  try{if(window.parent!==window)window.parent.postMessage({type:"ewg:ready",version:API.version},"*");}catch(e){}
+})();
+</script>
+</body>
+</html>
