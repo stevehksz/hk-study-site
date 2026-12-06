@@ -4044,6 +4044,7 @@ INTR_QBANK.forEach(function(q,i){q.a=INTR_SAMPLES[i]||'';});
     <button data-fg="snake" class="on">🐍 單詞貪吃蛇</button>
     <button data-fg="sudoku">🔢 數獨</button>
     <button data-fg="wdl">🔤 單詞猜猜樂</button>
+    <button data-fg="wordquest">🗡️ 單詞勇者</button>
   </div>
   <div id="snakeGame">
   <div class="gtitle">單詞貪吃蛇（悠閒 · 邊玩邊記）</div>
@@ -4097,6 +4098,9 @@ INTR_QBANK.forEach(function(q,i){q.a=INTR_SAMPLES[i]||'';});
 </div>
 
   <!-- v2.55 單詞猜猜樂：猜詞玩法（網上最熱猜詞遊戲同款機制）為本站自行實現，零第三方代碼原文入庫 -->
+  <div id="wordquestGame" style="display:none">
+  <iframe src="english-word-game.html?embed=1" style="width:100%;height:860px;border:0;border-radius:12px;background:#151130"></iframe>
+</div>
   <div class="gsec" id="wdlCard" style="display:none">
     <h2>🔤 單詞猜猜樂（悠閒 · 拼寫推理）</h2>
     <span class="folk">猜一個 4–6 字母的英文詞，6 次機會：<b>綠</b>＝字母對、位置也對；<b>黃</b>＝字母對、位置不對；<b>灰</b>＝沒有這個字母。猜中可一鍵收進單詞本。純本地，不計分排名。</span>
@@ -54769,7 +54773,7 @@ function showMain(m){
 // ---- v2.02 悠閒遊戲選擇器：選哪個顯示哪個，其餘收起 ----
 (function(){
   const chips=document.querySelectorAll('#funGameChips button');
-  const views={snake:document.getElementById('snakeGame'),sudoku:document.getElementById('sdkCard'),wdl:document.getElementById('wdlCard')};
+  const views={snake:document.getElementById('snakeGame'),sudoku:document.getElementById('sdkCard'),wdl:document.getElementById('wdlCard'),wordquest:document.getElementById('wordquestGame')};
   function showFunGame(k){
     if(!views[k])return;
     chips.forEach(b=>b.classList.toggle('on',b.dataset.fg===k));
