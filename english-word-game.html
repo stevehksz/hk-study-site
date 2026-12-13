@@ -21,6 +21,7 @@
   存档：localStorage key = wordQuestSave_v1，与宿主 hkk_* 完全隔离；游戏进度独立，不互通。
   游戏支持 ?embed=1 或被 iframe 载入时自动切换紧凑布局。
 -->
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 <title>单词勇者 · Word Quest</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -256,6 +257,70 @@ body.embed .maptitle h1{font-size:17px}
 ::-webkit-scrollbar{width:4px}
 ::-webkit-scrollbar-thumb{background:#8b6cff44;border-radius:4px}
 @media(max-height:680px){.scene{height:170px}.monster{width:140px;height:120px}.qprompt{font-size:24px;padding:6px 0 10px}.opt{padding:9px 12px}.maptitle{padding:8px 0 4px}}
+
+/* ---- 难词挑战 ---- */
+.bosshero{background:linear-gradient(140deg,#3a1f4d,#1a1636);border:1px solid #ff547055;border-radius:18px;padding:16px;text-align:center;position:relative;overflow:hidden}
+.bosshero .crown{font-size:44px;line-height:1;animation:bob 2.4s ease-in-out infinite}
+.bosshero h3{margin:6px 0 3px;font-size:16px;color:#ffc45c}
+.bosshero p{margin:0;font-size:11px;color:var(--sub);line-height:1.7}
+.bosshero .reward{display:inline-flex;gap:10px;margin-top:9px;font-size:11px;color:var(--gold)}
+.bosslist{display:flex;flex-direction:column;gap:8px}
+.bossrow{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;cursor:pointer;transition:.15s}
+.bossrow:active{transform:scale(.98)}
+.bossrow .bd{font-size:26px;width:34px;text-align:center}
+.bossrow .bi{flex:1;min-width:0}
+.bossrow .bi h4{margin:0;font-size:13px;color:var(--txt)}
+.bossrow .bi p{margin:3px 0 0;font-size:10px;color:var(--sub)}
+.bossrow .bg{font-size:12px;color:var(--gold);font-weight:800;white-space:nowrap}
+.bossrow.locked{opacity:.5;cursor:not-allowed}
+.bossqbar{height:6px;background:#ffffff14;border-radius:6px;overflow:hidden;margin:8px 0 12px}
+.bossqbar i{display:block;height:100%;background:linear-gradient(90deg,#ff5470,#ffc45c);transition:width .25s}
+.combo-pop{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);font-size:30px;font-weight:900;color:#ffc45c;text-shadow:0 4px 18px #000;pointer-events:none;z-index:99;animation:popup .8s ease-out forwards}
+@keyframes popup{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-90%) scale(1)}}
+/* ---- 宠物动态 ---- */
+.petstage{position:relative;height:132px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.petstage .ground{position:absolute;bottom:10px;width:74%;height:16px;background:radial-gradient(ellipse,#0008,#0000 70%);border-radius:50%}
+.petemoji{font-size:70px;line-height:1;transform-origin:50% 90%;animation:breathe 2.6s ease-in-out infinite;cursor:pointer;user-select:none;transition:filter .2s}
+.petemoji:hover{filter:drop-shadow(0 6px 12px #8b6cff88)}
+.petemoji.happy{animation:hop .55s ease-out}
+.petemoji.eat{animation:chew .45s ease-in-out 3}
+.petemoji.sleep{animation:sway 3.2s ease-in-out infinite}
+.petemoji.sad{animation:sad 2.4s ease-in-out infinite}
+.petbubble{position:absolute;top:2px;right:6px;max-width:72%;background:#ffffff12;border:1px solid var(--line);border-radius:12px 12px 12px 3px;padding:6px 10px;font-size:11px;color:var(--txt);line-height:1.5;animation:fadein .3s}
+.petbubble:after{content:'';position:absolute;left:10px;bottom:-7px;border:4px solid transparent;border-top-color:var(--line)}
+.petmood{position:absolute;top:8px;left:12px;font-size:18px;animation:bob 2s ease-in-out infinite}
+.sparkle{position:absolute;font-size:16px;pointer-events:none;animation:float-up 1.1s ease-out forwards}
+@keyframes breathe{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.06,0.96) translateY(2px)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes hop{0%{transform:translateY(0) scale(1)}30%{transform:translateY(-22px) scale(1.1,0.92)}60%{transform:translateY(0) scale(.92,1.08)}100%{transform:translateY(0) scale(1)}}
+@keyframes chew{0%,100%{transform:scale(1)}50%{transform:scale(1.08,0.92) rotate(-4deg)}}
+@keyframes sway{0%,100%{transform:rotate(-5deg) scale(.97)}50%{transform:rotate(5deg) scale(.97)}}
+@keyframes sad{0%,100%{transform:translateY(2px) rotate(-3deg)}50%{transform:translateY(4px) rotate(3deg)}}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float-up{0%{opacity:1;transform:translateY(0) scale(.6)}100%{opacity:0;transform:translateY(-48px) scale(1.3)}}
+.fruitbar{display:flex;align-items:center;gap:8px;background:linear-gradient(120deg,#ffc45c22,#ff8fa822);border:1px solid #ffc45c66;border-radius:12px;padding:9px 12px;margin-bottom:10px}
+.fruitbar .fi{font-size:24px}
+.fruitbar .ft{flex:1;font-size:11px;color:var(--sub);line-height:1.5}
+.fruitbar .ft b{color:var(--gold)}
+.fruitbar button{width:auto;padding:8px 12px;font-size:11px;margin:0;white-space:nowrap}
+.confetti{position:fixed;top:-20px;font-size:18px;pointer-events:none;z-index:98;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+
+
+
+
+/* ---- 间隔重复背单词 ---- */
+.studyhero{background:#ffffff0a;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px;text-align:center}
+.studyhero .big{font-size:34px;font-weight:800;color:var(--gold);line-height:1.2}
+.studyhero p{font-size:12px;color:var(--sub);margin-top:6px}
+.studysrc{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.memgrade{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.memgrade button{border:1px solid var(--line);border-radius:12px;padding:12px 4px;background:#ffffff0a;color:#fff;font-size:13px;font-weight:700;cursor:pointer}
+.memgrade .g-ok{border-color:#4ade8088;color:#4ade80}
+.memgrade .g-vg{border-color:#fbbf2488;color:#fbbf24}
+.memgrade .g-no{border-color:#f8717188;color:#f87171}
+.spellinput{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;padding:14px;background:#ffffff0a;color:#fff;font-size:20px;font-weight:700;text-align:center;letter-spacing:2px;margin:10px 0}
+.spellinput:focus{outline:none;border-color:var(--gold)}
 </style>
 </head>
 <body>
@@ -280,10 +345,12 @@ body.embed .maptitle h1{font-size:17px}
   <section class="view" id="mapView">
     <div class="maptitle"><h1>English Word Game</h1><p>WORD QUEST · 答对即出刀，答错就挨揍</p></div>
     <div class="modetabs" id="modeTabs">
-      <button class="modebtn on" data-mode="quest">闯关打怪</button>
+      <button class="modebtn on" data-mode="mem">📖 背单词</button>
+      <button class="modebtn" data-mode="quest">闯关打怪</button>
       <button class="modebtn" data-mode="blitz">极速抢答</button>
       <button class="modebtn" data-mode="spell">拼写挑战</button>
       <button class="modebtn" data-mode="p6">P6 场景</button>
+      <button class="modebtn" data-mode="boss">难词挑战</button>
     </div>
     <div class="pethome" id="petHome"><span class="em" id="petHomeEm">🐱</span><div class="tx"><b>🐾 宠物小窝</b><small id="petHomeTip">每天打卡领金币，买零食养宠物</small></div><span class="go">›</span></div>
     <div class="maplist" id="mapList"></div>
@@ -994,9 +1061,10 @@ const SAVE_KEY = "wordQuestSave_v1";
 const S = {
   view:"map", lv:1, exp:0, expNext:100, hp:100, maxHp:100, atk:12, gold:0,
   unlocked:1, cleared:[], wrong:{}, muted:false, battle:null, custom:[],
-  mode:"quest", best:{blitz:0,spell:0},   chal:null, gifts:[], pet:defaultPet()
+  mode:"mem", best:{blitz:0,spell:0,boss:0}, chal:null, gifts:[], pet:defaultPet(), stars:0, fruit:0, mem:{}
 };
 let MEM=null;
+let STUDY=null;
 const PET_TYPES=[
   {id:"cat",em:"🐱",name:"咪咪"},{id:"dog",em:"🐶",name:"汪汪"},
   {id:"rabbit",em:"🐰",name:"白白"},{id:"fox",em:"🦊",name:"小狐"},
@@ -1031,7 +1099,7 @@ function dayDiff(a,b){
   return Math.round((Date.UTC(B[0],B[1]-1,B[2])-Date.UTC(A[0],A[1]-1,A[2]))/86400000);
 }
 function save(){
-  try{localStorage.setItem(SAVE_KEY,JSON.stringify({lv:S.lv,exp:S.exp,expNext:S.expNext,hp:S.hp,maxHp:S.maxHp,atk:S.atk,gold:S.gold,unlocked:S.unlocked,cleared:S.cleared,wrong:S.wrong,muted:S.muted,custom:S.custom,best:S.best,gifts:S.gifts,pet:S.pet}));}catch(e){}
+  try{localStorage.setItem(SAVE_KEY,JSON.stringify({lv:S.lv,exp:S.exp,expNext:S.expNext,hp:S.hp,maxHp:S.maxHp,atk:S.atk,gold:S.gold,unlocked:S.unlocked,cleared:S.cleared,wrong:S.wrong,muted:S.muted,custom:S.custom,best:S.best,gifts:S.gifts,pet:S.pet,stars:S.stars,fruit:S.fruit,mem:S.mem}));}catch(e){}
 }
 function load(){
   S.pet=normPet(S.pet);
@@ -1043,7 +1111,10 @@ function load(){
     if(d.wrong&&typeof d.wrong==="object")S.wrong=d.wrong;
     if(typeof d.muted==="boolean")S.muted=d.muted;
     if(Array.isArray(d.custom))S.custom=d.custom.filter(w=>w&&w.en&&w.cn).map(normWord);
-    if(d.best&&typeof d.best==="object")S.best={blitz:+d.best.blitz||0,spell:+d.best.spell||0};
+    if(d.best&&typeof d.best==="object")S.best={blitz:+d.best.blitz||0,spell:+d.best.spell||0,boss:+d.best.boss||0};
+    if(typeof d.stars==="number")S.stars=Math.max(0,d.stars);
+    if(typeof d.fruit==="number")S.fruit=Math.max(0,d.fruit);
+    S.mem=normMem(d.mem);
     S.gifts=Array.isArray(d.gifts)?d.gifts.filter(x=>typeof x==="string"):[];
     S.pet=normPet(d.pet);
     if(S.hp>S.maxHp)S.hp=S.maxHp;
@@ -1118,6 +1189,7 @@ function showModal(html){$("mbox").innerHTML=html;$("modal").classList.add("on")
 function hideModal(){$("modal").classList.remove("on");}
 $("modal").addEventListener("click",e=>{if(e.target===$("modal"))hideModal();});
 
+
 /* ============ HUD / 地图 ============ */
 function renderHUD(){
   $("avatar").innerHTML=SHIELD_SVG;
@@ -1134,6 +1206,51 @@ function renderMap(){
   $("petHomeEm").textContent=petEmoji();
   const done=S.pet.checkin.last===todayStr();
   $("petHomeTip").textContent=done?`已打卡 · 连续 ${S.pet.checkin.streak} 天 · 点进去喂${petName()}`:`每天打卡领金币，买零食养${petName()}`;
+  if(S.mode==="mem"){
+    const due=dueWords();
+    const learned=Object.keys(S.mem).length;
+    $("mapList").innerHTML=`<div class="studyhero"><div class="big">${due.length}</div>
+      <p>📅 今日待复习词 · 已纳入背诵计划 ${learned} 词</p></div>
+      <button class="btn" id="studyDue" ${due.length?"":"disabled"}>🧠 开始今日复习${due.length?" ("+due.length+")":"（先选词源）"}</button>
+      <button class="btn ghost" id="studySpell">⌨️ 拼写练习（看中文写英文）</button>
+      <div class="p6head" style="text-align:center;margin-top:16px">选一批词加入背诵计划 → 系统按 1/2/4/7/15/30 天安排复习</div>
+      <div class="studysrc">
+        <div class="p6card" data-study="wrong"><span class="em">📕</span><div class="nm">错词本</div><div class="ct">${Object.keys(S.wrong).filter(k=>S.wrong[k]>0).length} 词</div></div>
+        <div class="p6card" data-study="p6"><span class="em">🎯</span><div class="nm">P6 场景</div><div class="ct">生活场景 · 选一个</div></div>
+        <div class="p6card" data-study="custom"><span class="em">✏️</span><div class="nm">我的生词</div><div class="ct">${S.custom.length} 词</div></div>
+        <div class="p6card" data-study="all"><span class="em">🌍</span><div class="nm">全部词库</div><div class="ct">已解锁 + 自建</div></div>
+      </div>`;
+    $("studyDue").onclick=()=>{SFX.click();startStudy(dueWords(),"今日复习","recall");};
+    $("studySpell").onclick=()=>{
+      SFX.click();
+      let w=dueWords(); if(!w.length)w=challengePool();
+      startStudy(w,"拼写练习","spell");
+    };
+    document.querySelectorAll("[data-study]").forEach(c=>c.onclick=()=>{
+      SFX.click(); const k=c.dataset.study;
+      if(k==="p6"){pickSceneForStudy();return;}
+      const words=studySource(k);
+      if(!words.length){toast("这个词源是空的");return;}
+      memAdd(words);
+      startStudy(words,({wrong:"错词本",custom:"我的生词",all:"全部词库"})[k]||"背诵","recall");
+    });
+    return;
+  }
+  if(S.mode==="boss"){
+    $("mapList").innerHTML=`<div class="bosshero"><div class="crown">👑</div><h3>难词挑战 · 龙潭</h3>
+      <p>从你的错词本和长难词里抽 10 题，越答越硬。<br>全对拿 <b>3 星</b>，错得少也有奖励。</p>
+      <div class="reward"><span>🪙 金币</span><span>🍎 成长果</span><span>⭐ 星章</span></div></div>
+      <div class="bosslist">
+        <div class="bossrow" data-boss="wrong"><div class="bd">📕</div><div class="bi"><h4>错词复仇战</h4><p>只抽你答错过的词 · 顽固词优先</p></div><div class="bg">⭐×3</div></div>
+        <div class="bossrow" data-boss="hard"><div class="bd">🔥</div><div class="bi"><h4>长难词试炼</h4><p>已解锁关卡 + 教材里的长词</p></div><div class="bg">⭐×2</div></div>
+        <div class="bossrow" data-boss="mixed"><div class="bd">🐉</div><div class="bi"><h4>终极混战</h4><p>错词 + 长难词混合 · 最难</p></div><div class="bg">⭐×3</div></div>
+      </div>
+      <div class="p6head" style="text-align:center;margin-top:12px">⭐ 星章 ${S.stars} 枚 · 历史最高 ${S.best.boss||0}/10 · 成长果可喂宠物</div>`;
+    document.querySelectorAll("[data-boss]").forEach(c=>c.onclick=()=>{
+      SFX.click(); startBoss(c.dataset.boss);
+    });
+    return;
+  }
   if(S.mode==="p6"){
     const doneCount=P6_SCENES.filter(l=>S.cleared.includes(l.id)).length;
     $("mapList").innerHTML=`<div class="p6head">小六专属 · <b>12 个生活场景</b>，点一个就开打<br>已通关 <b>${doneCount}/12</b> 个场景 · 答错的词会进错词本追杀你</div>
@@ -1404,6 +1521,128 @@ function memMark(w,delta){
   MEM.idx++; MEM.flipped=false;
   save(); renderHUD(); renderMem();
 }
+
+/* ============ 间隔重复背单词（SRS） ============ */
+const SRS_DAYS=[1,2,4,7,15,30];
+function fmtDate(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function addDays(base,n){
+  const p=String(base).split("-").map(Number);
+  const d=new Date(p[0],(p[1]||1)-1,(p[2]||1)+n);
+  return fmtDate(d);
+}
+function normMem(m){
+  const o={};
+  if(m&&typeof m==="object")Object.keys(m).forEach(k=>{
+    const r=m[k];
+    if(r&&typeof r==="object"&&typeof r.lv==="number"&&typeof r.due==="string")
+      o[k]={lv:Math.max(0,Math.min(5,r.lv)),due:r.due};
+  });
+  return o;
+}
+function memAdd(words){
+  const t=todayStr(); let n=0;
+  (words||[]).forEach(w=>{const k=keyOf(w);if(!S.mem[k]){S.mem[k]={lv:0,due:t};n++;}});
+  save(); return n;
+}
+function dueWords(){
+  const t=todayStr();
+  return Object.keys(S.mem).filter(k=>S.mem[k].due<=t).map(findWord).filter(Boolean);
+}
+function gradeWord(w,grade){
+  const k=keyOf(w),t=todayStr();
+  const r=S.mem[k]||{lv:0,due:t};
+  if(grade==="known"){r.lv=Math.min(5,r.lv+1);r.due=addDays(t,SRS_DAYS[r.lv-1]);}
+  else if(grade==="vague"){r.lv=Math.max(0,r.lv-1);r.due=addDays(t,1);}
+  else{r.lv=0;r.due=t;S.wrong[k]=Math.min(3,(S.wrong[k]||0)+1);}
+  S.mem[k]=r; save(); return r;
+}
+function studySource(name){
+  let words=[];
+  if(name==="due")words=dueWords();
+  else if(name==="wrong")words=Object.keys(S.wrong).filter(k=>S.wrong[k]>0).map(findWord).filter(Boolean);
+  else if(name==="custom")words=[...(S.custom||[])];
+  else if(name==="all")words=challengePool();
+  else if(name.indexOf("p6:")===0){const id=+name.slice(3);const sc=P6_SCENES.find(x=>x.id===id);if(sc)words=[...sc.words];}
+  return words;
+}
+function pickSceneForStudy(){
+  showModal(`<h2>选场景来背</h2><p class="msub">P6 生活场景 · 选定后加入背诵计划</p>
+    <div class="p6grid">${P6_SCENES.map(sc=>`<div class="p6card" data-ss="${sc.id}"><span class="em">${sc.emoji||"🎯"}</span><div class="nm">${sc.name}</div><div class="ct">${sc.words.length} 词</div></div>`).join("")}</div>
+    <button class="btn ghost" id="ssClose">返回</button>`);
+  $("ssClose").onclick=hideModal;
+  document.querySelectorAll("[data-ss]").forEach(c=>c.onclick=()=>{
+    const nm="p6:"+c.dataset.ss, words=studySource(nm);
+    memAdd(words); hideModal(); startStudy(words,"场景 "+(P6_SCENES.find(x=>x.id===+c.dataset.ss)||{}).name,"recall");
+  });
+}
+function startStudy(words,srcName,phase){
+  const list=shuffle([...words]).slice(0,20);
+  if(!list.length){toast("这个词源是空的");return;}
+  STUDY={list,idx:0,phase:phase||"recall",known:0,vague:0,forgot:0,flipped:false,srcName:srcName||"背诵"};
+  renderStudy();
+}
+function renderStudy(){
+  if(!STUDY)return;
+  if(STUDY.idx>=STUDY.list.length){finishStudy();return;}
+  const w=STUDY.list[STUDY.idx];
+  if(STUDY.phase==="spell"){
+    showModal(`<h2>拼写关</h2><p class="msub">${STUDY.srcName} · ${STUDY.idx+1}/${STUDY.list.length} · 看中文，写出英文</p>
+      <div class="wordcard"><div class="cn" style="font-size:20px">${esc(w.cn)}</div><div class="ipa">${esc(w.ipa||"")} · 首字母 ${esc((w.en||"")[0]||"")}</div></div>
+      <input class="spellinput" id="studySpell" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="在这里拼出英文" />
+      <div class="memgrade"><button class="g-ok" id="studySpellOk">✓ 提交</button><button class="g-vg" id="studySpellHint">💡 提示</button><button class="g-no" id="studySpellSkip">跳过</button></div>
+      <button class="btn ghost" id="studyToRecall">🃏 改成看卡背诵</button><button class="btn ghost" id="studyQuit">退出</button>`);
+    const inp=$("studySpell"); setTimeout(()=>{try{inp.focus();}catch(e){}},30);
+    const submit=()=>{
+      const val=String(inp.value||"").trim().toLowerCase();
+      const ok=val===keyOf(w);
+      if(ok){STUDY.known++;gradeWord(w,"known");SFX.hit();toast("✓ 拼对了！");}
+      else{STUDY.forgot++;gradeWord(w,"forgot");SFX.hurt&&SFX.hurt();toast("✗ 正确答案："+w.en);}
+      STUDY.idx++;STUDY.flipped=false;renderStudy();
+    };
+    $("studySpellOk").onclick=submit;
+    inp.onkeydown=e=>{if(e.key==="Enter")submit();};
+    $("studySpellHint").onclick=()=>{inp.value=(w.en||"").slice(0,Math.max(1,Math.ceil(w.en.length/2)));inp.focus();};
+    $("studySpellSkip").onclick=()=>{STUDY.forgot++;gradeWord(w,"forgot");STUDY.idx++;renderStudy();};
+    $("studyToRecall").onclick=()=>{STUDY.phase="recall";STUDY.flipped=false;renderStudy();};
+    $("studyQuit").onclick=()=>{STUDY=null;hideModal();};
+  }else{
+    showModal(`<h2>背单词</h2><p class="msub">${STUDY.srcName} · ${STUDY.idx+1}/${STUDY.list.length} · ${STUDY.flipped?"想一想刚才的词":"点卡片翻面看意思"}</p>
+      <div class="wordcard" id="studyCard">${STUDY.flipped
+        ? `<div class="w" style="font-size:22px">${esc(w.cn)}</div><div class="ipa">${esc(w.ipa||"")}</div><div class="ex">${esc(w.ex||"")}</div><div class="excn">${esc(w.exCn||"")}</div>`
+        : `<div class="w">${esc(w.en)}</div><div class="hint">${w.ipa?esc(w.ipa)+"<br>":""}点一下卡片翻面</div>`}</div>
+      <div class="memgrade">
+        <button class="g-no" id="studyForgot">😵 不认识</button>
+        <button class="g-vg" id="studyVague">🤔 模糊</button>
+        <button class="g-ok" id="studyKnown">😄 认识</button>
+      </div>
+      <button class="btn ghost" id="studySpeak">🔊 听发音</button><button class="btn ghost" id="studyToSpell">⌨️ 用拼写回答</button><button class="btn ghost" id="studyQuit">退出</button>`);
+    $("studyCard").onclick=()=>{STUDY.flipped=!STUDY.flipped;renderStudy();};
+    $("studySpeak").onclick=()=>speak(w.en);
+    $("studyKnown").onclick=()=>{STUDY.known++;gradeWord(w,"known");SFX.hit();STUDY.idx++;STUDY.flipped=false;renderStudy();};
+    $("studyVague").onclick=()=>{STUDY.vague++;gradeWord(w,"vague");STUDY.idx++;STUDY.flipped=false;renderStudy();};
+    $("studyForgot").onclick=()=>{STUDY.forgot++;gradeWord(w,"forgot");STUDY.idx++;STUDY.flipped=false;renderStudy();};
+    $("studyToSpell").onclick=()=>{STUDY.phase="spell";STUDY.flipped=false;renderStudy();};
+    $("studyQuit").onclick=()=>{STUDY=null;hideModal();};
+  }
+}
+function finishStudy(){
+  const st=STUDY; STUDY=null;
+  const coins=st.known*2+st.vague, fruits=Math.floor(st.known/3);
+  S.gold+=coins; S.fruit+=fruits; save(); renderHUD(); SFX.win();
+  const left=dueWords().length;
+  showModal(`<h2>这一轮背完啦 🎉</h2><p class="msub">${st.srcName} · 间隔重复已排好下次复习</p>
+    <div class="statgrid">
+      <div class="stat"><b>${st.known}</b><span>😄 认识</span></div>
+      <div class="stat"><b>${st.vague}</b><span>🤔 模糊</span></div>
+      <div class="stat"><b>${st.forgot}</b><span>😵 待巩固</span></div>
+      <div class="stat"><b>${left}</b><span>📅 今日还剩</span></div>
+    </div>
+    <p class="msub">获得 🪙 ${coins} 金币 · 🍎 ${fruits} 成长果（可喂宠物）</p>
+    <button class="btn" id="studyAgain">再来一轮</button><button class="btn ghost" id="studyBack">返回</button>`);
+  $("studyAgain").onclick=()=>{hideModal();S.mode="mem";go("map");renderMap();};
+  $("studyBack").onclick=()=>{hideModal();S.mode="mem";go("map");renderMap();};
+}
+
 /* ============ 金币礼物商店 ============ */
 const GIFTS=[
   {id:"sprout",ico:"🌱",nm:"小树苗",ds:"初来乍到，先种棵小树",price:50},
@@ -1427,10 +1666,16 @@ function renderPet(){
   const p=S.pet,t=todayStr(),done=p.checkin.last===t;
   const reward=20+Math.min(20,Math.max(0,(p.checkin.streak||1)-1)*5);
   const bar=(label,val,color)=>`<div class="petbar"><span>${label}</span><div class="track"><i style="width:${val}%;background:${color}"></i></div><b>${Math.round(val)}</b></div>`;
+  const mood=petMood(), face=moodFace(mood);
   $("petBody").innerHTML=`
     <div class="petsection"><div class="checkinbox"><div class="info">连续打卡 <b>${p.checkin.streak||0}</b> 天<br><span>${done?"今天已领，明天再来":"今日奖励 <b>"+reward+"</b> 金币"}</span></div>
       <button class="btn" id="petCheckin" ${done?"disabled":""}>${done?"✓ 已打卡":"打卡 +"+reward}</button></div></div>
-    <div class="petbox"><div class="petemoji">${petEmoji()}</div><div class="petname">${petName()}</div>
+    <div class="fruitbar"><div class="fi">🍎</div><div class="ft">成长果 <b>${S.fruit}</b> 颗 · 难词挑战赢来的<br>喂一颗 = 成长 +30、心情 +10</div>
+      <button id="petFruit" ${S.fruit<1?"disabled":""}>${S.fruit<1?"没有存货":"喂一颗"}</button></div>
+    <div class="petbox"><div class="petstage"><div class="ground"></div><div class="petmood">${face}</div>
+      <div class="petbubble" id="petBubble">${petTalk()}</div>
+      <div class="petemoji" id="petSprite">${petEmoji()}</div></div>
+      <div class="petname">${petName()}</div>
       <div class="pettag">Lv.${petLevel()} · 成长 ${p.exp} · 换宠物不会重置成长</div>
       <div class="petbars">${bar("饱食",p.hunger,"#4ade80")}${bar("心情",p.mood,"#ff8fa8")}${bar("成长",Math.min(100,p.exp%50/50*100),"#ffc45c")}</div></div>
     <div class="petsection"><h3>换个宠物</h3><div class="petpick">${PET_TYPES.map(x=>`<button data-pet="${x.id}" class="${x.id===p.type?"on":""}">${x.em}</button>`).join("")}</div></div>
@@ -1444,10 +1689,63 @@ function renderPet(){
       <div class="snack"><div class="ico">${s.em}</div><div class="nm">${s.nm}</div><div class="buy">🪙 ${s.price}</div>
         <button data-buy="${s.id}" ${S.gold<s.price?"disabled":""}>${S.gold<s.price?"差 "+(s.price-S.gold):"买一个"}</button></div>`).join("")}</div></div>`;
   $("petCheckin").onclick=doCheckin;
+  $("petFruit").onclick=feedFruit;
+  $("petSprite").onclick=petInteract;
+  setInterval(()=>{if($("petBubble")&&S.mode==="pet")$("petBubble").textContent=petTalk();},9000);
   document.querySelectorAll("#petBody [data-pet]").forEach(b=>b.onclick=()=>choosePet(b.dataset.pet));
   document.querySelectorAll("#petBody [data-feed]").forEach(b=>b.onclick=()=>feedPet(b.dataset.feed));
   document.querySelectorAll("#petBody [data-buy]").forEach(b=>b.onclick=()=>buySnack(b.dataset.buy));
 }
+
+/* ============ 宠物情绪与互动 ============ */
+function petMood(){
+  const p=S.pet;
+  if(p.hunger<25||p.mood<25)return "sad";
+  if(p.hunger>70&&p.mood>70)return "happy";
+  if(p.hunger<50)return "hungry";
+  return "ok";
+}
+function moodFace(m){return {happy:"😸",ok:"🐱",hungry:"😿",sad:"😾",sleep:"😴"}[m]||"🐱";}
+function petTalk(){
+  const m=petMood(), n=petName();
+  const lines={
+    happy:[`${n}今天超开心！`,`再来一局难词挑战嘛～`,`你是最棒的小主人！`,`嘿嘿，摸摸头～`],
+    ok:[`陪我玩一会儿嘛`,`想吃零食了…`,`今天也要加油哦`,`咕噜咕噜～`],
+    hungry:[`肚子饿了…给我点吃的`,`好想吃小鱼干😿`,`饱食条见底啦！`],
+    sad:[`心情不太好，陪陪我…`,`喂我吃东西就会开心`,`别走嘛…`]
+  };
+  const arr=lines[m]||lines.ok; return arr[Math.floor(Math.random()*arr.length)];
+}
+function petAnim(cls){
+  const el=$("petSprite"); if(!el)return;
+  el.classList.remove("happy","eat","sleep","sad");
+  if(cls)el.classList.add(cls);
+  setTimeout(()=>el.classList.remove(cls),cls==="sleep"?6000:1600);
+}
+function petInteract(){
+  SFX.click(); petAnim("happy");
+  petSparkle("💖");
+  $("petBubble").textContent=["喵～好舒服！","嘿嘿，再摸一下","我们一起加油！","你今天真厉害！"][Math.floor(Math.random()*4)];
+  S.pet.mood=Math.min(100,S.pet.mood+2); save(); renderHUD();
+}
+function petSparkle(em){
+  const el=$("petSprite"); if(!el)return;
+  const r=el.getBoundingClientRect();
+  const s=document.createElement("div"); s.className="sparkle"; s.textContent=em;
+  s.style.left=(r.left+r.width/2)+"px"; s.style.top=(r.top)+"px";
+  document.body.appendChild(s); setTimeout(()=>s.remove(),1100);
+}
+function feedFruit(){
+  if(S.fruit<1){toast("没有成长果，去难词挑战赢一颗");return;}
+  S.fruit--;
+  S.pet.exp+=30; S.pet.mood=Math.min(100,S.pet.mood+10); S.pet.hunger=Math.min(100,S.pet.hunger+8);
+  S.pet.fedAt=todayStr();
+  const lv=petLevel(); if(lv>+(S.pet._lv||1)){S.pet._lv=lv;confetti(3);toast(petName()+" 升到 Lv."+lv+"！");}
+  if(!S.pet._lv)S.pet._lv=1;
+  save(); renderHUD(); renderPet(); petAnim("eat"); petSparkle("⭐"); SFX.win();
+  toast("成长果 +30 成长 · 心情 +10");
+}
+
 function openPet(){settlePet();go("pet");renderPet();}
 function doCheckin(){
   const p=S.pet,t=todayStr(),c=p.checkin;
@@ -1477,7 +1775,7 @@ function feedPet(id){
   S.pet.exp+=s.exp; S.pet.fedAt=todayStr();
   const lv=petLevel(); if(lv>+(S.pet._lv||1)){S.pet._lv=lv;save();toast(petName()+" 升到 Lv."+lv+"！");}
   if(!S.pet._lv){S.pet._lv=1;save();}
-  save(); renderPet(); SFX.win(); toast(petName()+" 吃得好开心！");
+  save(); renderPet(); petAnim("eat"); petSparkle("💖"); SFX.win(); toast(petName()+" 吃得好开心！");
 }
 function openShop(){renderShop();}
 function renderShop(){
@@ -1502,6 +1800,77 @@ function buyGift(id){
   S.gold-=g.price; S.gifts.push(id);
   save(); renderHUD(); SFX.win(); renderShop(); toast("兑换成功："+g.nm);
 }
+
+/* ============ 难词挑战本 ============ */
+function bossPool(kind){
+  const wrong=Object.keys(S.wrong).filter(k=>S.wrong[k]>0).map(findWord).filter(Boolean);
+  const unlockedWords=getLevels().filter(l=>!l.custom&&l.id<=S.unlocked).flatMap(l=>l.words);
+  const hard=[...unlockedWords].filter(w=>w.en&&w.en.length>=9);
+  const uniq=a=>[...new Map(a.map(w=>[keyOf(w),w])).values()];
+  let pool;
+  if(kind==="wrong")pool=uniq(wrong);
+  else if(kind==="hard")pool=uniq(hard);
+  else pool=uniq([...wrong,...hard]);
+  if(!pool.length)pool=uniq([...ALL_WORDS]);
+  return shuffle(pool).slice(0,20);
+}
+function startBoss(kind){
+  const pool=bossPool(kind); if(!pool.length){toast("题库是空的");return;}
+  const names={wrong:"错词复仇战",hard:"长难词试炼",mixed:"终极混战"};
+  S.chal={mode:"boss",kind,score:0,total:0,idx:0,pool,q:null,answered:false,name:names[kind]||"难词挑战"};
+  go("challenge"); $("chalTitle").textContent="👑 "+S.chal.name;
+  bossNext();
+}
+function bossNext(){
+  const c=S.chal; if(!c||c.mode!=="boss")return;
+  if(c.idx>=10){finishBoss();return;}
+  $("chalStat").textContent=(c.idx+1)+"/10";
+  const w=c.pool[c.idx%c.pool.length];
+  c.q=makeQuestion(w,c.pool); c.answered=false;
+  const pr=c.q.type==="listen"?"听发音选中文":c.q.type==="en2cn"?esc(w.en):esc(w.cn);
+  $("chalBody").innerHTML=`<div class="bossqbar"><i style="width:${c.idx*10}%"></i></div>
+    <div class="chalq"><div class="chalprompt ${c.q.type==="listen"?"cn":""}">${pr}</div><div class="chalhint">${esc(c.q.label)}</div></div>
+    <div class="chalopts" id="chalOpts"></div>`;
+  $("chalOpts").innerHTML=c.q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${"ABCD"[i]}</span><span>${esc(o)}</span></button>`).join("");
+  document.querySelectorAll("#chalOpts .opt").forEach(b=>b.onclick=()=>bossAnswer(+b.dataset.i));
+  if(c.q.type==="listen")speak(w.en);
+}
+function bossAnswer(i){
+  const c=S.chal; if(!c||c.mode!=="boss"||c.answered)return; c.answered=true; c.total++;
+  const ok=i===c.q.answer;
+  document.querySelectorAll("#chalOpts .opt").forEach((el,idx)=>{el.classList.add("disabled");if(idx===c.q.answer)el.classList.add("right");else if(idx===i)el.classList.add("wrong");});
+  if(ok){
+    c.score++; SFX.hit();
+    const k=keyOf(c.q.word); if(S.wrong[k]){S.wrong[k]--;if(S.wrong[k]<=0)delete S.wrong[k];}
+    if(c.score>=3){const pop=document.createElement("div");pop.className="combo-pop";pop.textContent="连击 ×"+c.score;document.body.appendChild(pop);setTimeout(()=>pop.remove(),800);}
+  }else{SFX.hurt();}
+  setTimeout(()=>{if(S.chal===c){c.idx++;bossNext();}},ok?340:560);
+}
+function finishBoss(){
+  const c=S.chal; if(!c)return; S.chal=null;
+  const score=c.score, best=Math.max(S.best.boss||0,score); S.best.boss=best;
+  const stars=score>=10?3:score>=8?2:score>=6?1:0;
+  S.stars+=stars;
+  const gold=score*15+stars*40, fruit=score>=6?(stars+1):1;
+  S.gold+=gold; S.fruit+=fruit; save(); renderHUD(); SFX.win();
+  confetti(stars);
+  showModal(`<h2>${stars?"挑战成功":"再来一次"}</h2><p class="msub">${c.name} · 答对 ${score}/10</p>
+    <div class="statgrid"><div class="stat"><b>${score}</b><span>答对</span></div><div class="stat"><b>${best}</b><span>最高纪录</span></div><div class="stat"><b>⭐${stars}</b><span>获得星章</span></div></div>
+    <p class="msub">🪙 +${gold} 金币 · 🍎 +${fruit} 成长果（去宠物小窝喂它）</p>
+    <button class="btn" id="bossAgain">再来一局</button><button class="btn ghost" id="bossBack">返回</button>`);
+  $("bossAgain").onclick=()=>{hideModal();startBoss(c.kind);};
+  $("bossBack").onclick=()=>{hideModal();go("map");renderMap();};
+}
+function confetti(n){
+  const em=["🎉","⭐","🍎","✨","🎊"];
+  for(let i=0;i<(n?18:8);i++){
+    const e=document.createElement("div"); e.className="confetti"; e.textContent=em[i%em.length];
+    e.style.left=(Math.random()*100)+"vw"; e.style.animationDuration=(1.4+Math.random()*1.2)+"s";
+    e.style.animationDelay=(Math.random()*.4)+"s"; document.body.appendChild(e);
+    setTimeout(()=>e.remove(),3200);
+  }
+}
+
 /* ============ 挑战模式：极速抢答 / 拼写挑战 ============ */
 function challengePool(){
   const all=getLevels();
@@ -1616,6 +1985,66 @@ document.querySelectorAll(".modebtn").forEach(b=>b.onclick=()=>{
 });
 
 /* ============ 自建词库 UI ============ */
+/* ============ JSON 智能批量导入 ============ */
+const JSON_ALIAS={
+  en:["en","word","w","english","vocab","term","word_en"],
+  cn:["cn","zh","chinese","meaning","translation","中文","释义","def"],
+  ipa:["ipa","phonetic","音标","pron"],
+  ex:["ex","example","sentence","例句"],
+  exCn:["exCn","exampleCn","translationCn","例句翻译"],
+  cat:["cat","category","topic","分类","group","tag"]
+};
+function pickField(o,keys){
+  if(!o||typeof o!=="object")return "";
+  for(const k of keys){if(typeof o[k]==="string"&&o[k].trim())return o[k].trim();}
+  return "";
+}
+function normImportedNode(node){
+  if(Array.isArray(node)){
+    if(typeof node[0]==="string"&&typeof node[1]==="string")
+      return normWord({en:node[0],cn:node[1],ipa:node[2]||"",ex:node[3]||"",exCn:node[4]||"",cat:node[5]||"未分类"});
+    return null;
+  }
+  if(node&&typeof node==="object"){
+    const en=pickField(node,JSON_ALIAS.en),cn=pickField(node,JSON_ALIAS.cn);
+    if(en&&cn)return normWord({en,cn,
+      ipa:pickField(node,JSON_ALIAS.ipa),ex:pickField(node,JSON_ALIAS.ex),
+      exCn:pickField(node,JSON_ALIAS.exCn),cat:pickField(node,JSON_ALIAS.cat)||"未分类"});
+  }
+  return null;
+}
+function collectImportedWords(node,out,depth){
+  if(depth>10||node==null||typeof node!=="object")return;
+  const w=normImportedNode(node);
+  if(w){out.push(w);return;}
+  if(Array.isArray(node)){
+    for(const x of node){if(x&&typeof x==="object")collectImportedWords(x,out,depth+1);}
+    return;
+  }
+  const keys=Object.keys(node);
+  const allStrings=keys.length>0&&keys.every(k=>typeof node[k]==="string");
+  if(allStrings){
+    keys.forEach(k=>{
+      if(/^[a-zA-Z][a-zA-Z0-9 '\-./]*$/.test(k)&&node[k].trim())
+        out.push(normWord({en:k,cn:node[k],cat:"未分类"}));
+    });
+    return;
+  }
+  for(const k of keys){const v=node[k];if(v&&typeof v==="object")collectImportedWords(v,out,depth+1);}
+}
+function parseJsonWords(text){
+  let data;
+  try{data=JSON.parse(text);}
+  catch(e){return {error:"JSON 解析失败："+e.message,words:[]};}
+  if(!data||typeof data!=="object")return {error:"JSON 顶层必须是对象或数组",words:[]};
+  const out=[]; collectImportedWords(data,out,0);
+  if(!out.length)return {error:"没识别到单词，检查字段（英文 en/w、中文 cn/zh）",words:[]};
+  const seen=new Set(),uniq=[];
+  out.forEach(w=>{const k=keyOf(w);if(seen.has(k))return;seen.add(k);uniq.push(w);});
+  const dupInFile=out.length-uniq.length;
+  const exist=uniq.filter(w=>S.custom.some(x=>keyOf(x)===keyOf(w))).length;
+  return {words:uniq,total:out.length,dupInFile,exist,addable:uniq.length-exist};
+}
 function addWords(list){
   let added=0,dup=0;
   list.forEach(raw=>{
@@ -1639,6 +2068,14 @@ function openAdd(){
       <p class="msub" style="margin:4px 0 8px">格式：英文, 中文, 音标, 例句, 分类（后三项可留空）</p>
       <button class="btn" id="addBulk">批量添加</button>
     </details>
+    <details class="bulkbox"><summary>JSON 批量导入（文件 / 粘贴 · 智能识别）</summary>
+      <div class="field" style="margin-top:10px"><label>选择 .json 文件（可选）</label><input type="file" id="wJsonFile" accept=".json,application/json"></div>
+      <div class="field" style="margin-top:10px"><label>或直接粘贴 JSON</label><textarea id="wJson" placeholder='[{"en":"apple","cn":"苹果"},{"en":"book","cn":"书"}]' style="min-height:120px"></textarea></div>
+      <p class="msub" style="margin:4px 0 8px">支持：[{en,cn,ipa,ex,cat}] / {"apple":"苹果"} / [["apple","苹果"]] /。字段名 en/w/word、cn/zh/meaning 都认。</p>
+      <div class="msub" id="jsonHint" style="text-align:left;margin:4px 0 8px">点「解析预览」先看识别到多少词</div>
+      <button class="btn ghost" id="jsonPreview">解析预览</button>
+      <button class="btn" id="jsonImport">导入并加入背诵计划</button>
+    </details>
     <button class="btn ghost" id="closeAdd">关闭</button>`);
   $("addOne").onclick=()=>{
     const en=$("wEn").value.trim(), cn=$("wCn").value.trim();
@@ -1656,6 +2093,29 @@ function openAdd(){
     });
     const r=addWords(parsed);
     toast(`导入 ${r.added} 个${r.dup?"，跳过重复 "+r.dup:""}`); hideModal();
+  };
+  $("jsonPreview").onclick=()=>{
+    const txt=$("wJson").value.trim();
+    if(!txt){toast("先粘贴 JSON 或选文件");return;}
+    const r=parseJsonWords(txt);
+    $("jsonHint").textContent=r.error||`识别 ${r.total} 词 · 文件内重复 ${r.dupInFile} · 已在词库 ${r.exist} · 可导入 ${r.addable}`;
+  };
+  $("wJsonFile").onchange=e=>{
+    const f=e.target.files&&e.target.files[0]; if(!f)return;
+    const rd=new FileReader();
+    rd.onload=()=>{$("wJson").value=String(rd.result||"");$("jsonHint").textContent="文件已读入，点「解析预览」看看";};
+    rd.readAsText(f);
+  };
+  $("jsonImport").onclick=()=>{
+    const txt=$("wJson").value.trim();
+    if(!txt){toast("先粘贴 JSON 或选文件");return;}
+    const r=parseJsonWords(txt);
+    if(r.error){toast(r.error);return;}
+    if(!r.addable){toast("这些词都已在词库里");return;}
+    const res=addWords(r.words);
+    memAdd(r.words);
+    toast(`导入 ${res.added} 词${res.dup?"，跳过重复 "+res.dup:""} · 已加入背诵计划`);
+    hideModal();
   };
   $("closeAdd").onclick=hideModal;
   setTimeout(()=>{const el=$("wEn");if(el)el.focus();},80);
@@ -1698,7 +2158,7 @@ $("resetBtn").onclick=()=>{
   showModal(`<h2>重置存档？</h2><p class="msub">等级、金币、通关进度、错词本全部清空，不可撤销</p>
     <button class="btn" id="doReset">确认重置</button><button class="btn ghost" id="noReset">取消</button>`);
   $("doReset").onclick=()=>{
-    Object.assign(S,{lv:1,exp:0,expNext:100,hp:100,maxHp:100,atk:12,gold:0,unlocked:1,cleared:[],wrong:{},battle:null,custom:[],mode:"quest",best:{blitz:0,spell:0},chal:null,gifts:[],pet:defaultPet()});
+    Object.assign(S,{lv:1,exp:0,expNext:100,hp:100,maxHp:100,atk:12,gold:0,unlocked:1,cleared:[],wrong:{},battle:null,custom:[],mode:"mem",best:{blitz:0,spell:0},chal:null,gifts:[],pet:defaultPet(),mem:{}});
     if(S.chal&&S.chal.timer)clearInterval(S.chal.timer);
     document.querySelectorAll(".modebtn").forEach(x=>x.classList.toggle("on",x.dataset.mode==="quest"));
     save();hideModal();renderHUD();renderMap();toast("存档已重置");
@@ -1724,7 +2184,7 @@ load(); renderHUD(); renderMap(); go("map");
     go:function(mode){
       if(mode==="pet"){openPet();return true;}
       if(mode==="map"||mode==="battle"||mode==="challenge"){go(mode);return true;}
-      if(["quest","blitz","spell","p6"].indexOf(mode)>=0){
+      if(["mem","quest","blitz","spell","p6","boss"].indexOf(mode)>=0){
         S.mode=mode; go("map"); renderMap();
         document.querySelectorAll(".modebtn").forEach(x=>x.classList.toggle("on",x.dataset.mode===mode));
         return true;
