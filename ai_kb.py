@@ -46,6 +46,23 @@ def build_ai_kb(template_html):
 
     # ② 申請時間線（三列表格行；日期一律保留站內「以當年公告為準」口徑）
     tl = _seg(template_html, 'id="timelineView"', 'id="schoolsView"')
+    # v2.69：本週招生動態是「當週時效資訊」（含截止日／報名費／電話），
+    # 按白名單原則必須排除，不能讓 AI 客服把這些易過期細節當成穩定知識。
+    if 'id="admissionWeekly"' in tl:
+        a = tl.rfind('<!--', 0, tl.find('id="admissionWeekly"'))
+        d = tl.find('<div class="gsec" id="admissionWeekly">', a)
+        if d >= 0:
+            depth = 0
+            for m in re.finditer(r'<div\b[^>]*>|</div>', tl[d:]):
+                depth += -1 if m.group().startswith('</') else 1
+                if depth == 0:
+                    tail = d + m.end()
+                    if tl[tail:tail + 2] == '\r\n':
+                        tail += 2
+                    elif tl[tail:tail + 1] == '\n':
+                        tail += 1
+                    tl = tl[:a] + tl[tail:]
+                    break
     for c1, c2, c3 in re.findall(r'<tr><td>(.*?)</td><td>(.*?)</td><td>(.*?)</td></tr>', tl, re.S):
         add('申請時間線', c1 + '｜' + c2, c3)
 
