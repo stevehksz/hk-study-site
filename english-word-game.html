@@ -369,6 +369,20 @@ body.embed .maptitle h1{font-size:17px}
 .wrow button{flex:1;border:none;border-radius:9px;padding:9px;font-size:11px;font-weight:700;background:#ffffff14;color:var(--txt);cursor:pointer}
 .wrow button:active{transform:scale(.97)}
 .pet-house{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);height:88px;width:auto;z-index:1;opacity:.96;pointer-events:none;filter:drop-shadow(0 4px 6px #0006)}
+/* ===== 入住模式：宠物住进小屋，从大门探头 ===== */
+.petstage.living{height:290px}
+.house-scene{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:236px;height:206px;z-index:2;pointer-events:none;filter:drop-shadow(0 6px 10px #0008)}
+.house-scene svg{width:100%;height:100%;display:block}
+.petstage.living .petmover{z-index:4;position:absolute;left:50%;bottom:-12px;transform:translateX(-50%)}
+.petstage.living .petmover.walk{animation:livebob .7s ease-in-out 5}
+@keyframes livebob{0%,100%{transform:translateX(-50%) translateY(0) scale(1)}50%{transform:translateX(-50%) translateY(-7px) scale(1.03)}}
+.petstage.living .pet3dwrap{width:168px;height:210px}
+.petstage.living .pet3d-hint{display:none}
+.petstage.living .ground{display:none}
+.petstage.living .petbubble{top:34px}
+.living-badge{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:5;background:#1a1636e6;border:1px solid #ffc45c66;border-radius:20px;padding:4px 12px;font-size:11px;color:#ffd98a;white-space:nowrap;box-shadow:0 3px 8px #0006}
+.home-toggle{position:absolute;right:8px;bottom:8px;z-index:6;border:1px solid #ffffff33;background:linear-gradient(135deg,#ffc45c,#ff9f43);color:#2a2038;font-weight:800;font-size:11px;border-radius:18px;padding:5px 11px;cursor:pointer;box-shadow:0 3px 8px #0006;touch-action:manipulation}
+.home-toggle:active{transform:scale(.95)}
 .housegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .hcard{background:#ffffff0a;border:1px solid var(--line);border-radius:12px;padding:7px 4px 6px;text-align:center;cursor:pointer;transition:.15s}
 .hcard .e{font-size:22px;line-height:1.1}
@@ -1429,7 +1443,7 @@ const SNACKS=[
   {id:"fish",em:"🐟",nm:"小鱼干",price:25,hunger:25,mood:10,exp:5},
   {id:"cake",em:"🎂",nm:"蛋糕",price:40,hunger:20,mood:25,exp:8}
 ];
-function defaultPet(){return {type:"cat",hunger:60,mood:60,exp:0,snacks:{},checkin:{last:"",streak:0},lastSettle:"",fedAt:"",wear:{hat:"",top:"",pants:"",shoes:"",neck:"",hand:"",aura:"",bg:"bg_night"},owned:[],house:"house_none",houses:[]};}
+function defaultPet(){return {type:"cat",hunger:60,mood:60,exp:0,snacks:{},checkin:{last:"",streak:0},lastSettle:"",fedAt:"",inHouseLive:true,wear:{hat:"",top:"",pants:"",shoes:"",neck:"",hand:"",aura:"",bg:"bg_night"},owned:[],house:"house_none",houses:[]};}
 function normPet(p){
   const b=defaultPet(); if(!p||typeof p!=="object")return b;
   const o={...b,...p};
@@ -1447,6 +1461,7 @@ function normPet(p){
   o.houses=Array.isArray(o.houses)?o.houses.filter(x=>typeof x==="string"):[];
   const hs=String(o.house||"house_none");
   o.house=(hs==="house_none"||o.houses.indexOf(hs)>=0)?hs:"house_none";
+  o.inHouseLive=(p.inHouseLive===undefined)?true:!!p.inHouseLive;
   return o;
 }
 function petName(){const t=PET_TYPES.find(x=>x.id===S.pet.type);return t?t.name:"咪咪";}
@@ -3188,6 +3203,81 @@ const Pet3D = (function () {
     </svg>`;
   }
 
+
+/* 入住视图：房子主体 + 透明大门洞（宠物从门里探头），按房子主题配色 */
+function houseSceneSVG(id){
+  const T={
+    house_box:{body:"#c98f5a",roof:"#e6b47f",dark:"#8a5a34",trim:"#ffd9b0",dot:"#fff",wallA:"#fff2dc",wallB:"#f6cf9c",floor:"#b97a45",floorD:"#96592f",rug:"#ff9fb6",accent:"#ffd24a",deco:"box"},
+    house_mush:{body:"#f7ecd6",roof:"#ff6b7a",dark:"#c94554",trim:"#fff3e0",dot:"#fff",wallA:"#fff6e8",wallB:"#ffe2c6",floor:"#e8b98a",floorD:"#c8935f",rug:"#ffb3d1",accent:"#ffd24a",deco:"mush"},
+    house_cloud:{body:"#eaf2ff",roof:"#ffffff",dark:"#8fa6d4",trim:"#ffc9d8",dot:"#ffe08a",wallA:"#f3f8ff",wallB:"#d6e5ff",floor:"#dbe7ff",floorD:"#b3c7ee",rug:"#ffd6e6",accent:"#ffe08a",deco:"cloud"},
+    house_candy:{body:"#ffb3d1",roof:"#ff8fb8",dark:"#c85f95",trim:"#ffd24a",dot:"#fff",wallA:"#ffe9f4",wallB:"#ffc6df",floor:"#ffb0cf",floorD:"#e38db3",rug:"#fff0b8",accent:"#ffd24a",deco:"candy"}
+  }[id]||{body:"#c98f5a",roof:"#e6b47f",dark:"#8a5a34",trim:"#ffd9b0",dot:"#fff",wallA:"#fff2dc",wallB:"#f6cf9c",floor:"#b97a45",floorD:"#96592f",rug:"#ff9fb6",accent:"#ffd24a",deco:"box"};
+
+  // 屋顶（按房子主题）
+  let roof="";
+  if(T.deco==="mush"){
+    roof=`<path d="M6 66 Q14 6 120 6 Q226 6 234 66 Z" fill="${T.roof}" stroke="${T.dark}" stroke-width="5" stroke-linejoin="round"/>`
+      +`<circle cx="72" cy="40" r="12" fill="${T.trim}"/><circle cx="122" cy="24" r="14" fill="${T.trim}"/><circle cx="170" cy="42" r="11" fill="${T.trim}"/><circle cx="42" cy="56" r="7" fill="${T.trim}"/><circle cx="200" cy="56" r="7" fill="${T.trim}"/>`;
+  }else if(T.deco==="cloud"){
+    roof=`<g fill="${T.roof}"><ellipse cx="52" cy="48" rx="42" ry="26"/><ellipse cx="120" cy="30" rx="52" ry="30"/><ellipse cx="188" cy="48" rx="42" ry="26"/><rect x="26" y="46" width="188" height="28" rx="14"/></g>`
+      +`<path d="M30 62 Q120 78 210 62" fill="none" stroke="${T.dark}" stroke-width="4" stroke-linecap="round" opacity=".5"/>`
+      +`<circle cx="92" cy="36" r="7" fill="#dbe7ff" opacity=".85"/><circle cx="154" cy="44" r="6" fill="#dbe7ff" opacity=".85"/>`;
+  }else if(T.deco==="candy"){
+    roof=`<rect x="12" y="38" width="42" height="36" fill="${T.body}" stroke="${T.dark}" stroke-width="4" stroke-linejoin="round"/>`
+      +`<path d="M7 38 L33 3 L59 38 Z" fill="#8b6cff" stroke="#5f45c9" stroke-width="4" stroke-linejoin="round"/>`
+      +`<circle cx="33" cy="8" r="5" fill="${T.trim}"/>`
+      +`<rect x="186" y="38" width="42" height="36" fill="${T.body}" stroke="${T.dark}" stroke-width="4" stroke-linejoin="round"/>`
+      +`<path d="M181 38 L207 3 L233 38 Z" fill="#8b6cff" stroke="#5f45c9" stroke-width="4" stroke-linejoin="round"/>`
+      +`<circle cx="207" cy="8" r="5" fill="${T.trim}"/>`
+      +`<path d="M58 64 L120 8 L182 64 Z" fill="${T.roof}" stroke="${T.dark}" stroke-width="5" stroke-linejoin="round"/>`
+      +`<path d="M74 58 L120 20 L166 58" fill="none" stroke="${T.trim}" stroke-width="4" stroke-linejoin="round"/>`
+      +`<circle cx="120" cy="15" r="5" fill="${T.trim}"/>`;
+  }else{
+    roof=`<path d="M10 64 L64 16 L120 42 L176 16 L230 64 Z" fill="${T.roof}" stroke="${T.dark}" stroke-width="5" stroke-linejoin="round"/>`
+      +`<path d="M109 30 h22 v32 h-22 z" fill="${T.trim}" opacity=".85"/>`;
+  }
+
+  // 室内轮廓（敞开式剖面）
+  const inner="M34 198 V100 Q34 72 62 72 H178 Q206 72 206 100 V198 Z";
+  const gid="hlw_"+id, cid="hlc_"+id;
+
+  // 室内小装饰：串灯、暖光小窗、爱心画框、绿植
+  const lights=`<path d="M48 86 Q120 106 192 86" fill="none" stroke="#ffffff88" stroke-width="1.5"/>`
+    +[[60,91],[82,96],[103,99],[120,100],[137,99],[158,96],[180,91]].map((p,k)=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.2" fill="${[T.accent,"#fff",T.rug,"#fff",T.accent,"#fff",T.rug][k]}"/>`).join("");
+  const win=`<rect x="43" y="112" width="23" height="27" rx="4" fill="#fff3c4" stroke="${T.dark}" stroke-width="3"/>`
+    +`<path d="M54.5 112 V139 M43 125.5 H66" stroke="${T.dark}" stroke-width="2" opacity=".75"/>`;
+  const frame=`<rect x="174" y="112" width="23" height="25" rx="4" fill="#fffaf2" stroke="${T.dark}" stroke-width="3"/>`
+    +`<path d="M185.5 131 C179 126 179 120 183 119.5 C184.7 119.3 185.5 121 185.5 122 C185.5 121 186.3 119.3 188 119.5 C192 120 192 126 185.5 131 Z" fill="#ff7fa5"/>`;
+  const plant=`<path d="M177 198 L181 181 H196 L200 198 Z" fill="#d98a6a" stroke="${T.dark}" stroke-width="2.5" stroke-linejoin="round"/>`
+    +`<ellipse cx="188" cy="170" rx="5.5" ry="11" fill="#5fbf7a" transform="rotate(-8 188 170)"/>`
+    +`<ellipse cx="180" cy="173" rx="4.5" ry="9" fill="#49a866" transform="rotate(-38 180 173)"/>`
+    +`<ellipse cx="196" cy="173" rx="4.5" ry="9" fill="#72cf8a" transform="rotate(34 196 173)"/>`;
+
+  return `<svg viewBox="0 0 240 210" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="${T.wallA}"/><stop offset="1" stop-color="${T.wallB}"/>
+      </linearGradient>
+      <clipPath id="${cid}"><path d="${inner}"/></clipPath>
+    </defs>
+    <ellipse cx="120" cy="201" rx="102" ry="6.5" fill="#000" opacity=".28"/>
+    ${roof}
+    <rect x="14" y="56" width="212" height="148" rx="16" fill="${T.body}" stroke="${T.dark}" stroke-width="5"/>
+    <path d="${inner}" fill="url(#${gid})"/>
+    <g clip-path="url(#${cid})">
+      <rect x="34" y="171" width="172" height="27" fill="${T.floor}"/>
+      <path d="M34 171 H206" stroke="${T.floorD}" stroke-width="2.5" opacity=".8"/>
+      <path d="M62 171 V198 M90 171 V198 M118 171 V198 M146 171 V198 M174 171 V198" stroke="${T.floorD}" stroke-width="1.5" opacity=".55"/>
+      <ellipse cx="120" cy="186" rx="54" ry="10.5" fill="${T.rug}"/>
+      <ellipse cx="120" cy="186" rx="39" ry="6.5" fill="#ffffff" opacity=".38"/>
+    </g>
+    <path d="${inner}" fill="none" stroke="${T.dark}" stroke-width="4.5"/>
+    ${lights}
+    ${win}
+    ${frame}
+    ${plant}
+  </svg>`;
+}
 /* ============ 宠物小屋（背单词攒金币买房子） ============ */
 const PET_HOUSES=[
   {id:"house_none",nm:"露天草地",em:"🌿",price:0,ds:"先住草地，攒金币搬家"},
@@ -3342,13 +3432,26 @@ function stageHTML(){
   const p=S.pet,w=p.wear||{};
   const bg=(PET_BGS.find(x=>x.id===w.bg)||PET_BGS[0]).cls;
   const bar=(label,val,color)=>`<div class="petbar"><span>${label}</span><div class="track"><i style="width:${val}%;background:${color}"></i></div><b>${Math.round(val)}</b></div>`;
+  const hasHouse=S.pet.house&&S.pet.house!=="house_none";
+  const living=hasHouse&&p.inHouseLive!==false;
+  const hname=(PET_HOUSES.find(x=>x.id===S.pet.house)||PET_HOUSES[0]).nm;
+  const toggle=hasHouse?`<button class="home-toggle" id="homeToggle">${living?"🌳 出来玩":"🏠 住进去"}</button>`:"";
+  const stageInner=living
+    ? `<div class="starfield"></div>
+       <div class="house-scene">${houseSceneSVG(S.pet.house)}</div>
+       <div class="living-badge">🏠 住在${hname}里 · ${petName()}的小窝</div>
+       <div class="petmood">😴</div>
+       <div class="petbubble" id="petBubble">${petTalk()}</div>
+       <div class="petmover" id="petMover"><div class="pet3dwrap" id="petSprite"><canvas id="pet3dCanvas" width="240" height="300"></canvas><div class="pet3d-hint">↔ 拖动旋转 · 双指/滚轮缩放</div></div></div>`
+    : `<div class="starfield"></div><div class="ground"></div>
+       ${houseSVG(S.pet.house)}
+       <div class="petmood">${moodFace(petMood())}</div>
+       <div class="petbubble" id="petBubble">${petTalk()}</div>
+       <div class="petmover" id="petMover"><div class="pet3dwrap" id="petSprite"><canvas id="pet3dCanvas" width="240" height="300"></canvas><div class="pet3d-hint">↔ 拖动旋转 · 双指/滚轮缩放</div></div></div>`;
   return `<div class="petbox" id="petBoxWrap">
-    <div class="petstage ${bg}" id="petStage">
-      <div class="starfield"></div><div class="ground"></div>
-      ${houseSVG(S.pet.house)}
-      <div class="petmood">${moodFace(petMood())}</div>
-      <div class="petbubble" id="petBubble">${petTalk()}</div>
-      <div class="petmover" id="petMover"><div class="pet3dwrap" id="petSprite"><canvas id="pet3dCanvas" width="240" height="300"></canvas><div class="pet3d-hint">↔ 拖动旋转 · 双指/滚轮缩放</div></div></div>
+    <div class="petstage ${living?"living ":""}${bg}" id="petStage">
+      ${stageInner}
+      ${toggle}
     </div>
     <div class="petname">${petName()}</div>
     <div class="pettag">Lv.${petLevel()} · 成长 ${p.exp} · 换宠物不会重置成长</div>
@@ -3388,7 +3491,15 @@ function bindStage(){
   const sp=$("petSprite"); if(sp)sp.onclick=petInteract;
   const wb=$("petWalkBtn"); if(wb)wb.onclick=petWalk;
   const pb=$("petPetBtn"); if(pb)pb.onclick=petInteract;
+  const hb=$("homeToggle"); if(hb)hb.onclick=toggleHouseLive;
   startPetIdle();
+}
+function toggleHouseLive(){
+  const p=S.pet;
+  if(!p.house||p.house==="house_none"){toast("先买个小屋才能住进去哦");return;}
+  p.inHouseLive=(p.inHouseLive===false);
+  save(); renderPetStage(); if(SFX&&SFX.click)SFX.click();
+  toast(p.inHouseLive?"住进小屋啦，好舒服～":"出来玩啦，继续保持活力！");
 }
 function renderPetStage(){
   const box=$("petBoxWrap"); if(!box)return;
@@ -3546,13 +3657,13 @@ function buyHouse(id){
   const owned=h.price===0||p.houses.indexOf(id)>=0;
   if(owned){
     if((p.house||"house_none")===id){toast("已经住在这里啦");return;}
-    p.house=id; save(); renderPet(); SFX.click(); toast("搬进「"+h.nm+"」啦");
+    p.house=id; p.inHouseLive=true; save(); renderPet(); SFX.click(); toast("搬进「"+h.nm+"」啦，宠物已经住进去啦");
     return;
   }
   if(S.gold<h.price){toast("金币不够，还差 "+(h.price-S.gold)+" 💰，多背几轮单词吧");return;}
-  S.gold-=h.price; p.houses.push(id); p.house=id;
+  S.gold-=h.price; p.houses.push(id); p.house=id; p.inHouseLive=true;
   save(); renderHUD(); renderPet(); SFX.win(); confetti(8);
-  toast("买到「"+h.nm+"」，宠物搬家啦！");
+  toast("买到「"+h.nm+"」，宠物住进去啦！");
 }
 function buySnack(id){
   const s=SNACKS.find(x=>x.id===id); if(!s)return;
