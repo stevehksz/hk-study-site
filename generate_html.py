@@ -83,7 +83,7 @@
   .pcard .m{font-size:12px;color:var(--mut);margin-top:3px}
   .tag{display:inline-block;font-size:10px;padding:1px 6px;border-radius:6px;background:#eef7fd;color:var(--acc);margin-left:4px}
   .tag.b{background:#fdf1e6;color:var(--jy)}
-  /* 详情弹层 */
+  /* 詳情彈層 */
   .mask{position:fixed;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,.4);display:none;align-items:flex-start;justify-content:center;overflow:auto;z-index:20;padding:24px 12px}
   .mask.show{display:flex}
   .modal{background:#fff;border-radius:14px;max-width:640px;width:100%;padding:22px;position:relative}
@@ -102,27 +102,27 @@
   .acts .done{background:#e8f7ee;color:#1a8a4a;border-color:#bfe8cd}
   .acts .wdone{background:#fff4e5;color:#c4761a;border-color:#f0d9b0}
   .toggles{display:flex;gap:14px;font-size:13px;color:var(--mut);margin-bottom:6px}
-  /* 词表 */
+  /* 詞表 */
   .vcard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
   .vcard .w{font-size:18px;font-weight:700}
   .vcard .ph{color:var(--mut);font-size:13px;margin-left:8px}
   .vcard .zh{font-size:14px;margin-top:4px}
   .vcard .tp{font-size:11px;color:var(--acc);margin-top:4px}
   .vcard.hidezh .zh{filter:blur(5px);user-select:none}
-  /* 速览 */
+  /* 速覽 */
   .gtitle{font-size:18px;margin:6px 0 4px}
   .folk{font-size:11px;color:#c4761a;background:#fff4e5;padding:2px 9px;border-radius:10px;display:inline-block;margin:0 0 12px}
   .gcard{background:#fff;border:1px solid var(--line);border-left:4px solid var(--math);border-radius:10px;padding:14px 16px;margin-bottom:12px}
   .gcard h3{margin:0 0 6px;font-size:16px}
   .gcard p{margin:6px 0;font-size:14px;color:#444;line-height:1.65}
   .gcard .tip{background:#fff7e6;border-radius:6px;padding:8px 10px;font-size:13px;color:#8a5a00;margin-top:8px}
-  /* 数术语表 */
+  /* 數術語表 */
   .mtable{width:100%;border-collapse:collapse;background:#fff;font-size:14px;margin-top:6px}
   .mtable th,.mtable td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
   .mtable th{background:#eafaf4;font-weight:700;color:#0f7a63}
   .mtable tr:nth-child(even) td{background:#fafdfc}
   .mtable td.en{font-weight:600;color:#0f7a63}
-  /* 进度 */
+  /* 進度 */
   .stat{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px}
   .stat .b{flex:1;min-width:140px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center}
   .stat .n{font-size:28px;font-weight:800;color:var(--acc)}
@@ -152,15 +152,15 @@
     .snake-tip{font-size:12px;color:#888;margin-top:10px}
     .gsec{display:block!important;page-break-inside:avoid}
   }
-  /* 默写填空 */
+  /* 默寫填空 */
   .han.blank{color:transparent;border-bottom:2px solid #888;padding:0 1px}
   .han.blank.reveal{color:var(--ink);border-bottom:none}
-  /* 数术语掌握 */
+  /* 數術語掌握 */
   .mtable tr.mrow{cursor:pointer}
   .mtable tr.done td{background:#e8f7ee!important}
   .mtable tr.done td.en{color:#1a8a4a}
   .mini{font-size:11px;padding:1px 6px;border:1px solid var(--line);border-radius:6px;background:#f4f7ff;cursor:pointer;color:var(--acc)}
-  /* 繁体对照 */
+  /* 繁體對照 */
   .ftrow{display:flex;gap:10px;align-items:center;font-size:15px;padding:7px 2px;border-bottom:1px solid var(--line)}
   .ftrow .s{color:#888;min-width:2em;text-align:center}
   .ftrow .ar{color:#bbb}
@@ -224,7 +224,7 @@
   .gcard.warn{border-left:3px solid #e0a200;background:#fff8e8}
   .gcard.warn h3{color:#9a6b00}
   .tier1{color:#c2410c;font-weight:600}.tier2{color:#2c7a3f;font-weight:600}.tier3{color:#2b6cb0;font-weight:600}
-  /* 响应式（手机） */
+  /* 響應式（手機） */
   @media screen and (max-width:640px){
     header h1{font-size:17px}
     header p{font-size:11px}
@@ -257,7 +257,7 @@ nav button.on{background:linear-gradient(135deg,#0b2f4a,#1e4f8f);color:#fff;box-
 .subnav button:hover{border-color:var(--math);color:var(--math)}
 .subnav button.on{background:var(--math);color:#fff;border-color:var(--math);box-shadow:0 6px 14px -4px rgba(13,148,136,.5)}
 .wrap{max-width:960px;margin:0 auto;padding:26px 18px 44px;animation:fadeUp .45s ease both}
-  /* v2.52 高级质感：卡片淡金竖条锚点 + 更细腻阴影（屏显专用，打印态在 @media print 内强制白底无色） */
+  /* v2.52 高級質感：卡片淡金豎條锚點 + 更細膩陰影（屏顯專用，打印態在 @media print 內強制白底無色） */
   .gcard>.gsec-h,.gcard>h3,.gcard>h2{position:relative;padding-left:12px}
   .gcard>.gsec-h::before,.gcard>h3::before,.gcard>h2::before{content:"";position:absolute;left:0;top:.28em;bottom:.28em;width:3px;border-radius:2px;background:var(--goldline)}
   /* v2.52 學習工作台：入口聚合層（重複入口一站式直達，舊頁籤全保留） */
@@ -640,6 +640,16 @@ details.gcard:not([open]):hover{border-color:var(--acc);box-shadow:var(--shadow-
 .gcard h3{margin:0 0 8px;font-size:16.5px;font-weight:800}
 .gcard p{margin:6px 0;font-size:14px;color:#475569;line-height:1.78}
 .gcard .tip{background:linear-gradient(135deg,#fff7e6,#fff1d6);border-radius:10px;padding:10px 13px;font-size:13px;color:#8a5a00;margin-top:10px;border:1px solid #f3e2bb}
+/* v2.86 常識文章庫：歷期歸檔摺疊卡，新到舊，全文保留 */
+details.gs-arch{border:1px solid var(--line);border-radius:9px;margin:8px 0;background:#fff;overflow:hidden}
+details.gs-arch>summary{cursor:pointer;list-style:none;padding:10px 13px;font-size:14px;font-weight:700;color:#0b3a5c;background:rgba(3,105,161,.06)}
+details.gs-arch>summary::-webkit-details-marker{display:none}
+details.gs-arch>summary::after{content:"▾";float:right;color:#8a8aa0}
+details.gs-arch[open]>summary::after{content:"▴"}
+details.gs-arch>div{padding:2px 14px 10px}
+.gs-arch-body .gs-a-title{font-size:15px;margin:8px 0 6px}
+.gs-arch-body .gs-a-h{font-size:14px;color:#0b3a5c;margin:10px 0 4px}
+.gs-arch-body .gs-a-p,.gs-arch-ask li{font-size:14px;color:#444;line-height:1.7}
 .gcard.warn{border-left:4px solid #e0a200;background:#fffdf6}
 .gcard.warn h3{color:#9a6b00}
 .vcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:12px;box-shadow:var(--shadow-sm);transition:.2s}
@@ -926,7 +936,7 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:24px;line-heigh
   .sdkCell.given{background:#f1efe8;font-weight:700;color:#0b3a5c;cursor:default}
   .sdkCell.sel{outline:2px solid #0369a1;outline-offset:-2px;z-index:1}
   .sdkCell.conflict{color:#c2410c;background:#fdf1e6}
-  /* v2.02 貪吃蛇主屏樣式：v1.5 起舊規則一直誤落在 @media print 塊內（320px 时代不溢出沒暴露），
+  /* v2.02 貪吃蛇主屏樣式：v1.5 起舊規則一直誤落在 @media print 塊內（320px 時代不溢出沒暴露），
      448px 起必須在屏上生效——max-width:100% 讓手機自適應收縮，flex 容器同理。 */
   .snake-wrap{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
   #snakeCanvas{display:block;background:#0f2a22;border-radius:12px;max-width:100%;height:auto;touch-action:none}
@@ -979,7 +989,7 @@ footer{text-align:center;color:var(--mut);font-size:11px;padding:24px;line-heigh
 .ex-anspage{margin-top:18px;border-top:2px dashed #999;padding-top:10px}
 .ex-ans{font-size:12.5px;line-height:1.9;margin:4px 0}
 .ex-lines{color:#bbb;letter-spacing:1px}
-/* ---- 登录注册页（v1.33，仿 PLG iPlatform 风格） ---- */
+/* ---- 登錄注冊頁（v1.33，仿 PLG iPlatform 風格） ---- */
 #authGate{position:fixed;left:0;top:0;width:100%;height:100%;background:#f6faf9;z-index:9999;display:none;overflow-y:auto;font-family:inherit}
 #authGate.on{display:block}
 body.authLock{overflow:hidden}
@@ -1031,7 +1041,7 @@ header{position:relative}
 .ort-bk:hover{border-color:var(--math);color:var(--math)}
 .ort-bk.done{background:var(--math);border-color:var(--math);color:#fff;text-decoration:line-through;opacity:.85}
 .ort-bk .ort-n{font-size:11px;opacity:.75;margin-left:3px}
-  /* v1.48 悬浮咨询按钮 */
+  /* v1.48 懸浮諮詢按鈕 */
   #ctaFab{position:fixed;right:14px;bottom:18px;z-index:15}
   /* v1.84 中文卷 AI 出卷：說明條與逐題換題鈕 */
   .cn-ai-note{font-size:12.5px;line-height:1.8;color:#92400e;background:#fffbeb;border:1px solid #fde68a;border-radius:9px;padding:9px 12px;margin:0 0 12px}
@@ -1110,7 +1120,7 @@ header{position:relative}
   .cta-strip{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between;background:linear-gradient(135deg,#f0f8fd,#eefaf8);border:1px solid #cfe4f7;border-radius:14px;padding:14px 16px;margin:20px 0 4px}
   .cta-strip p{margin:0;font-size:13.5px;line-height:1.75;color:#2b3a4f;flex:1 1 280px}
   .cta-strip .btn{flex:0 0 auto;background:#0369a1;border-color:#0369a1;color:#fff;font-weight:700}
-  /* v2.37 試用額度占位卡與解鎖彈窗（scoped .lic-ph / #licMask，不動全域 .modal/.btn/.mask） */
+  /* v2.37 試用額度佔位卡與解鎖彈窗（scoped .lic-ph / #licMask，不動全域 .modal/.btn/.mask） */
   .lic-ph{background:#fffdf5;border:1px dashed #e3c88c;border-radius:14px;padding:24px 20px;margin:16px 0;text-align:center}
   .lic-ph b{display:block;font-size:15px;color:#8a5a00;margin-bottom:9px;line-height:1.6}
   .lic-ph p{margin:0 auto 15px;font-size:13px;line-height:1.9;color:#6b5a3a;max-width:520px}
@@ -1162,9 +1172,9 @@ header{position:relative}
   /* 彈窗打開時收起浮動鈕與右上賬號膠囊，避免壓在彈窗上 */
   body.cta-open #ctaFab,body.cta-open #userChip{display:none!important}
   .cta-alt a{color:#0369a1;font-weight:600}
-  /* v1.88 下一步引导：不新增任何内容，只把既有模块串成出口。
-     .nextstep＝页尾「看完这一步做什么」块（步骤＋站内跳转钮）；
-     .ns-line＝卷子批改后的「错题回头查」条（四卷共用同一套样式）。 */
+  /* v1.88 下一步引導：不新增任何內容，只把既有模塊串成出口。
+     .nextstep＝頁尾「看完這一步做什麼」塊（步驟＋站內跳轉鈕）；
+     .ns-line＝卷子批改后的「錯题回頭查」條（四卷共用同一套樣式）。 */
   .nextstep{background:#f6fbfa;border:1px solid #d6ece8;border-radius:12px;padding:13px 15px;margin:18px 0 4px}
   .nextstep h4{margin:0 0 8px;font-size:14px;font-weight:800;color:#0d5a53;line-height:1.6}
   .nextstep ol{margin:0 0 11px;padding-left:20px}
@@ -1220,7 +1230,7 @@ header{position:relative}
     .nextstep .ns-btns .btn{width:100%}
     .ns-line a{margin-right:8px}
   }
-  /* v1.74 AI 客服：加微信弹窗内、二维码上方。默认不渲染；v1.76 非绑定域改显示引导入口 */
+  /* v1.74 AI 客服：加微信彈窗內、二維碼上方。默認不渲染；v1.76 非綁定域改顯示引導入口 */
   #aiBox,#aiFallback{background:linear-gradient(135deg,#f2f5ff,#f8faff);border:1px solid #d9e8f4;border-radius:12px;padding:12px 13px;margin:12px 0 4px;scroll-margin-top:110px}
   #aiBox .ai-h,#aiFallback .ai-h{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:800;color:#075985;margin:0 0 5px}
   #aiBox .ai-h small{font-size:11px;font-weight:600;color:#8a8aa0}
@@ -1464,12 +1474,12 @@ header p{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-ori
 #timelineView details.tl-fold>.tl-body{padding:12px 13px 2px}
 @media screen and (max-width:640px){#timelineView details.tl-fold>summary{font-size:14.5px;padding:11px 11px;gap:7px}#timelineView details.tl-fold.tl-gsec>summary{font-size:15px}#timelineView details.tl-fold>.tl-body{padding:10px 10px 2px}}
 </style>
-<!-- 51la 访问统计（v1.43，叶工 2026-11-02 注册开通；sdk 地址显式 https，file:// 本地打开不请求） -->
+<!-- 51la 訪問統計（v1.43，葉工 2026-11-02 注冊开通；sdk 地址顯式 https，file:// 本地打开不請求） -->
 <script charset="UTF-8" id="LA_COLLECT" src="https://sdk.51.la/js-sdk-pro.min.js" defer></script>
 <script>window.addEventListener('load',function(){try{LA.init({id:"3RhjH055gOjxA8UA",ck:"3RhjH055gOjxA8UA"})}catch(e){}})</script>
 </head>
 <body>
-<!-- ============ 登录注册页（v1.33）：線上強制登入，本地直開免登入 ============ -->
+<!-- ============ 登錄注冊頁（v1.33）：線上強制登入，本地直開免登入 ============ -->
 <div id="authGate">
   <div class="authHero">
     <div class="logo">香港插班<span class="hl">學習站</span></div>
@@ -1507,13 +1517,13 @@ header p{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-ori
   <div class="authFoot">
     <span class="terms" onclick="alert('賬號僅保存在本瀏覽器（不上傳服務器），用於區分不同孩子的學習進度；請勿使用重要密碼。')">使用條款</span><br>
     數據保存在本設備瀏覽器，不上傳 · 換設備需重新註冊<br>
-    © 叶工 SteveHKSZ · 公開版 v2.84
+    © 葉工 SteveHKSZ · 公開版 v2.88
   </div>
 </div>
 <header>
   <div id="userChip"><span id="userChipName"></span><button onclick="authLogout()">退出</button></div>
   <h1>香港教學速覽 · 中英數</h1>
-  <p>內地家庭快速跟上香港教學（中英數）＋ 練習打卡 · 數據保存在本設備 · 公開版 v2.84</p>
+  <p>內地家庭快速跟上香港教學（中英數）＋ 練習打卡 · 數據保存在本設備 · 公開版 v2.88</p>
 </header>
 <nav>
   <button data-tab="plan" class="on">升學規劃</button>
@@ -1643,7 +1653,7 @@ header p{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-ori
     <div class="gcard">
       <h3>題目描述方式</h3>
       <p>符號（× ÷ ( )）與內地基本一致，但英文題目用句式描述運算，e.g. <em>"the product of a and b"</em>（a 與 b 的積）、<em>"increased by"</em>（增加）。</p>
-      <div class="tip">術語表見「練習 → 數學」，可按分類篩選、搜尋、打印 A4 背诵。</div>
+      <div class="tip">術語表見「練習 → 數學」，可按分類篩選、搜尋、打印 A4 背誦。</div>
     </div>
     <!-- v1.88 下一步：數學的真正門檻是英文題幹，先把術語過一遍 -->
     <div class="nextstep">
@@ -2200,7 +2210,7 @@ header p{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-ori
       <div class="gcard warn" style="margin-top:12px">
         <h3>⚠️ 為什麼這裡看不到單詞</h3>
         <p><b>詞表版權屬原出版社。</b>家中課本的 Word Bank 檔頁腳載有版權聲明；本站是<b>公開倉庫</b>，把整份詞表放上來等於公開發行。因此線上只保留「冊／主題名稱／詞數」這類事實性目錄，<b>零詞條、零中文釋義、零教材頁面、零下載連結、零外鏈</b>。</p>
-        <p><b>家庭學習用的完整版在本機。</b>已另整理成一份單檔 HTML 與一篇私人筆記，放在家裡電腦與私人庫，全部文字、詞數與分冊只作家庭學習，請勿外傳、勿轉貼到網站或公众号。以上為本站自寫的取用原則，<b>不是法律意見</b>；授權範圍請向原權利人確認。</p>
+        <p><b>家庭學習用的完整版在本機。</b>已另整理成一份單檔 HTML 與一篇私人筆記，放在家裡電腦與私人庫，全部文字、詞數與分冊只作家庭學習，請勿外傳、勿轉貼到網站或公眾號。以上為本站自寫的取用原則，<b>不是法律意見</b>；授權範圍請向原權利人確認。</p>
         <p><b>進度是本地資料。</b>勾選存在這台裝置的瀏覽器，換設備不跟隨；可用「學習進度 → 匯出」備份，亦受清空進度影響。</p>
       </div>
       <p class="src">整理依據：家中 1A–6B 十二冊英語課本各冊 Word Bank 之冊／主題目錄與詞數（2026-11-07 盤點，共 12 冊 127 主題）｜本區文字全部本站重寫，未引用任何詞條、釋義或教材原文</p>
@@ -2381,7 +2391,7 @@ Thank you for your time.</div>
         </div>
 
         <h4>👨‍👩‍👧 家長貼士</h4>
-        <p>踏入校門一刻，面試已經開始——家長衣著整齊、對校工與安排保持禮貌，<b>切勿在校園內挑剔或抱怨</b>，有升學專家提醒這會被記錄在案、直接影響錄取。面試前 <b>15 分鐘到達</b>，讓小朋友有時間適應環境、穩定情緒；家長自己的衣著與情緒同样是孩子的榜樣。</p>
+        <p>踏入校門一刻，面試已經開始——家長衣著整齊、對校工與安排保持禮貌，<b>切勿在校園內挑剔或抱怨</b>，有升學專家提醒這會被記錄在案、直接影響錄取。面試前 <b>15 分鐘到達</b>，讓小朋友有時間適應環境、穩定情緒；家長自己的衣著與情緒同樣是孩子的榜樣。</p>
 
         <p class="hint">資料整理：TOPSchool 升中叩門實戰攻略（2026-07）、星島頭條愛秩序灣官立小學校長 11 個面試貼士、shemom 叩門服裝儀容、Spencer Lam 面試衣著與準備重點；另參考坊間「中一面試實戰」分享。均為公開資料，本站重寫，非官方題庫，各校以當年公佈為準。</p>
       </div>
@@ -2721,7 +2731,7 @@ Thank you for your time.</div>
           <thead><tr><th style="width:135px">手頭資料</th><th>怎麼用（方法參考，坊間整理）</th></tr></thead>
           <tbody>
             <tr><td>牛津閱讀樹 1–12 級</td><td>每天 20 分鐘泛讀就用它：從「讀 9 成、錯 1 成」的級別起（五指法則），先聽該級音頻一遍、再自己讀、不查詞典，一級讀順再上下一級。大體節奏（坊間估算）：1–3 聽讀啟蒙 → 4–6 自主閱讀 → 7–9 初章過渡（TreeTops 分支在 9 級上下）→ 10–12 接長篇與兒童非虛構</td></tr>
-            <tr><td>配套音頻／視頻</td><td>當磨耳朵素材：讀前聽一遍、讀後再聽；真人劇／繪本視頻週末看，不占每天泛讀 20 分鐘</td></tr>
+            <tr><td>配套音頻／視頻</td><td>當磨耳朵素材：讀前聽一遍、讀後再聽；真人劇／繪本視頻週末看，不佔每天泛讀 20 分鐘</td></tr>
             <tr><td>某文小學教材（1A–6B）</td><td>這是「學教材」線，跟泛讀分開算：按單元走，每單元「課本讀懂 → 練習挑做 → 錯的講一遍」；家長翻教師書看該單元要教什麼（備課 5 分鐘就夠）。學到哪個單元，就回本頁「某文單詞本」複習對應的詞</td></tr>
           </tbody>
         </table></div>
@@ -3080,10 +3090,10 @@ Thank you for your time.</div>
 
 </div>
 
-    <!-- ============ v2.84 常識科：香港新聞＋常識文章（原創，零原文轉載／零外鏈） ============ -->
+    <!-- ============ v2.86 常識科：香港新聞＋常識文章庫（原創，零原文轉載／零外鏈） ============ -->
     <div class="wrap gsec" id="gsView" style="display:none">
       <div class="gtitle">常識科 · 香港新聞與生活常識</div>
-      <span class="folk">新聞只列事實摘要同來源入口；文章全部本站原創 · 核實日 2026-12-18</span>
+      <span class="folk">新聞只列事實摘要同來源入口；文章全部本站原創 · 核實日 2026-12-18 ｜ 文章庫共 2 篇 · 最近更新 2026-12-20 · 每週一、三、五、日自動更新</span>
       <div class="gcard" id="gsOfficial">
         <h3>⚠️ 先講清楚：常識科正在改名</h3>
         <p>教育局由 <b>2025/26 學年</b>起，在全港小學嘅<b>小一及小四</b>推行「小學科學科」及「小學人文科」，逐步取代小學常識科，並於 <b>2027/28 學年</b>推展至所有級別。常識科自 1996 年起實施、2017 年更新，學習元素涵蓋科學教育、科技教育及個人、社會及人文教育等學習領域。</p>
@@ -3103,41 +3113,99 @@ Thank you for your time.</div>
         <p class="src">版權同核實聲明：本站<b>只列事實摘要同來源文字入口</b>，不轉載新聞原文、不存放圖片／音檔／影片、不設自動跳轉；來源頁內容本站<b>未逐條核實</b>、不為其背書。新聞事實以發布機構當年公告為準；本頁所有摘要、標題、分類、「可以傾乜」、文章、題目同家長提示，全部為<b>本站原創</b>。</p>
       </div>
       <div class="gcard" id="gsArticle">
-        <h3>常識文章 · 第 1 篇（適合小學生）</h3>
-        <p class="tip">下面正文用<b>簡體</b>，方便內地來港嘅小學生自己讀；繁體認讀請用「練習 → 中文 → 繁體認讀翻卡」。事實全部承自上面第 1 則新聞，文章同題目係本站另寫，唔係新聞原文。</p>
-        <div id="gsArticleBody" lang="zh-CN">
-<h3 class="gs-a-title">从香港坐高铁，为什么能去到 135 个地方？</h3>
-<h4 class="gs-a-h">一、一张会变长的地图</h4>
-<p class="gs-a-p">12 月 28 日起，从香港西九龙站坐高铁，不用换车就能到的内地站点，会增加到 135 个。</p>
-<p class="gs-a-p">这句话里有两个词要先弄懂：「直达」和「站点」。直达，就是你坐上这一列车，中途不用下车换另一列车，一直坐到你要去的那一站。站点，就是列车会停下来、让人上上下下的地方。把一个个站点连起来，就是地图上那条线。</p>
-<h4 class="gs-a-h">二、新加的 21 个点在哪里</h4>
-<p class="gs-a-p">这次新加的 21 个站点里，有 19 个来自一条新开的路线：从香港西九龙到山东青岛。它会经过广东、江西、安徽、江苏、山东五个省。另外两个新站点，是苏州北站和邵东站。</p>
-<p class="gs-a-p">你可以拿一张中国地图，和家长一起找找这几个省，再把新站点圈出来。原来一条线，可以跨过这么多个地方。</p>
-<h4 class="gs-a-h">三、「每小时都有车」是什么意思</h4>
-<p class="gs-a-p">还有一条和每天上学很像的消息：往来香港西九龙站和深圳福田站的列车，班次会排得更平均，每小时都有车；最繁忙的时候，大约 5 分钟就有一班。</p>
-<p class="gs-a-p">「班次」就是一天里有多少列车开出去。班次越密，等车的时间就越短。想想你每天等校车、等地铁，是不是同一个道理？</p>
-<h4 class="gs-a-h">四、一个小任务</h4>
-<p class="gs-a-p">找一张纸，画三个格子：我家 → 口岸／车站 → 目的地。把你知道的站名填进去，再用中文讲 30 秒：这趟车会经过哪些地方。讲得出来，就说明你真的看懂这条新闻了。</p>
+        <h3>常識文章 · 第 2 篇（適合小學生）｜2026-12-20</h3>
+        <p class="tip">下面正文用<b>繁體</b>，同全站一致；要對照簡體認讀請用「練習 → 中文 → 繁體認讀翻卡」。事實來源列喺文末，文章同題目係本站另寫，唔係新聞原文。</p>
+        <div id="gsArticleBody" lang="zh-HK">
+<h3 class="gs-a-title">一小時、兩小時，屏幕時間點樣計？</h3>
+<h4 class="gs-a-h">一、12 月 15 日嘅一份新建議</h4>
+<p class="gs-a-p">2026 年 12 月 15 日，香港政府新聞網公布咗一份同小朋友日日有關嘅健康建議，入面定咗四大範疇。唔係講考試，係講我哋每日對住幾耐屏幕、點樣護眼。常識科有個本領，就係把一則公告拆成「邊個、幾時、幾多」，我哋試試拆一次。</p>
+<p class="gs-a-p">先記低兩個數：1 小時等於 60 分鐘，2 小時就係 120 分鐘。呢份建議入面，好多規則都用「小時」做單位。學識換算，你先至知一小時到底有幾長。</p>
+<h4 class="gs-a-h">二、按年齡分三段</h4>
+<p class="gs-a-p">第一個範疇係「使用電子屏幕」，佢唔係人人一個規矩，而係按年齡分三段：兩歲以下、二至五歲、六至 18 歲。兩歲以下要避免接觸電子屏幕裝置；二至五歲每日最多一小時；六至 18 歲用作娛樂嘅時間，每日少於兩小時。</p>
+<p class="gs-a-p">呢度有個好容易錯嘅位：「最多一小時」同「少於兩小時」唔同。最多一小時即係 60 分鐘封頂；少於兩小時即係未到 120 分鐘就要停。一個係「唔好超過」，一個係「唔好去到」，計數時要睇清楚個字眼。</p>
+<h4 class="gs-a-h">三、兩個「兩小時」方向相反</h4>
+<p class="gs-a-p">第三個範疇係護眼同正確姿勢，入面又有一個「兩小時」：每天日間喺戶外逗留最少兩小時。留意呢個兩小時係「最少」，即係 120 分鐘打底，越多越好；同前面嗰個「少於兩小時」，方向啱好相反。</p>
+<p class="gs-a-p">同一個數字，一個係上限、一個係下限，呢個就係常識科鍾意考嘅比較。你可以用兩隻手做記號：左手代表「唔好超過」，右手代表「至少要有」，再講一次兩句規則嘅分別。</p>
+<p class="gs-a-p">建議仲提到定時休息、合適照明、適當觀看距離同正確姿勢。第二個範疇就講社交媒體：一般不建議學前兒童同小學生使用。</p>
+<h4 class="gs-a-h">四、一個小任務</h4>
+<p class="gs-a-p">搵張紙畫三格：年齡分段 → 時間上限 → 戶外下限。把 60 分鐘同 120 分鐘填落去，再講 30 秒：「我屬於邊一段，我每日嘅屏幕時間同戶外時間應該點安排。」講得出理由，就已經把公告變成自己嘅常識。</p>
         </div>
         <div id="gsArticleAsk">
           <p><b>想一想（唔使寫標準答案，傾得落去就得）</b></p>
           <ol>
-<li>「直达」和「要换车」有什么不一样？说一次你换过车的经历。</li>
-<li>班次越密，等车时间是变长还是变短？为什么？</li>
-<li>在地图上找出香港、深圳、青岛，比一比哪个离我们最近。</li>
+<li>1 小時等於幾多分鐘？「最多一小時」同「少於兩小時」計出嚟相差幾多分鐘？</li>
+<li>點解一個「兩小時」係上限、另一個係下限？用自己話講一次。</li>
+<li>你會點安排一日入面嘅屏幕時間同戶外時間？講兩個理由。</li>
           </ol>
-          <p class="tip">家長提示：念一遍就得，唔使查生字、唔使打分。孩子能用中文講 30 秒「車會經過邊啲地方」，就已經做到常識科最想要嘅嘢——把新聞同自己嘅生活連起來。</p>
+          <p class="tip">家長提示：念一遍就得，唔使查生字、唔使打分。孩子能用中文講 30 秒「上限同下限嘅分別」，就已經做到常識科最想要嘅嘢——把公告同自己嘅生活連起來。</p>
         </div>
-        <p class="src">本文事實來源：港鐵高速鐵路官方頁〈高鐵版圖延伸至山東省〉（官方，2026-12-18 核實）；新華社 2026-12-16〈廣深港高鐵香港段直達內地站點本月新增至135個〉（權威報道，2026-12-18 核實）。文章正文、小標題、任務同家長提示全部本站原創，未引用任何新聞原句。</p>
+        <p class="src">本文事實來源：香港政府新聞網 2026-12-15〈衞生署更新使用電子屏幕健康建議〉，以及香港政府新聞公報 2026-12-15〈衞生署更新有關兒童及青少年使用電子屏幕及社交媒體的健康建議〉（官方，2026-12-20 核實）。文章正文、小標題、任務同家長提示全部本站原創，未引用任何新聞原句。</p>
       </div>
-      <div class="src">本頁為 v2.84 新增科目；只做新聞摘要同原創常識閱讀，不設常識出卷、不提供任何第三方試卷或教材原文。</div>
+      <div class="gcard" id="gsArchive">
+        <h3>歷期文章庫 · 共 2 篇</h3>
+        <p class="tip">每篇都完整保留，撳開標題就睇到全文、想一想同事實來源；新到舊排列，唔會覆蓋舊文。</p>
+        <div id="gsArchiveList">
+        <details class="gs-arch" data-gs-id="gs-002" data-gs-date="2026-12-20">
+          <summary>第 2 篇 · 2026-12-20 · 一小時、兩小時，屏幕時間點樣計？</summary>
+          <div class="gs-arch-body" lang="zh-HK">
+<h3 class="gs-a-title">一小時、兩小時，屏幕時間點樣計？</h3>
+<h4 class="gs-a-h">一、12 月 15 日嘅一份新建議</h4>
+<p class="gs-a-p">2026 年 12 月 15 日，香港政府新聞網公布咗一份同小朋友日日有關嘅健康建議，入面定咗四大範疇。唔係講考試，係講我哋每日對住幾耐屏幕、點樣護眼。常識科有個本領，就係把一則公告拆成「邊個、幾時、幾多」，我哋試試拆一次。</p>
+<p class="gs-a-p">先記低兩個數：1 小時等於 60 分鐘，2 小時就係 120 分鐘。呢份建議入面，好多規則都用「小時」做單位。學識換算，你先至知一小時到底有幾長。</p>
+<h4 class="gs-a-h">二、按年齡分三段</h4>
+<p class="gs-a-p">第一個範疇係「使用電子屏幕」，佢唔係人人一個規矩，而係按年齡分三段：兩歲以下、二至五歲、六至 18 歲。兩歲以下要避免接觸電子屏幕裝置；二至五歲每日最多一小時；六至 18 歲用作娛樂嘅時間，每日少於兩小時。</p>
+<p class="gs-a-p">呢度有個好容易錯嘅位：「最多一小時」同「少於兩小時」唔同。最多一小時即係 60 分鐘封頂；少於兩小時即係未到 120 分鐘就要停。一個係「唔好超過」，一個係「唔好去到」，計數時要睇清楚個字眼。</p>
+<h4 class="gs-a-h">三、兩個「兩小時」方向相反</h4>
+<p class="gs-a-p">第三個範疇係護眼同正確姿勢，入面又有一個「兩小時」：每天日間喺戶外逗留最少兩小時。留意呢個兩小時係「最少」，即係 120 分鐘打底，越多越好；同前面嗰個「少於兩小時」，方向啱好相反。</p>
+<p class="gs-a-p">同一個數字，一個係上限、一個係下限，呢個就係常識科鍾意考嘅比較。你可以用兩隻手做記號：左手代表「唔好超過」，右手代表「至少要有」，再講一次兩句規則嘅分別。</p>
+<p class="gs-a-p">建議仲提到定時休息、合適照明、適當觀看距離同正確姿勢。第二個範疇就講社交媒體：一般不建議學前兒童同小學生使用。</p>
+<h4 class="gs-a-h">四、一個小任務</h4>
+<p class="gs-a-p">搵張紙畫三格：年齡分段 → 時間上限 → 戶外下限。把 60 分鐘同 120 分鐘填落去，再講 30 秒：「我屬於邊一段，我每日嘅屏幕時間同戶外時間應該點安排。」講得出理由，就已經把公告變成自己嘅常識。</p>
+          </div>
+          <div class="gs-arch-ask">
+            <p><b>想一想</b></p>
+            <ol><li>1 小時等於幾多分鐘？「最多一小時」同「少於兩小時」計出嚟相差幾多分鐘？</li>
+<li>點解一個「兩小時」係上限、另一個係下限？用自己話講一次。</li>
+<li>你會點安排一日入面嘅屏幕時間同戶外時間？講兩個理由。</li></ol>
+            <p class="tip">家長提示：念一遍就得，唔使查生字、唔使打分。孩子能用中文講 30 秒「上限同下限嘅分別」，就已經做到常識科最想要嘅嘢——把公告同自己嘅生活連起來。</p>
+            <p class="src">本文事實來源：香港政府新聞網 2026-12-15〈衞生署更新使用電子屏幕健康建議〉，以及香港政府新聞公報 2026-12-15〈衞生署更新有關兒童及青少年使用電子屏幕及社交媒體的健康建議〉（官方，2026-12-20 核實）。文章正文、小標題、任務同家長提示全部本站原創，未引用任何新聞原句。</p>
+          </div>
+        </details>
+        <details class="gs-arch" data-gs-id="gs-001" data-gs-date="2026-12-18">
+          <summary>第 1 篇 · 2026-12-18 · 從香港坐高鐵，為什麼能去到 135 個地方？</summary>
+          <div class="gs-arch-body" lang="zh-HK">
+<h3 class="gs-a-title">從香港坐高鐵，為什麼能去到 135 個地方？</h3>
+<h4 class="gs-a-h">一、一張會變長的地圖</h4>
+<p class="gs-a-p">12 月 28 日起，從香港西九龍站坐高鐵，不用換車就能到的內地站點，會增加到 135 個。</p>
+<p class="gs-a-p">這句話裡有兩個詞要先弄懂：「直達」和「站點」。直達，就是你坐上這一列車，中途不用下車換另一列車，一直坐到你要去的那一站。站點，就是列車會停下來、讓人上上下下的地方。把一個個站點連起來，就是地圖上那條線。</p>
+<h4 class="gs-a-h">二、新加的 21 個點在哪裡</h4>
+<p class="gs-a-p">這次新加的 21 個站點裡，有 19 個來自一條新開的路線：從香港西九龍到山東青島。它會經過廣東、江西、安徽、江蘇、山東五個省。另外兩個新站點，是蘇州北站和邵東站。</p>
+<p class="gs-a-p">你可以拿一張中國地圖，和家長一起找找這幾個省，再把新站點圈出來。原來一條線，可以跨過這麼多個地方。</p>
+<h4 class="gs-a-h">三、「每小時都有車」是什麼意思</h4>
+<p class="gs-a-p">還有一條和每天上學很像的消息：往來香港西九龍站和深圳福田站的列車，班次會排得更平均，每小時都有車；最繁忙的時候，大約 5 分鐘就有一班。</p>
+<p class="gs-a-p">「班次」就是一天裡有多少列車開出去。班次越密，等車的時間就越短。想想你每天等校車、等地鐵，是不是同一個道理？</p>
+<h4 class="gs-a-h">四、一個小任務</h4>
+<p class="gs-a-p">找一張紙，畫三個格子：我家 → 口岸／車站 → 目的地。把你知道的站名填進去，再用中文講 30 秒：這趟車會經過哪些地方。講得出來，就說明你真的看懂這條新聞了。</p>
+          </div>
+          <div class="gs-arch-ask">
+            <p><b>想一想</b></p>
+            <ol><li>「直達」和「要換車」有什麼不一樣？說一次你換過車的經歷。</li>
+<li>班次越密，等車時間是變長還是變短？為什麼？</li>
+<li>在地圖上找出香港、深圳、青島，比一比哪個離我們最近。</li></ol>
+            <p class="tip">家長提示：念一遍就得，唔使查生字、唔使打分。孩子能用中文講 30 秒「車會經過邊啲地方」，就已經做到常識科最想要嘅嘢——把新聞同自己嘅生活連起來。</p>
+            <p class="src">本文事實來源：港鐵高速鐵路官方頁〈高鐵版圖延伸至山東省〉（官方，2026-12-18 核實）；新華社 2026-12-16〈廣深港高鐵香港段直達內地站點本月新增至135個〉（權威報道，2026-12-18 核實）。文章正文、小標題、任務同家長提示全部本站原創，未引用任何新聞原句。</p>
+          </div>
+        </details>
+        </div>
+      </div>
+      <div class="src">本頁為 v2.84 新增科目，v2.86 起改為文章庫累積制；只做新聞摘要同原創常識閱讀，不設常識出卷、不提供任何第三方試卷或教材原文。</div>
     </div>
 
   <!-- ============ v1.96 我的試卷夾（本機 PDF · IndexedDB · 零上傳） ============ -->
   <div class="wrap" id="papersView" style="display:none">
     <div class="gsec">
       <div class="gtitle">我的試卷夾 · 本機 PDF 管理（不上傳）</div>
-      <span class="folk">檔案只存<b>這台設備的瀏覽器</b>（IndexedDB），不上傳伺服器、不進雲端、站方看不到；清除瀏覽器資料會一并清除，換設備前請先「另存」回本機。試卷版權歸原出品方，請僅供家中自用。</span>
+      <span class="folk">檔案只存<b>這台設備的瀏覽器</b>（IndexedDB），不上傳伺服器、不進雲端、站方看不到；清除瀏覽器資料會一並清除，換設備前請先「另存」回本機。試卷版權歸原出品方，請僅供家中自用。</span>
       <div class="gcard" id="pfDropCard">
         <div id="pfDrop" style="border:2px dashed #7fb3d8;border-radius:10px;padding:22px 12px;text-align:center;color:#075985;background:#f4f9fd">
           <div style="font-size:30px">📄</div>
@@ -3246,16 +3314,16 @@ INTR_QBANK.forEach(function(q,i){q.a=INTR_SAMPLES[i]||'';});
 
   <!-- 時間線 -->
   <div class="wrap" id="timelineView">
-  <!-- ===== v2.83 本週招生動態（2026-12-07–12-14；逐條聯網核實，具時效性） ===== -->
+  <!-- ===== v2.88 本週招生動態（2026-12-14–12-21；逐條聯網核實，具時效性） ===== -->
   <details class="tl-fold tl-gsec" id="admissionWeekly">
-    <summary>📌 本週招生動態（2026.12.07–12.14 整理）</summary>
+    <summary>📌 本週招生動態（2026.12.14–12.21 整理）</summary>
     <div class="tl-body">
-    <p class="tip" style="margin:6px 0 4px">春季插班（中一至中四，2027 年 1、2 月入學）與 2027/28 中一入學兩條線並行。<b>本區塊有時效性</b>：以下按 2026-12-14 聯網核實整理，<b>✓ 已核實</b>＝取得教育局／家校會／校方原頁或官方 PDF，<b>⚠ 待核實</b>＝只見升學資訊彙整、未取得校方原頁，遞交前<b>必須</b>致電或到校網再確認。所有日期以學校／教育局最終公布為準。</p>
+    <p class="tip" style="margin:6px 0 4px">春季插班（中一至中四，2027 年 1、2 月入學）與 2027/28 中一入學兩條線並行。<b>本區塊有時效性</b>：以下按 2026-12-21 聯網核實整理，<b>✓ 已核實</b>＝取得教育局／家校會／校方原頁或官方 PDF，<b>⚠ 待核實</b>＝只見升學資訊彙整或媒體報道、未取得校方原頁，遞交前<b>必須</b>致電或到校網再確認。所有日期以學校／教育局最終公布為準。</p>
     <details class="tl-fold"><summary>🔴 七日內截止／新開放 · 點開看詳情</summary>
     <div class="tl-body">
     <div style="padding:9px 13px;background:#fff7ed;border:1px solid #fdba74;border-radius:10px;margin:8px 0 16px;font-size:13px;line-height:1.7">
-      <b>🔴 七日內截止／新開放</b>：今日 <b>12-14 中華基金 27/28 中一申請截止 ✓</b>、<b>教育局「中一選校」講座 2611 今晚 18:30–20:30 ✓</b>（2607–2610 已舉行，官網現只剩這場）；本週已截止並移入 C 表：<b>香島中學（九龍）網填 12-07 ✓</b>、<b>王錦輝 12-09 ⚠</b>、<b>培基 12-10 ⚠</b>、<b>德愛中學 12-11 ⚠</b>、<b>沙田循道衛理 12-11 ⚠</b>、<b>劉皇發 12-12 ⚠</b>。新開放：<b>12-16 福建中學春季插班開收 ⚠</b>（先致電核實）、<b>聖母書院中一至中五春季插班 12-18 截止 ⚠</b>（言下之意仍可交表，先致電）。<br>
-      孩子若<b>已在港讀中一</b>，走「學期中插班」（2027 年 1、2 月入學）；若<b>仍在內地或未參加派位</b>，重點是 <b>12-03 起</b>帶身份證明、出生證明、小學最高年級在學／畢業證明正副本到教育局學位分配組領表 ✓，同日起可在電子平台遞交跨網派位第一批（至 2027-01-04）✓；<b>1/4–1/18 自行分配學位遞交 ✓</b>。
+      <b>🔴 七日內截止／新開放</b>：今日 <b>12-21 培僑中學 26/27 中一至中五春季插班截止 ⚠</b>（12-28 筆試、試費 HK$75，先致電核實）；<b>12-22 孫方中書院中一／中二插班親身交表截止 ✓</b>、李兆基／元朗公立相傳同日 ⚠；<b>12-24 顏寶鈴 27/28 中一網申 23:59 截止 ✓</b>。教育局「中一選校」家長講座 <b>2611 已於 12-14 舉行，官網標「已舉行」✓</b>（中一選校講座 2607–2611 全部結束）。本週已截止並移入 C 表：<b>聖母書院春季插班 12-18 ⚠</b>、<b>聖道迦南書院 27/28 中一第三階段 12-20 ⚠</b>。新開放／仍在收表：<b>港青基信書院 27/28 中一第二輪 12-31 截止 ⚠</b>、<b>滙基書院（東九龍）1-4 截止 ⚠</b>、<b>基督教崇真中學 1-8 截止 ⚠</b>（均先致電）。<br>
+      孩子若<b>已在港讀中一</b>，走「學期中插班」（2027 年 1、2 月入學）；若<b>仍在內地或未參加派位</b>，重點是 <b>12-03 起</b>帶身份證明、出生證明、小學最高年級在學／畢業證明正副本到教育局學位分配組領表 ✓（九龍塘沙福道 19 號西座平台，電話 2832 7740／2832 7700），同日起可在電子平台遞交跨網派位第一批（至 2027-01-04）✓；<b>1/4–1/18 自行分配學位遞交 ✓</b>（最多兩校、不受校網限制，紙本或電子平台二選一）。
     </div></details>
 
     <h3>一、本週最新開放插班學校清單</h3>
@@ -3269,8 +3337,8 @@ INTR_QBANK.forEach(function(q,i){q.a=INTR_SAMPLES[i]||'';});
         <tr><td><b>港九街坊婦女會孫方中書院</b><br>資助／大埔區</td><td>中一；中二或以上（最高年級未列）</td><td>校方原頁：<b>2026-12-22 或之前</b>親身交回校務處，郵寄／傳真／電郵一律不處理；須貼近照，附最近兩年成績表、身份證或出生證明副本、藝術／運動／服務優異紀錄；<b>中一轉校／叩門另附註冊證副本</b>。校方個別通知筆試，筆試後一個月內通知面試。查詢 2656 7123</td><td><a href="https://sunfc.edu.hk/zh_tw/site/view?name=%E6%8F%92%E7%8F%AD%E4%B8%AD%E4%B8%80%E7%B4%9A%20%2826-27%E5%B9%B4%E5%BA%A6%29" target="_blank" rel="noopener">校方中一插班原頁</a><br><span style="color:#0d9488">✓ 已核實（校方原頁，12-07 再核）</span></td></tr>
         <tr><td><b>聖傑靈女子中學</b><br>資助／觀塘區（女校）</td><td>中一至中五</td><td>校方《2026-2027 插班生入學申請須知》PDF：<b>2026-09-08 至 2027-07-07</b> 接受申請，電郵至 transferadmission@scsg.edu.hk，主題「插班生入學申請-學生姓名」；附申請表、<b>最近三個學期成績表副本</b>及其他證明。校方篩選後通知面試及筆試，7 月中旬前電話通知，<b>按呈交先後處理，宜早交</b>。查詢 2345 6481</td><td><a href="https://www.scsg.edu.hk/tc/subject/transfer-admission" target="_blank" rel="noopener">校方插班申請頁</a><br><span style="color:#0d9488">✓ 已核實（校方原頁＋PDF）</span></td></tr>
         <tr><td>慕光英文書院<br>直資／觀塘區</td><td>中一至中五（本地課程）</td><td>12-08 開窗。彙整引校方招生簡章：網／到校收表 <b>2026-12-08 至 2027-03-02</b>；身份證明、過去兩學年成績表及課外活動優異紀錄副本；入學試中英數各一小時，<b>試費 HK$70（不設退款，⚠ 先致電 2341 2932 核實中一有無空缺）</b></td><td>校網搜「慕光英文書院 招生簡章」<br><span style="color:#c2410c">⚠ 待核實（未取得校方原頁，先致電）</span></td></tr>
-        <tr><td><b>聖母書院</b>（本週新增）<br>資助／黃大仙區（女校）</td><td>中一至中五</td><td>升學資訊彙整稱下學期插班申請<b>12-18 截止</b>，中一至中五均有空缺；未取得校方插班公告原頁，<b>先致電或到校網核實截止日與目標年級</b></td><td>校網搜「聖母書院 中一入學」<br><span style="color:#c2410c">⚠ 待核實（資訊彙整，先致電）</span></td></tr>
-        <tr><td><b>福建中學（小西灣）</b>（本週新增）<br>資助／東區</td><td>中一、中三至中五</td><td>資訊彙整稱春季插班 <b>2026-12-16 起收表、2027-01-30 截止</b>，2-13 筆試、擬 2-23 入學；另有彙整稱 11-21／11-22 截止（說法不一致），<b>先致電核實批次與空缺</b></td><td>校網搜「福建中學 小西灣 插班」<br><span style="color:#c2410c">⚠ 待核實（日期說法不一，先致電）</span></td></tr>
+        <tr><td><b>培僑中學</b>（今日 12-21 截止）<br>直資／東區（男女校）</td><td>中一至中五（2027 年春季入學）</td><td>升學資訊彙整稱 26/27 學年插班申請期 <b>2026-12-07 至 12-21（今日截止）</b>，每人只可提交一次；<b>12-28 筆試</b>、通過後面試，試費 HK$75（不退）；12-30 後未獲評估邀請視作落選。收生比重：學業 20%／考試 40%／操行 20%／課外服務 20%。<b>未取得校方原頁，先致電核實中一空缺與截止</b></td><td>校網搜「培僑中學 插班」<br><span style="color:#c2410c">⚠ 待核實（彙整來源，先致電）</span></td></tr>
+        <tr><td><b>福建中學（小西灣）</b><br>資助／東區</td><td>中一、中三至中五</td><td>資訊彙整稱春季插班 <b>2026-12-16 起收表、2027-01-30 截止</b>，2-13 筆試、擬 2-23 入學；另有彙整稱 11-21／11-22 截止（說法不一致），<b>先致電核實批次與空缺</b></td><td>校網搜「福建中學 小西灣 插班」<br><span style="color:#c2410c">⚠ 待核實（日期說法不一，先致電）</span></td></tr>
         <tr><td>佛教覺光法師中學<br>資助／沙田區</td><td>中一至中四</td><td>資訊彙整稱<b>2027-01-29 截止</b>；未取得校方插班公告原頁，<b>先致電核實</b></td><td>校網搜「佛教覺光法師中學 插班」<br><span style="color:#c2410c">⚠ 待核實（先致電）</span></td></tr>
         <tr><td>香港道教聯合會圓玄學院第一中學<br>資助／葵青區</td><td>中一至中四</td><td>資訊彙整列為常設插班途徑、未公告截止日；校方首頁未見本輪公告，<b>先致電核實</b></td><td>校網搜「圓玄學院第一中學 插班」<br><span style="color:#c2410c">⚠ 待核實（先致電）</span></td></tr>
         <tr><td>順德聯誼總會李兆基中學<br>資助／葵青區</td><td>中一至中五</td><td>資訊彙整稱 12-22 或之前提交，筆試 2027-01-09（六）上午、1/19 到校。以校網「插班申請」頁為準，<b>先致電核實</b></td><td>校網搜「順德聯誼總會李兆基中學 插班」<br><span style="color:#c2410c">⚠ 待核實（未取得校方原頁）</span></td></tr>
@@ -3284,27 +3352,33 @@ INTR_QBANK.forEach(function(q,i){q.a=INTR_SAMPLES[i]||'';});
     </div>
     </div></details>
 
-    <details class="tl-fold"><summary>（B）2027/28 學年中一入學（2027 年 9 月）· 15 項</summary>
+    <details class="tl-fold"><summary>（B）2027/28 學年中一入學（2027 年 9 月）· 21 項</summary>
     <div class="tl-body">
     <p class="tip" style="margin:14px 0 8px"><b>（B）2027/28 學年中一入學（2027 年 9 月）</b></p>
     <div style="overflow-x:auto;-webkit-overflow-scrolling:touch">
     <table class="mtable" data-wk-track="1" style="min-width:700px">
       <thead><tr><th style="width:210px">學校／途徑</th><th style="width:110px">類別</th><th>關鍵日期</th><th style="width:120px">核實狀態</th></tr></thead>
       <tbody>
-        <tr><td><b>教育局：官立、資助、按位津貼及參加派位的直資中學</b></td><td>津貼體系</td><td><b>12-03 官方再公布</b>：應屆小六生每人家長收到兩份表格（選校次序 1／2），<b>2027-01-04 至 01-18 遞交</b>，最多 2 校、不受校網限制；<b>不得向多於 2 校遞交，亦不得電子＋紙本重複，否則作廢</b>；選校次序保密；<b>2027-03-31 正取通知</b>（電子平台上午 10 時起可查）；<b>2027-07-06 放榜</b>、7/8–7/9 註冊。如同時獲非參加派位直資取錄，最遲 <b>2027-04-08</b> 決定是否保留該直資學位 ⚠（此細節見媒體報道，教育局原文未明寫）</td><td><a href="https://www.edb.gov.hk/tc/edu-system/primary-secondary/spa-systems/secondary-spa/general-info/index.html" target="_blank" rel="noopener">教育局學位分配</a><br><span style="color:#0d9488">✓ 已核實（教育局官方，12-03 公布）</span></td></tr>
+        <tr><td><b>教育局：官立、資助、按位津貼及參加派位的直資中學</b></td><td>津貼體系</td><td>官方 12-03 公布：應屆小六生每人家長收到兩份表格（選校次序 1／2），<b>2027-01-04 至 01-18 遞交</b>，最多 2 校、不受校網限制；<b>不得向多於 2 校遞交，亦不得電子＋紙本重複，否則作廢</b>；選校次序保密；<b>2027-03-31 正取通知</b>（電子平台上午 10 時起可查）；<b>2027-07-06 放榜</b>、7/8–7/9 註冊。如同時獲非參加派位直資取錄，最遲 <b>2027-04-08</b> 決定是否保留該直資學位並取回《家長承諾書》及《小六學生資料表》正本</td><td><a href="https://www.edb.gov.hk/tc/edu-system/primary-secondary/spa-systems/secondary-spa/general-info/index.html" target="_blank" rel="noopener">教育局學位分配</a><br><span style="color:#0d9488">✓ 已核實（教育局官方，12-21 再核）</span></td></tr>
         <tr><td><b>非參加派位學生（含新來港兒童）</b></td><td>教育局途徑</td><td><b>2026-12-03 至 2027-01-18</b> 辦公時間帶身份證明、出生證明、小學最高年級在學／畢業證明正本及副本，到九龍塘沙福道 19 號西座平台學位分配組領表（電話 2832 7740／2832 7700）；獲發申請表及電子平台啟動碼，再於 1/4–1/18 向中學遞交</td><td><a href="https://www.edb.gov.hk/tc/edu-system/primary-secondary/spa-systems/secondary-spa/general-info/index.html" target="_blank" rel="noopener">教育局學位分配</a><br><span style="color:#0d9488">✓ 已核實（教育局官方）</span></td></tr>
         <tr><td><b>中一派位電子平台＋跨網派位第一批</b></td><td>教育局數碼途徑</td><td><b>2026 年 11 月中旬起</b>可登記；以「智方便+」綁定後可遞交自行分配、統一派位及跨網派位。官方家長指南（二）：<b>跨網第一批 2026-12-03 至 2027-01-04</b>、最後一批 2027-01-25 至 03-01；須上載住址證明（租約／差餉地租通知書／公屋租約或住戶證／固網寬頻收費單／水電煤單），銀行單、電話費單、法庭傳票及稅單不獲接納</td><td><a href="https://esspa.edb.gov.hk" target="_blank" rel="noopener">esspa.edb.gov.hk</a><br><span style="color:#0d9488">✓ 已核實（教育局官方 PDF）</span></td></tr>
-        <tr><td><b>教育局「中一選校」家長講座（本週更新：餘下今日一場）</b></td><td>教育局活動</td><td>官方講座頁 12-14 再核：<b>2607–2610 已舉行並從頁上移除</b>，現只剩 <b>2611（12-14 一）18:30–20:30 ✓</b>（今日，程序表標「更新」）；2610（12-10）已於本週舉行。名額是否已滿未逐場核實；升中查詢 2832 7700／2832 7740。頁上另有 2612／2613／2614 及 2606 屬小一／幼兒工作坊，與中一選校無關</td><td><a href="https://www.edb.gov.hk/tc/student-parents/events-services/parents-talks/index.html" target="_blank" rel="noopener">教育局家長講座</a><br><span style="color:#0d9488">✓ 已核實（教育局官方講座頁，12-14 再核）</span></td></tr>
-        <tr><td><b>《中學概覽 2026/2027》網上版</b>（12-04 發布）</td><td>家校會選校資料</td><td>家校會 <b>2026-12-04</b> 發布網上版，輯錄 400 多所本地中學截至 2026 年 9 月的資料（辦學宗旨、設施、師資、班級結構、科目、學生支援、教學規劃），本學年起全面網上化，可隨時更新；<b>這是選校資料，不是學位空缺名單，亦不代表取錄</b>。查詢 3698 4376</td><td><a href="https://www.chsc.hk/ssp2026/" target="_blank" rel="noopener">家校會中學概覽</a><br><span style="color:#0d9488">✓ 已核實（政府新聞公報＋家校會官方頁）</span></td></tr>
+        <tr><td><b>《中學概覽 2026/2027》網上版</b>（12-04 發布）</td><td>家校會選校資料</td><td>家校會 <b>2026-12-04</b> 發布網上版，輯錄 400 多所本地中學截至 2026 年 9 月的資料（辦學宗旨、設施、師資、班級結構、科目、學生支援、教學規劃），本學年起全面網上化、不印紙本，可隨時更新；<b>這是選校資料，不是學位空缺名單，亦不代表取錄</b>。查詢 3698 4376</td><td><a href="https://www.chsc.hk/ssp2026/" target="_blank" rel="noopener">家校會中學概覽</a><br><span style="color:#0d9488">✓ 已核實（政府新聞公報＋家校會官方頁）</span></td></tr>
         <tr><td><b>教育局資助中一學位（5–8 月申請）</b></td><td>教育局途徑</td><td><b>2027 年 5 月至 8 月</b>辦公時間到學位分配組遞交；三批結果分別 <b>7/6、7 月底、8 月中旬</b>。資格：香港居民、從未經派位獲派中一、從未就讀官立／資助／按位津貼／直資中學</td><td><a href="https://www.edb.gov.hk/tc/edu-system/primary-secondary/spa-systems/secondary-spa/general-info/index.html" target="_blank" rel="noopener">教育局學位分配</a><br><span style="color:#0d9488">✓ 已核實（教育局官方）</span></td></tr>
         <tr><td><b>佛教沈香林紀念中學</b></td><td>資助／屯門區</td><td>校方頁 11-26 更新：27/28 自行分配學額 30 個；表格 11-02 起派發，<b>1/4–1/18 遞交</b>；面試 <b>2027-03-06（後備 03-13）</b>，2/26 或以前電話通知；需小五全年上下學期成績表、小六成績表（如有）、證件相、回郵信封</td><td><a href="https://www.bsc.edu.hk/?p=2105" target="_blank" rel="noopener">校網中一入學申請</a><br><span style="color:#0d9488">✓ 已核實（校方原頁，11-26 更新）</span></td></tr>
         <tr><td><b>基督教中國佈道會宣基中學</b></td><td>資助／西貢區</td><td>27/28 自行分配 <b>2027-01-04 至 01-18</b>；網上或校務處索取表格，<b>1/18 17:00 親臨遞交截止</b>；經「中一電子派位平台」遞交者香港時間 23:59 截止。辦公時間：一至五 8:30–17:00、六 9:00–12:00</td><td><a href="https://www.skss.edu.hk/?p=1167/" target="_blank" rel="noopener">校網中一自行分配學位</a><br><span style="color:#0d9488">✓ 已核實（校方原頁，11-12 發布）</span></td></tr>
         <tr><td><b>聖公會林裘謀中學</b></td><td>資助／沙田區</td><td>校方 11-28 公告：當日已辦 27/28 中一入學簡介會及資訊日，並上載「中一入學程序」「中一入學面試內容」「面試樣本題目」三份 PDF，可用作面試準備；申請日期仍以校網／教育局公布為準</td><td><a href="https://lamwoo.edu.hk/notice_detail.php?id=247" target="_blank" rel="noopener">校網 11-28 公告</a><br><span style="color:#0d9488">✓ 已核實（校方原頁＋PDF）</span></td></tr>
         <tr><td><b>將軍澳香島中學</b>（12-14 再核）</td><td>直資／西貢區</td><td>校方原頁（12-14 再核一致）：<b>2026-11-24 至 2027-01-07</b> 網上申請，<b>面試 2027-01-09（六）</b>，父或母須陪同，不接受改期；HK$75。須有香港居留權、操行 B 或以上，交最近三年成績表及居港證明；收生比重學業 50%／操行及面試 30%／課外活動與獎項 20%。<b>舊資訊彙整所稱「11-25 至 1/13 春季插班」與校網不符，以校方新頁為準，先致電核實</b></td><td><a href="https://www.tko.heungto.net/tc/content.php?wid=201" target="_blank" rel="noopener">校網 27/28 中一申請</a><br><span style="color:#0d9488">✓ 已核實（校方原頁，12-14 再核）</span></td></tr>
-        <tr><td><b>保良局顏寶鈴書院</b></td><td>直資／九龍城區</td><td>網申 <b>2026-11-16 09:00 至 12-24 23:59</b>；收生比重：小學學術 60%／面試 10%／課外活動 15%／操行 15%；如改錄影，1/16 前繳交</td><td><a href="https://www.npl.edu.hk/en/site/view?name=F.1%20Admission" target="_blank" rel="noopener">校方 F.1 Admission</a><br><span style="color:#0d9488">✓ 已核實（校方原頁）</span></td></tr>
+        <tr><td><b>保良局顏寶鈴書院</b>（12-24 截止）</td><td>直資／九龍城區</td><td>網申 <b>2026-11-16 09:00 至 12-24 23:59</b>；收生比重：小學學術 60%／面試 10%／課外活動 15%／操行 15%；如改錄影，1/16 前繳交</td><td><a href="https://www.npl.edu.hk/en/site/view?name=F.1%20Admission" target="_blank" rel="noopener">校方 F.1 Admission</a><br><span style="color:#0d9488">✓ 已核實（校方原頁，12-21 再核）</span></td></tr>
+        <tr><td><b>港青基信書院</b>（第二輪 12-31 截止）</td><td>直資／離島區</td><td>升學資訊平台列 27/28 中一<b>第二輪申請 2026-10-26 09:00 至 12-31 23:59</b>；未取得校方原頁，<b>先致電核實名額與截止</b></td><td>校網搜「港青基信書院 中一入學」<br><span style="color:#c2410c">⚠ 待核實（資訊平台，先致電）</span></td></tr>
+        <tr><td><b>滙基書院（東九龍）</b>（1-4 截止）</td><td>直資／觀塘區</td><td>升學資訊平台列 27/28 中一申請期 <b>2026-09-28 至 2027-01-04 17:00</b>，面試 1/16（電腦分配兩個日期擇一）；未取得校方原頁，<b>先致電核實</b></td><td>校網搜「滙基書院 東九龍 中一入學」<br><span style="color:#c2410c">⚠ 待核實（資訊平台，先致電）</span></td></tr>
+        <tr><td><b>基督教崇真中學</b>（1-8 截止）</td><td>直資／深水埗區</td><td>升學資訊平台列 27/28 中一<b>2026-10-20 至 2027-01-08 17:00</b> 報名；未取得校方原頁，<b>先致電核實</b></td><td>校網搜「基督教崇真中學 中一入學」<br><span style="color:#c2410c">⚠ 待核實（資訊平台，先致電）</span></td></tr>
+        <tr><td><b>香港兆基創意書院</b>（第 2 輪 1-11 截止）</td><td>直資／九龍城區</td><td>升學資訊平台列 27/28 中一<b>第 2 輪 2027-01-11 截止</b>、面試 2027-02-20；與 A 表春季插班中四 2-15 輪次不同，勿混淆，<b>先致電</b></td><td>校網搜「兆基創意書院 中一入學」<br><span style="color:#c2410c">⚠ 待核實（資訊平台，先致電）</span></td></tr>
+        <tr><td><b>聖馬可中學</b>（自行學額增至 50）</td><td>資助／東區（男校）</td><td>媒體報道：校方獲批由 4 班增至 5 班，27/28 自行分配學額增至 <b>50 個</b>，<b>1/4–1/18 報名</b>、面試 <b>3/6 或 3/13</b>（所有人獲面試、日期不可改）、收生學業 50%／面試 50%，須兩個貼郵回郵信封、毋須小學推薦信。<b>屬媒體報道，先致電／查校網核實</b></td><td>校網搜「聖馬可中學 中一入學」<br><span style="color:#c2410c">⚠ 待核實（媒體報道）</span></td></tr>
+        <tr><td><b>庇理羅士女子中學</b></td><td>官立／東區（女校）</td><td>27/28 申請須知：表格 <b>2026-12-11 至 2027-01-18</b> 下載／索取，<b>1/4–1/18 遞交</b>；自行學額 43 個（中一學位 30%），小五小六操行乙級或以上；面試 <b>2027-03-13</b>，名單 3/5 網上公布。<b>源自升學資訊網轉載，先致電／查校網核實</b></td><td>校網搜「庇理羅士女子中學 中一入學」<br><span style="color:#c2410c">⚠ 待核實（轉載須知）</span></td></tr>
+        <tr><td><b>香港道教聯合會鄧顯紀念中學</b></td><td>資助／北區（男女校）</td><td>27/28 招生：表格 <b>2026-11-28 起</b>派發，<b>1/4–1/18 交回校務處</b>（不接受郵寄）；自行學額 51 個，小五下或小六上呈分試中英數 1A2B 或以上；面試 <b>2027-02-27</b>（人多則 3/1–3/5 下午）。<b>源自升學資訊網轉載，先致電核實</b></td><td>校網搜「鄧顯紀念中學 中一入學」<br><span style="color:#c2410c">⚠ 待核實（轉載須知）</span></td></tr>
         <tr><td>喇沙書院</td><td>資助／九龍城區（男校）</td><td>11-21 簡介會消息：27/28 設 76 個自行分配學額，學業等佔 60%、面試 40%，不設筆試；兩輪面試分別在 1 月中旬及 1 月下旬至 2 月；1/4–1/18 申請並須另填校方網表。<b>未取得校方原頁，先致電核實</b></td><td>校網搜「喇沙書院 中一入學」<br><span style="color:#c2410c">⚠ 待核實（新聞報道，非校方原頁）</span></td></tr>
         <tr><td>香港華仁書院</td><td>資助／灣仔區（男校）</td><td>資訊彙整稱 27/28 中一因中班先導計劃擴至 180 個學額、自行分配增至 54 個；<b>校方官方招生頁未列此數字，先致電核實</b>。官方頁只確認 1/4–1/18 自行分配申請期</td><td>校網搜「華仁書院 香港 中一入學」<br><span style="color:#c2410c">⚠ 待核實（擴招數字）</span></td></tr>
-        <tr><td>賽馬會體藝中學</td><td>資助／九龍塘</td><td>12-03 教育局公布：可另行申請，<b>截止 2027-01-20</b>，不計入「最多兩校」名額；如同時獲派位中學錄取，按選校次序分配。<b>校方原頁未再核，先致電</b></td><td>校網搜「賽馬會體藝中學 中一入學」<br><span style="color:#c2410c">⚠ 待核實（截止日未取校方原頁）</span></td></tr>
+        <tr><td>賽馬會體藝中學</td><td>資助／九龍塘</td><td>12-03 教育局公布：可另行申請，<b>截止 2027-01-20</b>，不計入「最多兩校」名額；如同時獲派位中學錄取，按選校次序分配。12-20 已辦 27/28 中一入學簡介會及開放日。<b>校方原頁未再核，先致電</b></td><td>校網搜「賽馬會體藝中學 中一入學」<br><span style="color:#c2410c">⚠ 待核實（截止日未取校方原頁）</span></td></tr>
         <tr><td>香港道教聯合會圓玄學院第一中學</td><td>資助／葵青區</td><td>資訊彙整列為 27/28 中一途徑，未取得校方 27/28 專頁及截止日，<b>先致電核實</b></td><td>校網搜「圓玄學院第一中學 中一入學」<br><span style="color:#c2410c">⚠ 待核實（資訊彙整）</span></td></tr>
       </tbody>
     </table>
@@ -3314,9 +3388,9 @@ INTR_QBANK.forEach(function(q,i){q.a=INTR_SAMPLES[i]||'';});
     <details class="tl-fold"><summary>（C）本週已截止·已移除清單（留待下一輪）</summary>
     <div class="tl-body">
     <p class="tip" style="margin:14px 0 8px"><b>（C）本週已截止，已從上方清單移除（留待下一輪 2027 年 5–7 月或秋季）</b></p>
-    <p style="font-size:13.5px;line-height:1.8;margin:0"><b>本週新截止（12-07–12-14）</b>：香島中學（九龍）27/28 中一網填 <b>12-07 截止 ✓</b>（12-10 前須親身補交，已過；一式 2027-01-16、二試 2/20–3/20，本地中一學費 2026 年度 HK$6,130／27/28 待批 ✓）；中華基金 27/28 中一 <b>12-14 今日截止 ✓</b>（與春季插班是兩條通道，春季 12-02 已截止）；教育局家長講座 <b>2610 於 12-10 已舉行 ✓</b>（現只剩 12-14 的 2611）；王錦輝 27/28 中一網申相傳 <b>12-09 截止 ⚠</b>；培基書院相傳 <b>12-10 截止 ⚠</b>；德愛中學春季插班中一至中四 <b>12-11 16:30 截止 ⚠</b>（彙整另稱 12-21 筆試／2027-01-08 至 11 面試／1-18 入學，先致電）；沙田循道衛理中學中四、中五 <b>12-11 截止 ⚠</b>；世界龍岡學校劉皇發中學本輪 <b>12-12 17:00 截止 ⚠</b>（先致電 2787 0666）。<br><b>早前已截止</b>：聖道迦南春季插班 12-06 ✓（筆試 12-29 上午仍照原頁）、保良局羅氏基金 27/28 中一 12-04 16:00 ✓、張祝珊英文中學網申相傳 12-04 ⚠、兆基創意中二／中三第一輪 11-30 ⚠（中四 2/15 輪次仍在 A 表）、莫壽增相傳 11-30 ⚠、華仁書院（香港）中一至中四 11-27 16:00 ✓、聖保羅書院 11-30 ⚠（學費 HK$44,000／面試 2027-02-27／3-31 前放榜另有校方 PDF ✓）、聖士提反書院 11-30 ⚠、真道書院 11-14 ✓、東華三院李嘉誠中學 11-13 ⚠、德望 11-13 ⚠、宏信 11-13 ⚠、嘉諾撒聖瑪利 11-16 ⚠、九龍塘學校 11-06 ⚠、拔萃男書院約 11-15 ⚠、優才（楊殷有娣）書院 11-17 ⚠。<span style="color:#c2410c">⚠ 除標 ✓ 者外均為資訊彙整，未逐校核實</span>；下一輪春季／秋季插班通常 2027 年 5–7 月再開，可先備材料。</p>
+    <p style="font-size:13.5px;line-height:1.8;margin:0"><b>本週新截止（12-14–12-21）</b>：教育局「中一選校」家長講座 <b>2611 於 12-14 已舉行 ✓</b>（官網標「已舉行」，中一選校講座 2607–2611 全部結束）；聖母書院中一至中五春季插班<b>相傳 12-18 截止 ⚠</b>（未取得校方原頁）；聖道迦南書院 27/28 中一第三階段<b>相傳 12-20 截止 ⚠</b>（資訊平台，先致電）。<br><b>早前已截止</b>：中華基金 27/28 中一 12-14 ✓（春季 12-02 已截止）、香島中學（九龍）27/28 中一 net 填 12-07 ✓、羅氏基金 27/28 中一 12-04 16:00 ✓、聖道迦南春季插班 12-06 ✓、張祝珊英文中學網申相傳 12-04 ⚠、兆基創意中二／中三第一輪 11-30 ⚠（中四 2/15 輪次仍在 A 表）、莫壽增相傳 11-30 ⚠、華仁書院（香港）中一至中四 11-27 16:00 ✓、聖保羅書院 11-30 ⚠（學費 HK$44,000／面試 2027-02-27／3-31 前放榜另有校方 PDF ✓）、聖士提反書院 11-30 ⚠、真道書院 11-14 ✓、東華三院李嘉誠中學 11-13 ⚠、德望 11-13 ⚠、宏信 11-13 ⚠、嘉諾撒聖瑪利 11-16 ⚠、九龍塘學校 11-06 ⚠、拔萃男書院約 11-15 ⚠、優才（楊殷有娣）書院 11-17 ⚠、王錦輝 12-09 ⚠、培基 12-10 ⚠、德愛 12-11 ⚠、沙田循道衛理 12-11 ⚠、劉皇發 12-12 ⚠。<span style="color:#c2410c">⚠ 除標 ✓ 者外均為資訊彙整，未逐校核實</span>；下一輪春季／秋季插班通常 2027 年 5–7 月再開，可先備材料。</p>
     </div></details>
-    <div class="src">來源：教育局中學學位分配辦法與家長講座官方頁（12-03 領表／12-03 公布、1/4–1/18 自行分配、3-31 正取、7-6 放榜、12-14 僅餘 2611 一場）＋教育局跨網派位官方 PDF＋家校會《中學概覽 2026/2027》12-04 官方頁＋校方原頁／PDF（孫方中、聖傑靈、佛教沈香林、宣基、林裘謀、將軍澳香島 12-14 再核、香島中學、羅氏基金、顏寶鈴、中華基金、聖保羅、真道）＋升學資訊彙整（標 ⚠ 者）｜整理 2026-12-14｜以校方／教育局最終公布為準</div>
+    <div class="src">來源：教育局中學學位分配辦法與政府新聞公報（info.gov.hk 12-03 公布：12-03 領表／1/4–1/18 自行分配／3-31 正取／7-6 放榜／7-8–7-9 註冊／4-8 直資取捨）＋教育局家長講座官方頁（12-21 再核：2611 已舉行）＋教育局跨網派位官方 PDF＋家校會《中學概覽 2026/2027》12-04 官方頁＋校方原頁／PDF（孫方中、聖傑靈、佛教沈香林、宣基、林裘謀、將軍澳香島 12-14 再核、顏寶鈴 12-21 再核）＋升學資訊平台／媒體報道（標 ⚠ 者：培僑中學、港青基信、滙基、崇真、兆基、聖馬可、庇理羅士、鄧顯等）｜整理 2026-12-21｜以校方／教育局最終公布為準</div>
 
     <details class="tl-fold"><summary>二、核心申請條件與所需文件（身份／成績／費用）</summary>
     <div class="tl-body">
@@ -3330,11 +3404,11 @@ INTR_QBANK.forEach(function(q,i){q.a=INTR_SAMPLES[i]||'';});
       </ul>
       <h4 style="margin:8px 0 6px">學術與操行</h4>
       <ul style="margin:4px 0 10px;padding-left:22px;font-size:13.5px;line-height:1.8">
-        <li>最近兩至三年<b>全年</b>成績表：孫方中要最近兩年 ✓、聖傑靈要最近三個學期 ✓、慕光要過去兩學年 ⚠；中華基金要最近三年所有學期、羅氏基金要小五及小六上下學期、佛教沈香林要小五全年上下學期＋小六。</li>
-        <li>常見門檻：中、英、數達 B 或以上、操行 B+ 或以上（聖道迦南、中華基金同類要求）；將軍澳香島明文操行 B 或以上（收生比重學業 50%／操行及面試 30%／課外 20%）✓。</li>
+        <li>最近兩至三年<b>全年</b>成績表：孫方中要最近兩年 ✓、聖傑靈要最近三個學期 ✓、慕光要過去兩學年 ⚠；中華基金要最近三年所有學期、羅氏基金要小五及小六上下學期、佛教沈香林要小五全年上下學期＋小六。庇理羅士要小五、小六操行乙級或以上 ⚠。</li>
+        <li>常見門檻：中、英、數達 B 或以上、操行 B+ 或以上（聖道迦南、中華基金同類要求）；將軍澳香島明文操行 B 或以上（收生比重學業 50%／操行及面試 30%／課外 20%）✓；鄧顯紀念要呈分試中英數 1A2B 或以上 ⚠。</li>
         <li>部分學校另收中、英文作文各一篇（<b>須老師批改版本</b>，聖道迦南明文），用以核對書寫與語文水平。</li>
-        <li>小六在學證明或學生紀錄表；聖士提反 2027-01-31 前交（⚠）；已升中者交中一在學證明。佛教沈香林另要證件相及回郵信封，面試通知以電話發出。</li>
-        <li>報名費多為 HK$75（中華基金、聖道迦南、兩間香島、羅氏基金皆是），一般不設退還；慕光入學試費 HK$70 ⚠、華仁入學試費 HK$75 且只收現金。直資學費另計：聖保羅 2027/28 中一 HK$44,000（待最終公布）、香島中學本地中一 2026 年度 HK$6,130（27/28 待批）。</li>
+        <li>小六在學證明或學生紀錄表；聖士提反 2027-01-31 前交（⚠）；已升中者交中一在學證明。佛教沈香林另要證件相及回郵信封，面試通知以電話發出；聖馬可、庇理羅士要兩個貼郵回郵信封 ⚠。</li>
+        <li>報名費多為 HK$75（中華基金、聖道迦南、兩間香島、羅氏基金皆是），一般不設退還；慕光入學試費 HK$70 ⚠、培僑中學插班試費 HK$75 ⚠、華仁入學試費 HK$75 且只收現金。直資學費另計：聖保羅 2027/28 中一 HK$44,000（待最終公布）、香島中學本地中一 2026 年度 HK$6,130（27/28 待批）。</li>
       </ul>
     </div></details>
     <details class="gcard fold"><summary>📁 Portfolio 建議（點開／收起 · 8–12 頁為宜）</summary>
@@ -3349,30 +3423,29 @@ INTR_QBANK.forEach(function(q,i){q.a=INTR_SAMPLES[i]||'';});
       </ol>
     </div></details>
 
-    <details class="tl-fold"><summary>三、重要時間節點與行動清單（12-14 至 2027-01-18）</summary>
+    <details class="tl-fold"><summary>三、重要時間節點與行動清單（12-21 至 2027-01-18）</summary>
     <div class="tl-body">
     <div style="overflow-x:auto;-webkit-overflow-scrolling:touch">
     <table class="mtable" style="min-width:560px">
       <thead><tr><th style="width:130px">日期</th><th>必須完成事項</th></tr></thead>
       <tbody>
-        <tr><td><b>12-14（一·今日）</b></td><td><b>中華基金 27/28 中一申請今日截止 ✓</b>；<b>教育局「中一選校」講座 2611 今晚 18:30–20:30 ✓</b>（2607–2610 已舉行）；12-03 起教育局學位分配組領表已開放 ✓。</td></tr>
-        <tr><td>12-16（三）</td><td>福建中學（小西灣）春季插班相傳開收 ⚠（先致電核實批次與中一有無空缺）；準備 1/4–1/18 自行分配兩校名單，先查家校會《中學概覽》✓。</td></tr>
-        <tr><td>12-18（五）</td><td>聖母書院中一至中五春季插班相傳截止 ⚠（先致電核實）；慕光英文書院仍在收表期（至 2027-03-02）⚠。</td></tr>
-        <tr><td>12-22（二）</td><td><b>孫方中書院中一／中二插班親身交表截止 ✓</b>；李兆基、元朗公立相傳同日截止 ⚠。</td></tr>
-        <tr><td>12-24 – 12-29</td><td>顏寶鈴 27/28 中一網申 12-24 23:59 截止 ✓；聖道迦南春季插班筆試 12-29 上午 ✓（申請已截止）。</td></tr>
-        <tr><td><b>2027-01-04 至 01-18</b></td><td><b>官津及參加派位直資中一自行分配學位遞交 ✓</b>（最多 2 校，不論校網，電子或紙本二選一）；跨網派位第一批至 1/4 ✓；將軍澳香島網申至 1/7 ✓、面試 1/9 ✓；賽馬會體藝中學 1/20 截止 ⚠；如同時獲直資取錄，最遲 4/8 決定是否保留 ⚠。</td></tr>
-        <tr><td>2027-01-29 起</td><td>佛教覺光法師中學春季插班相傳 1/29 截止 ⚠、聖公會聖三一堂相傳 1/15 截止 ⚠、兆基創意中四 2/15 輪次 ⚠、播道書院全年滾動至 4/30 ⚠——均先致電核實後再備材料。</td></tr>
+        <tr><td><b>12-21（一·今日）</b></td><td><b>培僑中學 26/27 中一至中五春季插班今日截止 ⚠</b>（先致電核實）；12-03 起教育局學位分配組領表已開放 ✓；準備 1/4–1/18 自行分配兩校名單，先查家校會《中學概覽》✓。</td></tr>
+        <tr><td>12-22（二）</td><td><b>孫方中書院中一／中二插班親身交表截止 ✓</b>；李兆基、元朗公立相傳同日截止 ⚠（先致電）。</td></tr>
+        <tr><td>12-24 – 12-28</td><td>顏寶鈴 27/28 中一網申 <b>12-24 23:59 截止 ✓</b>；聖道迦南春季插班筆試 12-29 上午 ✓（申請已截止）；培僑中學相傳 12-28 筆試 ⚠（先致電）。</td></tr>
+        <tr><td>12-31（四）</td><td>港青基信書院 27/28 中一第二輪相傳 12-31 23:59 截止 ⚠（先致電核實名額）。</td></tr>
+        <tr><td><b>2027-01-04 至 01-18</b></td><td><b>官津及參加派位直資中一自行分配學位遞交 ✓</b>（最多 2 校，不論校網，電子或紙本二選一）；跨網派位第一批至 1/4 ✓；將軍澳香島網申至 1/7 ✓、面試 1/9 ✓；滙基（東九龍）1/4 17:00 ⚠、基督教崇真 1/8 ⚠、庇理羅士與鄧顯 1/4–1/18 ⚠；賽馬會體藝中學 1/20 截止 ⚠；如同時獲直資取錄，最遲 4/8 決定是否保留 ⚠。</td></tr>
+        <tr><td>2027-01-09 起</td><td>將軍澳香島面試 1/09 ✓、李兆基筆試相傳 1/09 ⚠、兆基創意第 2 輪 1/11 截止 ⚠、聖公會聖三一堂相傳 1/15 截止 ⚠、佛教覺光相傳 1/29 截止 ⚠、兆基創意中四 2/15 輪次 ⚠——均先致電核實後再備材料。</td></tr>
       </tbody>
     </table>
     </div></details>
     <details class="tl-fold"><summary>備考建議（筆試／面試／下一階段）</summary>
     <div class="tl-body">
       <ul style="margin:4px 0 4px;padding-left:22px;font-size:13.5px;line-height:1.8">
-        <li>筆試以中、英、數三科為主，範圍貼近小六程度：中文重閱讀理解與短文寫作，英文重語法、閱讀與短答，數學重計算與應用題。已核實的下一場：聖道迦南 12-29（申請已截止）、將軍澳香島面試 1/09 ✓；德愛相傳 12-21 筆試、福建中學相傳 2-13 筆試、慕光中英數各一小時則仍待致電核實 ⚠。</li>
-        <li>面試多為個人面談加家長陪同（將軍澳香島 27/28 中一輪明文要求父或母陪同，面試 2027-01-09；佛教沈香林 3/6 面試；孫方中筆試後一個月內個別通知面試 ✓），準備中英文自我介紹、轉校原因、課外活動具體事例各一分鐘版本。聖公會林裘謀中學已公開面試樣本題目，可直接練。</li>
+        <li>筆試以中、英、數三科為主，範圍貼近小六程度：中文重閱讀理解與短文寫作，英文重語法、閱讀與短答，數學重計算與應用題。已核實的下一場：聖道迦南 12-29（申請已截止）、將軍澳香島面試 1/09 ✓；培僑相傳 12-28 筆試、福建中學相傳 2-13 筆試、慕光中英數各一小時則仍待致電核實 ⚠。</li>
+        <li>面試多為個人面談加家長陪同（將軍澳香島 27/28 中一輪明文要求父或母陪同，面試 2027-01-09；佛教沈香林 3/6；庇理羅士 3/13、鄧顯 2/27、聖馬可 3/6 或 3/13 均 ⚠ 待核；孫方中筆試後一個月內個別通知面試 ✓），準備中英文自我介紹、轉校原因、課外活動具體事例各一分鐘版本。聖公會林裘謀中學已公開面試樣本題目，可直接練。</li>
         <li>若孩子仍在原校就讀，維持正常上課與成績紀錄，插班結果未定前不要辦理退學。</li>
       </ul>
-      <p style="font-size:13px;margin:8px 0 0"><b>下一階段（12 月中至 2027 年 2 月）</b>：12-14 中華基金 27/28 中一截止 ✓、12-22 孫方中插班截止 ✓、12-24 顏寶鈴截止 ✓、12-29 聖道迦南筆試 ✓、2027-01-04 至 01-18 自行分配學位遞交 ✓、01-09 將軍澳香島面試 ✓、01-16 香島中學一試 ✓、02-27 聖保羅面試（校方 PDF ✓）。</p>
+      <p style="font-size:13px;margin:8px 0 0"><b>下一階段（12 月下旬至 2027 年 2 月）</b>：12-22 孫方中插班截止 ✓、12-24 顏寶鈴截止 ✓、12-29 聖道迦南筆試 ✓、12-31 港青基信第二輪 ⚠、2027-01-04 至 01-18 自行分配學位遞交 ✓、01-09 將軍澳香島面試 ✓、01-16 香島中學一試 ✓、02-27 鄧顯面試 ⚠、02-27 聖保羅面試（校方 PDF ✓）。</p>
     </div></details>
     <div class="nextstep" id="admissionWeeklyNext">
       <h4>看完本週清單：下一步去哪</h4>
@@ -3383,11 +3456,7 @@ INTR_QBANK.forEach(function(q,i){q.a=INTR_SAMPLES[i]||'';});
       </div>
     </div>
   </div>
-  </details>
-  </details>
 
-<details class="tl-fold tl-gsec">
-    <summary>🎓 申請時間線：中學插班（2027.9 入中一）</summary>
     <div class="tl-body">
       <p class="tip">適用以 9 月入學為主批、1 月春季為備選。具體日期以教育局及各校官網當年公告為準。<b>兩張表看完後，最下面有「三步定位」</b>——按孩子學段與身份到手時間，找到你這個月該做的那一行。</p>
 
@@ -3619,14 +3688,14 @@ INTR_QBANK.forEach(function(q,i){q.a=INTR_SAMPLES[i]||'';});
       </details>
       <details class="gcard fold">
         <summary>🚌 校車 / 保姆車怎麼回事（跨境交通現實）</summary>
-        <p>① <b>校巴/保姆車不是學校配套</b>：由私營營辦商按線路經營，跨境校巴在北區體系成熟（坊間常見營辦商如葉太、禮姨、菁荭等——坊間整理，2026-10-27 核對，線路與營辦商每年變動）。<b>申請一般在每年 5–6 月</b>，錯過要等補位。</p>
+        <p>① <b>校巴/保姆車不是學校配套</b>：由私營營辦商按線路經營，跨境校巴在北區體系成熟（坊間常見營辦商如葉太、禮姨、菁葒等——坊間整理，2026-10-27 核對，線路與營辦商每年變動）。<b>申請一般在每年 5–6 月</b>，錯過要等補位。</p>
         <p>② <b>中學階段的現實</b>：北區中學的跨境生絕大多數<b>自行搭東鐵通勤</b>（羅湖/落馬洲 → 上水/粉嶺，1–2 站）；中學保姆車線路遠少於小學，某校有沒有線路、上車點在哪、費用多少，要<b>逐校電話校務處問</b>（連同叩門一起問最省事）——下兩表已附各校電話，可直接點撥。</p>
         <p>③ <b>大埔（東鐵沿線）</b>：粉嶺再一站即太和，鐵路通勤可控；保姆車線路更少，以東鐵為主——所以下表每所都標了「近東鐵站」（依地址所在社區估算）。</p>
         <p class="src">來源：hk-placement 知識庫 v0.2（2026-10-27）＋ 校務處諮詢慣例整理；線路/費用/集合點以學校及營辦商當年公布為準。</p>
       </details>
       <details class="gcard warn fold">
         <summary>本家庭叩門總邏輯（身份 2027.6 到手的家庭先看這個）</summary>
-        <p>孩子身份預計 <b>2027 年 6 月到手</b>，意味著：① 2027.1.4–1.18 自行分配窗口＝錯過（須遞交時已持身份）；② 5 月前所有主申請＝錯過；③ 唯一現實路徑＝兩條並行——<b>A. 2027.7.6 放榜後叩門</b>（黃金期 7.6–7.9，官津每班約 1 個留班位）＋ <b>B. 教育局途徑三</b>（新來港兒童資助中一，2027.5–8 月登記，分批 7.6/7 月底/8 月中出結果，兜底不會沒書讀）；④ 直資僅心誠一所（風采經 2026-10-31 教育局收費證明書勘誤為資助、免學費僅堂費 $340/年，走官津派位窗口），不存在「身份到手即報第一批占位」紅利。</p>
+        <p>孩子身份預計 <b>2027 年 6 月到手</b>，意味著：① 2027.1.4–1.18 自行分配窗口＝錯過（須遞交時已持身份）；② 5 月前所有主申請＝錯過；③ 唯一現實路徑＝兩條並行——<b>A. 2027.7.6 放榜後叩門</b>（黃金期 7.6–7.9，官津每班約 1 個留班位）＋ <b>B. 教育局途徑三</b>（新來港兒童資助中一，2027.5–8 月登記，分批 7.6/7 月底/8 月中出結果，兜底不會沒書讀）；④ 直資僅心誠一所（風采經 2026-10-31 教育局收費證明書勘誤為資助、免學費僅堂費 $340/年，走官津派位窗口），不存在「身份到手即報第一批佔位」紅利。</p>
       </details>
       <details class="gcard fold" open>
         <summary>本家庭擇校分檔表（20 所 · 衝刺／穩妥／墊底 · 非官方 Band）</summary>
@@ -3780,7 +3849,7 @@ INTR_QBANK.forEach(function(q,i){q.a=INTR_SAMPLES[i]||'';});
             <tr><td><a href="https://www.blmcss.edu.hk/main/zh_tw/site/view?name=S1+Admission+2026%2F27" target="_blank" rel="noopener">浸信會呂明才中學</a></td><td>沙田站</td><td>參加派位</td><td>1B</td><td>英中；CHSC 載中四至中六堂費 $340、特別用途費 $1,240（2026/27 或調整）；資訊日 2026-11-14 已過</td></tr>
             <tr><td><a href="https://www.stmc.edu.hk/content.php?wid=108" target="_blank" rel="noopener">沙田循道衛理中學</a></td><td>車公廟站步行約10–15分</td><td>參加派位</td><td>1B–2A</td><td>全英授課；<b>中一叩門位放榜日 08:30–16:30 親交校務處</b>；選校講座 2026-12-05 需先取票（11-18 起）</td></tr>
             <tr><td><a href="https://www.skhtst.edu.hk/2026/11/application-for-secondary-one-discretionary-places-dp-september-2027-admission-%e7%94%b3%e8%ab%8b%e4%b8%ad%e4%b8%80%e8%87%aa%e8%a1%8c%e5%88%86%e9%85%8d%e5%ad%b8%e4%bd%8d-2027%e5%b9%b49%e6%9c%88/" target="_blank" rel="noopener">聖公會曾肇添中學</a></td><td>沙田站一帶</td><td>參加派位</td><td>1A–1B</td><td>英中；自行分配 50；面試 2027-03-06（粵＋英）；遞交 2027-01-04～01-18；官網導航 JS 渲染，入學頁請用直連</td></tr>
-            <tr><td><a href="https://www.puikiu.edu.hk/tc/news_detail.php?id=330" target="_blank" rel="noopener">培僑書院</a></td><td>大圍站</td><td><b>不參加派位</b></td><td>1B</td><td>官網遷 puikiu.edu.hk；學費（2026/27）本地中一至三 HK$34,280／<b>非本地 HK$110,506</b>；<b>简介會 2026-12-12，登記 12-11 13:00 截止</b></td></tr>
+            <tr><td><a href="https://www.puikiu.edu.hk/tc/news_detail.php?id=330" target="_blank" rel="noopener">培僑書院</a></td><td>大圍站</td><td><b>不參加派位</b></td><td>1B</td><td>官網遷 puikiu.edu.hk；學費（2026/27）本地中一至三 HK$34,280／<b>非本地 HK$110,506</b>；<b>簡介會 2026-12-12，登記 12-11 13:00 截止</b></td></tr>
             <tr><td><a href="https://www.ltfc.edu.hk/Website/index.php/admission/s1-admission-2027-2028.html" target="_blank" rel="noopener">林大輝中學</a></td><td>屯馬線第一城站</td><td><b>不參加派位</b></td><td>2C</td><td>英中、體育見長；學費（2026/27）本地 S1 HK$54,150／<b>非本地 S1 HK$130,376</b>；2027/28 S1 申請自 2026-11-16 起</td></tr>
           </tbody>
         </table>
@@ -3879,7 +3948,7 @@ INTR_QBANK.forEach(function(q,i){q.a=INTR_SAMPLES[i]||'';});
           <tbody>
             <tr><td><b>59S</b> 專線小巴<br><span style="color:#5d6572;font-weight:400">上水站 ↔ 香園圍口岸</span></td><td>上水站總站上車；途經石湖墟、文錦渡路、蓮麻坑路、打鼓嶺警署，直達口岸</td><td><b>HK$9.9</b></td><td>06:30–21:00<br>班次 3–8 分鐘（最密）</td><td><b>近上水站 13 所</b>（首選檔）：落車即步行／短程保姆車可達</td></tr>
             <tr><td><b>B7</b> 城巴<br><span style="color:#5d6572;font-weight:400">上水（寶運路）↔ 香園圍口岸</span></td><td><b>經粉嶺站 A2 出口</b>（另有粉嶺站 ↔ 口岸短途班次）；上水端在寶運路，非站內</td><td><b>HK$11.3</b><br><span style="font-weight:400;color:#5d6572">即日回程 $10.5</span></td><td>06:20–21:00<br>班次 15–20 分鐘；全程約 37 分鐘</td><td><b>近粉嶺站 14 所</b>（常規檔，含皇后山 2 所）；在粉嶺站 A2 落車最順</td></tr>
-            <tr><td><b>79K</b> 九巴<br><span style="color:#5d6572;font-weight:400">彩石邨 ↔ 打鼓嶺（蓮塘口岸）</span></td><td>打鼓嶺松園下，落車後仍須步行／轉車</td><td>HK$6.9</td><td>約 15–30 分鐘一班</td><td>打鼓嶺／沙頭角一帶<b>偏远 3 所</b>：平但繞，通常直接保姆車更實際</td></tr>
+            <tr><td><b>79K</b> 九巴<br><span style="color:#5d6572;font-weight:400">彩石邨 ↔ 打鼓嶺（蓮塘口岸）</span></td><td>打鼓嶺松園下，落車後仍須步行／轉車</td><td>HK$6.9</td><td>約 15–30 分鐘一班</td><td>打鼓嶺／沙頭角一帶<b>偏遠 3 所</b>：平但繞，通常直接保姆車更實際</td></tr>
           </tbody>
         </table>
       </div>
@@ -3903,7 +3972,7 @@ INTR_QBANK.forEach(function(q,i){q.a=INTR_SAMPLES[i]||'';});
       <span class="chip" data-m="bil">雙語 1</span>
       <span class="chip" data-ns="su">🚐 近上水站 13</span>
       <span class="chip" data-ns="fl">🚌 近粉嶺站 14</span>
-      <span class="chip" data-ns="far">⚠️ 偏远 3</span>
+      <span class="chip" data-ns="far">⚠️ 偏遠 3</span>
     </div>
     <p class="tip" style="margin:4px 0 10px">檔位＝跨境通勤便利粗分（依已核實地址推算，非官方）：首選＝上水市區（羅湖 1 站，步行/短保姆車可及）｜常規＝粉嶺/聯和墟/皇后山（東鐵 2 站）｜偏遠＝鄉郊/邊境（須保姆車）。點 chips 可疊加單選篩選。</p>
     <div class="scroll-x">
@@ -3937,9 +4006,9 @@ INTR_QBANK.forEach(function(q,i){q.a=INTR_SAMPLES[i]||'';});
           <tr data-m="81 t2" data-ns="fl"><td class="tier2">常規</td><td>寶血會培靈學校</td><td>資助</td><td>中文（粵）</td><td>81網 · 粉嶺安樂村安樂門街13號</td><td>宗教·天主教</td><td><a href="tel:26756617">2675 6617</a></td><td style="color:#0b6e5c;font-size:12px">粉嶺站（B7）</td></tr>
           <tr data-m="81 t2 bil" data-ns="fl"><td class="tier2">常規</td><td>東華三院曾憲備小學</td><td>資助</td><td><b>雙語（中英並重）</b></td><td>81網 · 粉嶺龍馬路53號（皇后山）</td><td>2021創校，<b>中英並重雙語教學</b></td><td><a href="tel:23709811">2370 9811</a></td><td style="color:#a33;font-size:12px">粉嶺站·須接駁</td></tr>
           <tr data-m="81 t2" data-ns="fl"><td class="tier2">常規</td><td>救世軍中原慈善基金皇后山學校</td><td>資助</td><td>中文（粵）</td><td>81網 · 粉嶺龍峻路2號（皇后山）</td><td>宗教·基督教｜2021創校新校</td><td><a href="tel:31510323">3151 0323</a></td><td style="color:#a33;font-size:12px">粉嶺站·須接駁</td></tr>
-          <tr data-m="81 t3 pth" data-ns="far"><td class="tier3">偏遠</td><td>打鼓嶺嶺英公立學校</td><td>資助</td><td>普教中（部分）</td><td>81網 · 打鼓嶺週田村</td><td>邊境鄉郊小校，普教中（部分班）；跨境通勤須保姆車</td><td><a href="tel:26740538">2674 0538</a></td><td style="color:#a33;font-size:12px">偏远·保姆車</td></tr>
-          <tr data-m="83 t3" data-ns="far"><td class="tier3">偏遠</td><td>福德學社小學</td><td>資助</td><td>中文（粵）</td><td>83網 · 沙頭角山咀村</td><td>沙頭角邊境，通勤遠</td><td><a href="tel:26742120">2674 2120</a></td><td style="color:#a33;font-size:12px">偏远·保姆車</td></tr>
-          <tr data-m="83 t3 pth" data-ns="far"><td class="tier3">偏遠</td><td>沙頭角中心小學</td><td>資助</td><td>普教中（部分）</td><td>83網 · 沙頭角墟第四區</td><td>普教中（部分班）；沙頭角屬邊境禁區範圍</td><td><a href="tel:26749080">2674 9080</a></td><td style="color:#a33;font-size:12px">偏远·保姆車</td></tr>
+          <tr data-m="81 t3 pth" data-ns="far"><td class="tier3">偏遠</td><td>打鼓嶺嶺英公立學校</td><td>資助</td><td>普教中（部分）</td><td>81網 · 打鼓嶺週田村</td><td>邊境鄉郊小校，普教中（部分班）；跨境通勤須保姆車</td><td><a href="tel:26740538">2674 0538</a></td><td style="color:#a33;font-size:12px">偏遠·保姆車</td></tr>
+          <tr data-m="83 t3" data-ns="far"><td class="tier3">偏遠</td><td>福德學社小學</td><td>資助</td><td>中文（粵）</td><td>83網 · 沙頭角山咀村</td><td>沙頭角邊境，通勤遠</td><td><a href="tel:26742120">2674 2120</a></td><td style="color:#a33;font-size:12px">偏遠·保姆車</td></tr>
+          <tr data-m="83 t3 pth" data-ns="far"><td class="tier3">偏遠</td><td>沙頭角中心小學</td><td>資助</td><td>普教中（部分）</td><td>83網 · 沙頭角墟第四區</td><td>普教中（部分班）；沙頭角屬邊境禁區範圍</td><td><a href="tel:26749080">2674 9080</a></td><td style="color:#a33;font-size:12px">偏遠·保姆車</td></tr>
         </tbody>
       </table>
     </div>
@@ -3957,7 +4026,7 @@ INTR_QBANK.forEach(function(q,i){q.a=INTR_SAMPLES[i]||'';});
   <div class="wrap" id="docsView" style="display:none">
     <div class="gsec">
 
-      <!-- ===== v2.73 可打印逐校详档 PDF（北區＋大埔） ===== -->
+      <!-- ===== v2.73 可打印逐校詳檔 PDF（北區＋大埔） ===== -->
       <div class="gcard" id="printPackCard" style="border:1.5px solid #1f4e79;background:#f4f8fc">
         <h3>🖨️ 可打印：逐校詳檔（按 Band 排名）</h3>
         <p>把「擇校分檔」表的學校，按 Band 參考由高至低排好，每校一頁：基本資料、中一收生準則與比重、學費、班級師資、課程與設施、聯絡方式。資料取自《中學概覽 2025/2026》（學校提供及核實），Band 為非官方參考。點一下存到本機，可直接 A4 列印。</p>
@@ -4248,7 +4317,7 @@ INTR_QBANK.forEach(function(q,i){q.a=INTR_SAMPLES[i]||'';});
 <div id="cnschPrintSheet" class="en-print"></div> <div id="qzPrintSheet" class="en-print"></div>
 <div id="cnpsPrintSheet" class="en-print"></div>
 
-<!-- v1.48 悬浮咨询 -->
+<!-- v1.48 懸浮諮詢 -->
 <div id="ctaFab"><button id="ctaFabBtn">💬 加微信 · 進插班群</button></div>
 <!-- v1.81 反饋牆：全局浮動入口 + 彈窗。數據存雲資料庫（公開可讀、僅可插入），
      所以「大家看到」是跨裝置跨訪客的；不可用域降級為引導加微信。 -->
@@ -56687,6 +56756,197 @@ J:[
  ]
 }};
 
+/* v2.81：P5 的 C／H／I 各補 5 篇本站原創，令 10 套卷三類篇章各自零重複。
+   全部原創編寫，零第三方試卷原文、零真實校名、零外鏈。 */
+EXAM_QBANK.P5.C = EXAM_QBANK.P5.C.concat([
+ {s:'Last Saturday, our class (e.g.) cleaned (clean) the school garden. Mr Ho (1) {0} (give) each group a bin and a pair of gloves. Ivy (2) {1} (pull) out the weeds while Ken (3) {2} (sweep) the path. By eleven o\u2019clock, we (4) {3} (finish) the job and the garden (5) {4} (look) much tidier. Miss Chan (6) {5} (take) a group photo for our class blog. Since then, I (7) {6} (volunteer) for every clean-up day. Next month, our school (8) {7} (plant) twenty new trees along the fence. We (9) {8} (water) them every afternoon, and I am sure they (10) {9} (grow) tall one day.',
+  a:[['gave'],['pulled'],['was sweeping','swept'],['finished','had finished'],['looked'],['took'],['have volunteered','\u2019ve volunteered'],['will plant','is going to plant'],['will water','water'],['will grow']]},
+ {s:'My cousin Emily (e.g.) lives (live) in Edinburgh. She (1) {0} (be) eleven years old and she (2) {1} (go) to a small school near her home. Last winter, she (3) {2} (visit) us in Hong Kong and we (4) {3} (take) her to Ocean Park. She (5) {4} (never see) such a crowded place before! At the moment, she (6) {5} (learn) Chinese on an app every evening. Her teacher says she (7) {6} (speak) quite well already. Tomorrow, she (8) {7} (send) me a photo of her snowman. I (9) {8} (write) back as soon as I get it. We (10) {9} (meet) again next summer.',
+  a:[['is'],['goes'],['visited'],['took'],['had never seen','never saw'],['is learning','learns'],['speaks','has spoken'],['will send','is going to send'],['will write','am going to write'],['will meet','are going to meet']]},
+ {s:'The school magazine (e.g.) came (come) out last Friday. Before that, the editors (1) {0} (collect) photos for two weeks. Kitty (2) {1} (design) the front page while Ben (3) {2} (write) the sports report. When the printer (4) {3} (arrive), we (5) {4} (already finish) all the pages. Mr Yiu (6) {5} (smile) when he saw the first copy. Everyone (7) {6} (want) to take one home, so we (8) {7} (queue) outside the office. I (9) {8} (keep) my copy in my school bag ever since. Next term, we (10) {9} (make) a special issue about Hong Kong festivals.',
+  a:[['had collected','collected'],['designed'],['was writing','wrote'],['arrived'],['had already finished','already finished'],['smiled'],['wanted'],['queued','lined up'],['have kept','\u2019ve kept'],['will make','are going to make']]},
+ {s:'Uncle Tony (e.g.) has (have) a small pet shop in Wan Chai. Every Saturday, he (1) {0} (open) the shop at ten and (2) {1} (clean) the cages before lunch. The parrot (3) {2} (say) \u201cGood morning\u201d to every customer. Last month, a family (4) {3} (adopt) a white rabbit from the shop. They (5) {4} (send) us a photo of it yesterday. Since then, the little girl (6) {5} (visit) the shop three times. Right now, Tony (7) {6} (feed) the goldfish and I (8) {7} (help) him count the bags of food. Next week, we (9) {8} (take) the parrot to a pet show. I hope it (10) {9} (win) a prize!',
+  a:[['opens'],['cleans'],['says'],['adopted'],['sent'],['has visited','\u2019s visited'],['is feeding','feeds'],['am helping','help'],['will take','are going to take'],['wins','will win']]},
+ {s:'Next Monday, our grade (e.g.) will start (start) a two-week \u201cGreen School\u201d project. Each class (1) {0} (choose) one topic to study. My group (2) {1} (look) at food waste in the canteen. We (3) {2} (interview) the canteen staff on Wednesday and (4) {3} (record) how much food is thrown away. Miss Leung (5) {4} (ask) us to make a poster for the corridor. My friend Sam (6) {5} (draw) the pictures while I (7) {6} (write) the captions. At the end of the project, every group (8) {7} (give) a short talk in the hall. I (9) {8} (practise) my talk this weekend, and I think we (10) {9} (learn) a lot from it.',
+  a:[['will choose','chooses'],['will look','is going to look'],['will interview','interview'],['will record','record'],['will ask','asks'],['will draw','is going to draw'],['will write','am going to write'],['will give','gives'],['will practise','am going to practise'],['will learn','learn']]}
+]);
+
+EXAM_QBANK.P5.H = EXAM_QBANK.P5.H.concat([
+ {title:'The Community Garden',
+  s:'Last year, an empty corner near our school became a community garden. Twenty families shared the small plots and took turns to water the plants. Every Sunday, volunteers met at seven in the morning. Some brought seeds; others brought tools or old newspapers to keep the weeds down.<br>My favourite plot belongs to Mrs Pang. She grows cherry tomatoes and strawberries there. Last month, she picked enough tomatoes for the whole class to taste. They were small but sweeter than the ones in the supermarket.<br>The garden also teaches us to save water. We collect rainwater in big barrels and use it on dry days. Nobody throws away a plastic bottle now \u2014 we cut them into little plant pots.<br>Our teacher says the garden is more than a place to grow food. It is a place where neighbours talk to one another again.',
+  mc:[{q:'How often did the volunteers meet?',opts:['Every day','Every Sunday','Once a month','Every summer'],a:1},
+      {q:'Why does the garden use big barrels?',opts:['To store tools','To collect rainwater','To make plant pots','To keep the weeds down'],a:1}],
+  open:[{q:'What did Mrs Pang grow in her plot?',keys:['tomatoes','strawberries'],model:'She grew cherry tomatoes and strawberries.'},
+        {q:'What does the teacher say the garden does for neighbours?',keys:['talk'],model:'It gives neighbours a place to talk to one another again.'}],
+  fill:{q:'The families took turns to {0} the plants.',a:[['water']]}},
+ {title:'The Little Free Library',
+  s:'There is a wooden box outside Flat 3B in our building. It looks like a tiny house with a green roof and a glass door. On the door there is a sign: \u201cTake a book, leave a book.\u201d<br>The box was built by Mr Ho, a retired teacher who lives on the same floor. He was sad to see children in the estate reading less, so he filled the box with old storybooks from his own shelf. Now anyone can open the door and choose a book for free.<br>Last Saturday, I took out a book about space and left a comic in its place. On Monday, a note was waiting inside: \u201cThanks for the comic! Try the space book \u2014 the pictures are amazing.\u201d It was written by a girl from Grade Four.<br>Mr Ho keeps a notebook in the box. People write down what they have read. After six months, the notebook is full, and there is a waiting list for popular books.',
+  mc:[{q:'Who built the little library?',opts:['A Grade Four girl','A retired teacher','The building manager','A group of neighbours'],a:1},
+      {q:'What should you do when you take a book?',opts:['Pay five dollars','Leave a book','Return it the next day','Write your name on the door'],a:1}],
+  open:[{q:'What was in the note the writer found on Monday?',keys:['comic','space'],model:'It was a thank-you note for the comic and a recommendation to read the space book.'},
+        {q:'What does Mr Ho keep in the box?',keys:['notebook'],model:'He keeps a notebook for people to write down what they have read.'}],
+  fill:{q:'The sign on the door says \u201cTake a book, {0} a book.\u201d',a:[['leave']]}},
+ {title:'A Visit to the Fire Station',
+  s:'Last Thursday, our class visited the fire station in Shek Mun. We arrived at nine and put on yellow helmets that were much too big for us. A fireman called Uncle Ben showed us the big red truck.<br>\u201cThis truck carries water and a ladder,\u201d he said. \u201cThe ladder can reach the tenth floor.\u201d He let us sit in the driver\u2019s seat, and nobody wanted to get out.<br>Then we saw a pile of equipment: a thick hose, a bright torch, a small axe and a mask. Uncle Ben explained why every firefighter must check the mask before entering a smoky room. \u201cYou cannot see, so you must trust your partner,\u201d he said.<br>Before we left, each of us got a small sticker with a picture of a helmet. On the bus back to school, Kitty said she wanted to be a firefighter one day. I think the helmet alone was enough to convince her.',
+  mc:[{q:'How high can the ladder reach?',opts:['The third floor','The fifth floor','The tenth floor','The twentieth floor'],a:2},
+      {q:'Why must firefighters check the mask before entering a smoky room?',opts:['Because the mask is heavy','Because they cannot see and must trust their partner','Because the mask has a sticker','Because the truck is red'],a:1}],
+  open:[{q:'What did the students put on when they arrived?',keys:['helmets'],model:'They put on yellow helmets that were too big for them.'},
+        {q:'What did Kitty want to do after the visit?',keys:['firefighter'],model:'She wanted to become a firefighter one day.'}],
+  fill:{q:'The fire truck carries water and a {0} .',a:[['ladder']]}},
+ {title:'Rooftop Farms in Hong Kong',
+  s:'On the roof of a shopping centre in Kowloon, there are rows of green lettuce growing in long white boxes. This is a rooftop farm \u2014 a garden built on top of a building.<br>Rooftop farms are becoming popular in Hong Kong because land is expensive and hard to find. The boxes are light, so they do not put too much weight on the roof. Drip pipes give each plant a little water, and a thin net keeps the strong sun away.<br>The farm near my home grows lettuce, basil and cherry tomatoes. Every Saturday, volunteers help harvest the vegetables. Some of the harvest goes to a nearby old people\u2019s home; the rest is sold at a small stall downstairs.<br>\u201cYou do not need a field to grow food,\u201d the farm manager told our class. \u201cYou just need a roof, some boxes and people who care.\u201d Last month, our school started its own rooftop box with three kinds of herbs.',
+  mc:[{q:'Why are rooftop farms popular in Hong Kong?',opts:['Because roofs are always empty','Because land is expensive and hard to find','Because lettuce grows only on roofs','Because nets are free'],a:1},
+      {q:'What happens to part of the harvest?',opts:['It is thrown away','It is sold to a restaurant','It goes to an old people\u2019s home','It is kept for the next season'],a:2}],
+  open:[{q:'How do the farms water the plants and protect them from the sun?',keys:['drip','net'],model:'Drip pipes give water and a thin net keeps the strong sun away.'},
+        {q:'What did the school start last month?',keys:['rooftop','herbs'],model:'It started its own rooftop box with three kinds of herbs.'}],
+  fill:{q:'The boxes are {0} , so they do not put too much weight on the roof.',a:[['light']]}},
+ {title:'The Hong Kong Book Fair',
+  s:'Every July, thousands of people visit the Hong Kong Book Fair at the Convention and Exhibition Centre. The halls are busy from morning to evening, and many visitors carry heavy bags of books by the time they leave.<br>My family goes every year. My mother looks for cookery books, my father queues at a stall for a new novel, and I head straight for the comic section. Last year, I bought a set of detective stories with my own pocket money.<br>The fair is not only about buying books. Writers come to talk about their work, and there are storytelling sessions for younger children. If you are lucky, you can meet the person who wrote your favourite book and get a signature on the first page.<br>My mother has one rule: we must finish the books we buy before the next fair. That is why I am reading two detective stories this summer \u2014 and enjoying every page.',
+  mc:[{q:'Where is the Hong Kong Book Fair held?',opts:['In a school hall','At the Convention and Exhibition Centre','In a rooftop garden','At a wet market'],a:1},
+      {q:'What is the mother\u2019s rule?',opts:['Buy only one book','Read only comics','Finish the books before the next fair','Never queue at a stall'],a:2}],
+  open:[{q:'What did the writer buy with his or her own pocket money?',keys:['detective'],model:'He or she bought a set of detective stories.'},
+        {q:'What can visitors do besides buying books?',keys:['talk','storytelling'],model:'They can listen to writers talk about their work and join storytelling sessions.'}],
+  fill:{q:'Many visitors carry heavy {0} of books when they leave.',a:[['bags']]}}
+]);
+
+EXAM_QBANK.P5.I = EXAM_QBANK.P5.I.concat([
+ {title:'School Art Competition',
+  s:'The Art Club is holding a poster competition for P.4 to P.6 students.<br><b>Theme:</b> \u201cA Greener Hong Kong\u201d<br><b>Size:</b> A3 paper, any colour<br><b>Deadline:</b> Hand in your poster to the Art Room before 4:00 p.m. on Friday, 6th November.<br><b>Prizes:</b> First \u2014 watercolour paints; second \u2014 a sketch book; third \u2014 coloured pencils.<br>Write your name and class on the back of your work. Winning posters will be shown in the school corridor for one month. Ask Miss Leung if you have questions.',
+  mc:[{q:'What is the theme of the competition?',opts:['A Greener Hong Kong','My Favourite Food','School Sports Day','A Rainy Day'],a:0},
+      {q:'What size paper should students use?',opts:['A4','A3','A2','Any size'],a:1},
+      {q:'When must posters be handed in?',opts:['Before 4:00 p.m. on 6th November','At 8:00 a.m. on 6th November','Before 4:00 p.m. on 16th November','On the last day of term'],a:0},
+      {q:'Where will winning posters be shown?',opts:['In the library','In the school corridor','On the playground','In the canteen'],a:1}],
+  open:[{q:'What should students write on the back of their work?',keys:['name','class'],model:'They should write their name and class on the back.'},
+        {q:'What is the first prize?',keys:['watercolour'],model:'A set of watercolour paints.'}]},
+ {title:'Lost Umbrella Notice',
+  s:'A black umbrella with a curved wooden handle was found in the school library on Tuesday afternoon.<br><b>Where:</b> Beside the newspaper shelf, near the window.<br><b>How to claim:</b> Go to the General Office before assembly and describe the handle. A blue school bag was found at the same time.<br>Unclaimed items will be given to charity after two weeks. Please write your name and class on your umbrella and bag so we can return them quickly.',
+  mc:[{q:'Where was the umbrella found?',opts:['In the canteen','Beside the newspaper shelf','On the playground','At the school gate'],a:1},
+      {q:'When can the owner claim it?',opts:['After school on Friday','Before assembly','At lunchtime','Any time on Saturday'],a:1},
+      {q:'What happens to unclaimed items after two weeks?',opts:['They are sold','They are kept for a year','They are given to charity','They are put in the library'],a:2},
+      {q:'What should students write on their things?',opts:['Their name and class','Their phone number','Their home address','Their teacher\u2019s name'],a:0}],
+  open:[{q:'How can the owner prove the umbrella is theirs?',keys:['handle'],model:'They can describe the curved wooden handle.'},
+        {q:'What other item was found at the same time?',keys:['blue','bag'],model:'A blue school bag was found at the same time.'}]},
+ {title:'After-school Coding Club',
+  s:'The Coding Club starts again on Monday, 12th January, in the computer room.<br><b>Time:</b> 3:30 p.m. to 4:30 p.m. every Monday and Wednesday.<br><b>Who:</b> P.5 and P.6 students who can use a keyboard.<br><b>What we will do:</b> Learn to make a simple game and a mini website.<br><b>Bring:</b> Your own notebook. A parent must sign the permission form and return it to Mr Ng by Friday, 9th January.<br>Only twenty places are available. If more than twenty students apply, we will draw lots.',
+  mc:[{q:'On which days does the club meet?',opts:['Monday and Wednesday','Tuesday and Thursday','Friday only','Every day'],a:0},
+      {q:'How long is each session?',opts:['Thirty minutes','One hour','Two hours','All afternoon'],a:1},
+      {q:'When must the permission form be returned?',opts:['By 9th January','By 12th January','On 9th February','At the first session'],a:0},
+      {q:'What will students learn to make?',opts:['A poster and a video','A simple game and a mini website','A model bridge','A storybook'],a:1}],
+  open:[{q:'What should students bring to the club?',keys:['notebook'],model:'They should bring their own notebook.'},
+        {q:'What happens if too many students apply?',keys:['lots','twenty'],model:'They will draw lots because only twenty places are available.'}]},
+ {title:'Parent-Child Sports Day',
+  s:'Our school will hold a Parent-Child Sports Day on Saturday, 24th May, at the school playground.<br><b>Time:</b> 9:00 a.m. to 12:00 noon. Please arrive at 8:40 a.m. to register.<br><b>Games:</b> three-legged race, beanbag throw, skipping challenge and a family relay.<br><b>What to bring:</b> Sports clothes, a water bottle and a hat. Sunscreen is recommended.<br>Each family may join two games. Parents must stay with their children throughout the event. In case of rain, the day will be moved to 31st May.',
+  mc:[{q:'What time should families arrive to register?',opts:['8:40 a.m.','9:00 a.m.','10:00 a.m.','12:00 noon'],a:0},
+      {q:'How many games may each family join?',opts:['One','Two','Three','All four'],a:1},
+      {q:'What should families bring?',opts:['A picnic lunch and a ball','Sports clothes, water and a hat','A tent and a radio','Umbrellas and textbooks'],a:1},
+      {q:'When will the event happen if it rains?',opts:['It will be cancelled','On 31st May','The next Saturday morning','In the school hall'],a:1}],
+  open:[{q:'Must a parent stay with the child during the event?',keys:['yes','stay'],model:'Yes. Parents must stay with their children throughout the event.'},
+        {q:'Name one game in the notice.',keys:['relay','skipping','beanbag','three-legged'],model:'They can join the three-legged race, beanbag throw, skipping challenge or family relay.'}]},
+ {title:'Summer Reading Challenge',
+  s:'The school library is running a Summer Reading Challenge from 1st July to 31st August.<br><b>How to join:</b> Borrow at least six books and record each one in your reading passport.<br><b>Rewards:</b> six books \u2014 a bookmark; ten books \u2014 a free ice cream ticket; fifteen books \u2014 a new storybook and your name on the library wall.<br><b>Book talk:</b> Bring your favourite book to the library on 5th September and tell other students about it in two minutes.<br>Reading passports are available at the library counter now. Ask Miss Chan if you want to join as a volunteer helper.',
+  mc:[{q:'How long does the challenge last?',opts:['One week','One month','Two months','Three months'],a:2},
+      {q:'What do you get after reading ten books?',opts:['A bookmark','A free ice cream ticket','A new storybook','A pencil case'],a:1},
+      {q:'Where can students get a reading passport?',opts:['At the library counter','From Miss Chan at the gate','In the canteen','From a volunteer helper'],a:0},
+      {q:'What happens on 5th September?',opts:['The library closes','Students give a two-minute book talk','The challenge starts','A prize ceremony is held'],a:1}],
+  open:[{q:'What must students do to join the challenge?',keys:['six','passport'],model:'They must borrow at least six books and record each one in a reading passport.'},
+        {q:'What is the reward for fifteen books?',keys:['storybook','wall'],model:'A new storybook and their name on the library wall.'}]}
+]);
+
+/* v2.87：P6 的 C／H／I 各補 5 篇本站原創，與 P5 獨立選題，零重複。 */
+EXAM_QBANK.P6.C = EXAM_QBANK.P6.C.concat([
+ {s:'The school Drama Club (e.g.) started (start) last September. Since then, it (1) {0} (put) on three shows. The members (2) {1} (practise) twice a week in the school hall. Last month, they (3) {2} (perform) a short play about saving water. While the actors (4) {3} (act) on stage, the backstage team (5) {4} (change) the scenery quietly. I (6) {5} (join) the club two months ago and I (7) {6} (never act) in front of an audience before. Next term, we (8) {7} (write) our own script. Our teacher says we (9) {8} (need) more volunteers for the lighting team. If you (10) {9} (be) interested, come to the hall on Friday.',
+  a:[['has put','put'],['practise','have practised'],['performed'],['were acting','acted'],['was changing','changed'],['joined'],['have never acted','never acted'],['will write','are going to write'],['need'],['are']]},
+ {s:'Grandpa (e.g.) has (have) a small vegetable garden on the roof of his building. He (1) {0} (grow) tomatoes and beans there for over twenty years. Every morning, he (2) {1} (check) the soil and (3) {2} (water) the plants by hand. Last summer, a heavy storm (4) {3} (break) three of his tomato plants. He (5) {4} (not lose) heart though. He (6) {5} (build) a small wooden frame the very next week, and now the plants (7) {6} (climb) up it happily. Yesterday, he (8) {7} (give) me a basket of beans. This weekend, I (9) {8} (help) him build a compost box. I hope the beans (10) {9} (taste) even sweeter next year.',
+  a:[['grows'],['checks'],['waters'],['broke'],['did not lose','didn\\u2019t lose'],['built'],['are climbing','climb'],['gave'],['will help','am going to help'],['will taste','taste']]},
+ {s:'Our school newspaper (e.g.) comes (come) out on the last Friday of every month. A team of twelve students (1) {0} (write) all the articles, and Mr Yiu (2) {1} (check) each one before printing. Last issue, our reporter Amy (3) {2} (interview) the school caretaker about the new garden. While she (4) {3} (take) notes, the caretaker (4) {4} (show) her the compost bins. The article (5) {5} (be) so popular that the library (6) {6} (receive) three letters from readers. Next month, we (7) {7} (add) a page about pocket money. I (8) {8} (write) a short article about saving for a new bicycle. If you (9) {9} (have) a story to share, come to Room 204 after school.',
+  a:[['write'],['checks'],['interviewed'],['was taking','took'],['was showing','showed'],['was'],['received'],['will add','are going to add'],['am writing','will write'],['have']]},
+ {s:'The Green Team (e.g.) was (be) formed two years ago to cut waste at school. Since then, the students (1) {0} (collect) over three thousand cans and bottles. Every Tuesday, they (2) {1} (sort) the rubbish in the basement and (3) {2} (record) the weight in a notebook. Last term, the team (4) {3} (win) an award from the district council. When the principal (5) {4} (announce) the news, the whole hall (5) {5} (cheer). At the moment, the members (6) {6} (design) new signs for the recycling corner. Next month, each class (7) {7} (get) a small bin for used paper. We believe we (8) {8} (save) even more if everyone joins in. The school (9) {9} (be) proud of what we have done so far.',
+  a:[['have collected','collected'],['sort'],['record'],['won'],['announced'],['cheered'],['are designing','design'],['will get','gets'],['will save','save'],['is']]},
+ {s:'Next Friday, our school (e.g.) will hold (hold) a talent show in the hall. Twenty students (1) {0} (take) part in the final round. My friend Kelly (2) {1} (play) the violin while I (3) {2} (sing) an English song. The music teacher (4) {3} (help) us practise since last month. Backstage, a group of volunteers (5) {4} (move) the chairs between acts. My mother (6) {5} (make) a simple costume for me at the moment. I (7) {6} (feel) a little nervous, but I know I (8) {7} (enjoy) the show whatever happens. After the final act, the judges (9) {8} (give) their scores and the principal (10) {9} (announce) the winners. I hope I will not forget the words!',
+  a:[['will take','take'],['will play','is going to play'],['will sing','am going to sing'],['has helped','helped'],['will move','move'],['is making','makes'],['feel','am feeling'],['will enjoy','enjoy'],['will give','give'],['will announce','announces']]}
+]);
+
+EXAM_QBANK.P6.H = EXAM_QBANK.P6.H.concat([
+ {title:'The Night Sky over Hong Kong',
+  s:'On a clear night in the New Territories, you can still see hundreds of stars above the hills. In the city centre, however, the sky often glows orange and only the brightest stars are visible. This is called light pollution.<br>Street lights, shop signs and office towers all send light into the sky. The bright glow makes it hard for astronomers to see faint stars, and it can disturb birds that travel at night. Some insects are also attracted to the lights and fly away from their food.<br>Hong Kong has started to use warmer, softer lights in some public places. Shielded fittings point light downwards instead of sideways, so less of it escapes into the sky. A few schools have joined a campaign to switch off non-essential lights after ten.<br>Last month, our class visited a dark-sky site near Tai Mo Shan. We saw the Milky Way for the first time. Our teacher said one simple change at home \\u2014 closing the curtains \\u2014 can make a real difference.',
+  mc:[{q:'What is light pollution?',opts:['Too much light in the sky','Too few stars in the countryside','Dark clouds over the city','Noise from street lights'],a:0},
+      {q:'How can shielded fittings help?',opts:['They make the sky brighter','They point light downwards','They cost more money','They attract insects'],a:1}],
+  open:[{q:'Name two living things affected by light pollution.',keys:['birds','insects'],model:'Birds that travel at night and insects can both be affected.'},
+        {q:'What did the class see near Tai Mo Shan?',keys:['milky way','stars'],model:'They saw the Milky Way and many stars.'}],
+  fill:{q:'The bright glow makes it hard for astronomers to see {0} stars.',a:[['faint']]}},
+ {title:'A Day with the Harbour Patrol',
+  s:'Last Saturday, I spent a day on a small patrol boat in Victoria Harbour with my uncle, who works for the Marine Department. I had to wear a life jacket the whole time, even though the sea was calm.<br>Our job was to check that boats were following the rules. Uncle pointed at a cargo boat moving too fast near the pier. He radioed the harbour control centre, and a warning was sent straight away. \\u201cSpeed matters near busy piers,\\u201d he explained.<br>Later, we helped guide a ferry into its berth. The captain waved at us through the window. I was surprised how much teamwork was needed in such a busy harbour.<br>Before we went back, Uncle showed me the floating rubbish boom near the shore. It catches plastic waste before it drifts out to sea. \\u201cThe harbour belongs to everyone,\\u201d he said. I now look at the water differently when I take the Star Ferry.',
+  mc:[{q:'What did the writer wear the whole day?',opts:['A hat','A life jacket','A uniform','A raincoat'],a:1},
+      {q:'Why was the cargo boat warned?',opts:['It carried too many people','It was moving too fast near the pier','It had no radio','It was too small'],a:1}],
+  open:[{q:'How did the patrol boat help the ferry?',keys:['guide','berth'],model:'It helped guide the ferry into its berth.'},
+        {q:'What does the floating boom do?',keys:['rubbish','plastic','catches'],model:'It catches plastic waste and rubbish before it drifts out to sea.'}],
+  fill:{q:'Uncle radioed the harbour {0} centre straight away.',a:[['control']]}},
+ {title:'The Old Bookshop in Sheung Wan',
+  s:'There is a narrow bookshop on a sloping street in Sheung Wan. Its wooden door is always open, and the smell of old paper follows you inside. The owner, Mr Lai, has run the shop for thirty-five years.<br>The shelves are not tidy. Books lie in piles on the floor, and you have to look carefully to find a treasure. Last Sunday, I found a 1980s book about Hong Kong hills for twenty dollars. On the first page, someone had written: \\u201cTo Amy, happy hiking!\\u201d<br>Mr Lai remembers many of his regular customers. \\u201cSome came as children and now bring their own children,\\u201d he told me. He also keeps a notebook of requests. If a book is not in stock, he writes down its title and tries to find it.<br>Shopping centres are convenient, but they all sell the same new books. In Mr Lai\\u2019s shop, every book has a story of its own. I hope it never closes.',
+  mc:[{q:'How long has Mr Lai run the shop?',opts:['Ten years','Twenty years','Thirty-five years','Fifty years'],a:2},
+      {q:'What was written on the first page of the old book?',opts:['A price','A library stamp','A message to Amy','A warning'],a:2}],
+  open:[{q:'What does Mr Lai do when a book is not in stock?',keys:['notebook','writes','title'],model:'He writes the title in his notebook and tries to find the book.'},
+        {q:'Why does the writer like the shop?',keys:['story','same'],model:'Because every book there has its own story, unlike the same new books in shopping centres.'}],
+  fill:{q:'The shelves are not {0} ; books lie in piles on the floor.',a:[['tidy']]}},
+ {title:'Getting Around by Bicycle',
+  s:'More people in Hong Kong are cycling to work and school than before. The new cycle tracks along the harbour and in the New Territories make it safer, but riders still face problems.<br>My cousin lives in Tuen Mun and cycles to a nearby secondary school every day. \\u201cIt takes twenty minutes, and I do not need to squeeze into a crowded bus,\\u201d she says. Her only complaint is the hills. On hot days, she carries two bottles of water.<br>The government has added more bicycle parking spaces near MTR stations, but not enough. In some estates, bicycles are locked to railings because there is no shelter. Thieves sometimes cut the locks.<br>Cycling is good for health and produces no exhaust fumes. My cousin says the best part is the journey itself: \\u201cYou notice the trees and the river. On a bus, you see only the back of another bus.\\u201d This weekend, I am going to try the track from Sha Tin to Tai Po with my father.',
+  mc:[{q:'How long does the cousin\\u2019s cycle ride take?',opts:['Ten minutes','Twenty minutes','Forty minutes','One hour'],a:1},
+      {q:'What is her only complaint?',opts:['The rain','The hills','The traffic lights','The buses'],a:1}],
+  open:[{q:'Why do some people lock bicycles to railings?',keys:['parking','shelter','not enough'],model:'Because there are not enough parking spaces or shelter near the stations and estates.'},
+        {q:'What does the cousin enjoy most about cycling?',keys:['notice','trees','river'],model:'She says you notice the trees and the river along the way.'}],
+  fill:{q:'Cycling produces no {0} fumes.',a:[['exhaust']]}},
+ {title:'Why We Keep a Class Pet',
+  s:'Our class has kept a guinea pig called Biscuit for two years. A different group of students looks after him every week. The group must clean his cage, give him fresh water and record how much he eats.<br>At first, some students were afraid of him. Biscuit is small and runs away quickly. Now, even the shyest students dare to hold him for a few minutes. Our teacher says looking after a pet teaches us to be gentle and responsible.<br>Last month, Biscuit stopped eating for a day. The whole class was worried. We called a vet, who said he had a small cold. After three days of care, he was back to his usual self. Nobody forgot to wash their hands that week!<br>We also keep a diary for Biscuit. One student wrote: \\u201cToday Biscuit pushed a carrot under the door. I think he wanted to play.\\u201d The diary is now in the school library, and younger classes borrow it before they get their own pets.',
+  mc:[{q:'What must the weekly group do?',opts:['Feed Biscuit only','Clean the cage and record his food','Take him home','Call the vet every day'],a:1},
+      {q:'Why was the class worried last month?',opts:['Biscuit ran away','Biscuit stopped eating','The cage was lost','The vet was ill'],a:1}],
+  open:[{q:'What did the vet say was wrong with Biscuit?',keys:['cold'],model:'He said Biscuit had a small cold.'},
+        {q:'Where is the class diary now?',keys:['library'],model:'It is in the school library for younger classes to borrow.'}],
+  fill:{q:'Looking after a pet teaches us to be gentle and {0} .',a:[['responsible']]}}
+]);
+
+EXAM_QBANK.P6.I = EXAM_QBANK.P6.I.concat([
+ {title:'Talent Show Auditions',
+  s:'The school Talent Show will be held on 9th December. Auditions take place in the school hall on 20th and 21st November.<br><b>Who can join:</b> All P.4 to P.6 students, alone or in a group of up to four.<br><b>What to prepare:</b> A two-minute performance. Singing, dancing, magic, instruments and short sketches are all welcome.<br><b>Sign up:</b> Put a form in the box outside the Music Room before 14th November. Write your name, class and the title of your act.<br>Twenty acts will be chosen for the final. A list will be posted on the notice board on 24th November. Bring your own costume and any simple props.',
+  mc:[{q:'When are the auditions?',opts:['9th December','20th and 21st November','14th November','24th November'],a:1},
+      {q:'How long should each performance be?',opts:['One minute','Two minutes','Five minutes','Ten minutes'],a:1},
+      {q:'Where should students put the form?',opts:['In the Music Room box','On the notice board','In the library','At the school gate'],a:0},
+      {q:'How many acts reach the final?',opts:['Ten','Fifteen','Twenty','Thirty'],a:2}],
+  open:[{q:'What should students write on the form?',keys:['name','class','title'],model:'Their name, class and the title of their act.'},
+        {q:'What should performers bring to the show?',keys:['costume','props'],model:'Their own costume and any simple props.'}]},
+ {title:'Community Clean-up Day',
+  s:'The Green Club is organising a clean-up day in Kennedy Town Park on Saturday, 7th December.<br><b>Time:</b> Meet at the park gate at 9:00 a.m. We finish at 12:00 noon.<br><b>Bring:</b> Closed shoes, gloves and a reusable water bottle. The club will provide bags and litter pickers.<br><b>Groups:</b> Students must join a group of five with one adult. Each group will be given a short safety talk before starting.<br>Volunteers will receive a small certificate and a free drink. In case of a rainstorm warning, the event will be moved to 14th December. To join, message Mr Ng in the Green Club room before 29th November.',
+  mc:[{q:'Where do volunteers meet?',opts:['At the school gate','At the park gate','In the Green Club room','At the bus stop'],a:1},
+      {q:'What will the club provide?',opts:['Shoes and gloves','Bags and litter pickers','Water bottles','Certificates only'],a:1},
+      {q:'How many students and adults are in each group?',opts:['Five students and one adult','Four students and two adults','Ten students','One student and one adult'],a:0},
+      {q:'When will the event happen if there is a rainstorm?',opts:['It will be cancelled','On 14th December','The next weekend','In the school hall'],a:1}],
+  open:[{q:'What should volunteers bring?',keys:['shoes','gloves','water'],model:'Closed shoes, gloves and a reusable water bottle.'},
+        {q:'What happens before each group starts?',keys:['safety','talk'],model:'Each group receives a short safety talk.'}]},
+ {title:'Lost Wallet Notice',
+  s:'A brown leather wallet was found on the bus from Central to Aberdeen on Monday evening.<br><b>Contents:</b> An Octopus card, a student identity card and about two hundred dollars. There is no name on the wallet.<br><b>How to claim:</b> Call the bus company hotline at 2873 9182 and describe the contents. You may also collect it from the Aberdeen bus terminus office between 8:00 a.m. and 6:00 p.m.<br>Please check your bag carefully before calling. Unclaimed wallets will be handed to the police after fourteen days.',
+  mc:[{q:'Where was the wallet found?',opts:['In a library','On a bus','At a train station','In a park'],a:1},
+      {q:'What is NOT in the wallet?',opts:['An Octopus card','A student card','A photograph','About two hundred dollars'],a:2},
+      {q:'When can the owner collect the wallet?',opts:['8:00 a.m. to 6:00 p.m.','Only in the evening','At any time','Only on Monday'],a:0},
+      {q:'What happens after fourteen days?',opts:['It is given to charity','It is sold','It is handed to the police','It is thrown away'],a:2}],
+  open:[{q:'How can the owner claim the wallet?',keys:['hotline','describe','contents'],model:'Call the hotline and describe the contents of the wallet.'},
+        {q:'Why should people check their bags first?',keys:['carefully','calling'],model:'They should check their bags carefully before calling.'}]},
+ {title:'Eco Club Meeting',
+  s:'The Eco Club will meet on Wednesday, 11th December, in Room 305 from 3:45 p.m. to 4:30 p.m.<br><b>Agenda:</b> (1) Report on last month\\u2019s waste audit; (2) Plan a no-plastic lunch day; (3) Choose speakers for the assembly.<br><b>Please bring:</b> Your waste record sheet and a pen. New members are welcome, but you must bring a signed form from your parent.<br>Last month, the club found that the canteen threw away over 400 plastic bottles a week. The no-plastic day will ask students to bring their own bottles and lunch boxes.<br>Minutes of the meeting will be posted on the Eco Club board on Friday. If you cannot come, give your ideas to Kitty in P.6A before Wednesday.',
+  mc:[{q:'Where does the meeting take place?',opts:['In the hall','In Room 305','In the canteen','In the library'],a:1},
+      {q:'What is item two on the agenda?',opts:['A waste audit','A no-plastic lunch day','An assembly speech','A parent form'],a:1},
+      {q:'What must new members bring?',opts:['A water bottle','A signed parent form','A poster','A calculator'],a:1},
+      {q:'When will the minutes be posted?',opts:['On Wednesday','On Thursday','On Friday','On Monday'],a:2}],
+  open:[{q:'What did the club find in last month\\u2019s waste audit?',keys:['400','bottles'],model:'The canteen threw away over 400 plastic bottles a week.'},
+        {q:'What should students do on the no-plastic day?',keys:['own','bottles','lunch boxes'],model:'Bring their own bottles and lunch boxes.'}]},
+ {title:'Winter Camp Registration',
+  s:'Applications for the school Winter Camp are now open. The camp will be held from 3rd to 5th January at the Outdoor Education Centre in Sai Kung.<br><b>Activities:</b> Rock climbing, map reading, camping skills and a night walk.<br><b>Cost:</b> $450, including meals and transport. Students from low-income families may apply for a subsidy \\u2014 ask the school social worker in confidence.<br><b>How to apply:</b> Complete the green form and return it with payment to the General Office by 6th December. Places are limited to forty, so early application is recommended.<br><b>What to pack:</b> A sleeping bag, a torch, warm clothes and a raincoat. Mobile phones must stay in bags during activities.',
+  mc:[{q:'How long does the camp last?',opts:['One day','Two days','Three days','One week'],a:2},
+      {q:'How much does the camp cost?',opts:['$150','$300','$450','$600'],a:2},
+      {q:'When must the form be returned?',opts:['By 3rd January','By 6th December','On 5th January','Before 20th December'],a:1},
+      {q:'Which item is NOT on the packing list?',opts:['A sleeping bag','A torch','A laptop','A raincoat'],a:2}],
+  open:[{q:'What should students do if their family needs financial help?',keys:['social worker','subsidy'],model:'They may ask the school social worker about a subsidy in confidence.'},
+        {q:'How many places are available?',keys:['forty','40'],model:'There are only forty (40) places.'}]}
+]);
+
 // ---- v1.24 呈分試卷引擎（渲染 / 批改 / 打印） ----
 function exPick(a){return a[Math.floor(Math.random()*a.length)];}
 function exInp(id){return '<input class="ex-inp" id="'+id+'" autocomplete="off" spellcheck="false">';}
@@ -56876,17 +57136,22 @@ function printExamPaper(){
 function genTenExamPapers(){
   if(!licNeed())return;   /* v2.37 批量出卷屬解鎖後功能 */
   const B=EXAM_QBANK[curExamGrade];
-  const seen={},pairs={},list=[];
-  for(let tries=0;tries<800&&list.length<10;tries++){
-    const p={head:exPick(B.heads),A:exPick(B.A),B:exPick(B.B),C:exPick(B.C),D:exPick(B.D),E:exPick(B.E),F:exPick(B.F),G:exPick(B.G),H:exPick(B.H),I:exPick(B.I),J:exPick(B.J)};
-    const sig=JSON.stringify(p);
-    if(seen[sig])continue;
-    const pair=p.H.title+' | '+p.I.title;
-    if(pairs[pair])continue;
-    seen[sig]=1;pairs[pair]=1;list.push(p);
+  /* v2.81：H／I／C 逐套固定取第 i 篇；池各 10 篇，三類之間零重複。
+     其他模塊隨機但整卷指紋不重複；最後只打亂套序，不改篇章內容。 */
+  const n=Math.min(10,B.H.length,B.I.length,B.C.length);
+  const seen={},list=[];
+  for(let i=0;i<n;i++){
+    let p=null;
+    for(let tries=0;tries<300;tries++){
+      const q={head:exPick(B.heads),A:exPick(B.A),B:exPick(B.B),C:B.C[i],D:exPick(B.D),E:exPick(B.E),F:exPick(B.F),G:exPick(B.G),H:B.H[i],I:B.I[i],J:exPick(B.J)};
+      const sig=JSON.stringify(q);
+      if(!seen[sig]){seen[sig]=1;p=q;break;}
+    }
+    if(p)list.push(p);
   }
+  for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)),t=list[i];list[i]=list[j];list[j]=t;}
   window._tenPapers=list;
-  let h='<div class="ex-sec" id="exTenBox"><p class="ex-q"><b>📋 已生成 '+list.length+' 套'+curExamGrade+' 呈分試模擬卷</b>（每套整卷內容互不相同，閱讀＋海報組合亦不重複；當前屏幕上的作答卷不受影響）</p><table class="ex-bank"><tr><th>套號</th><th>閱讀理解 (H)</th><th>海報閱讀 (I)</th><th>時態篇章 (C) 開頭</th><th>操作</th></tr>';
+  let h='<div class="ex-sec" id="exTenBox"><p class="ex-q"><b>📋 已生成 '+list.length+' 套'+curExamGrade+' 呈分試模擬卷</b>（每套卷內容各不相同，閱讀＋海報＋時態篇章亦不重複；當前屏幕上的作答卷不受影響）</p><table class="ex-bank"><tr><th>套號</th><th>閱讀理解 (H)</th><th>海報閱讀 (I)</th><th>時態篇章 (C) 開頭</th><th>操作</th></tr>';
   list.forEach((p,i)=>{
     h+='<tr><td><b>第 '+(i+1)+' 套</b></td><td>'+p.H.title+'</td><td>'+p.I.title+'</td><td>'+p.C.s.slice(0,38)+'…</td><td><button class="btn" onclick="showTenPaper('+i+')">📄 打開</button> <button class="btn" onclick="showTenAnswer('+i+')">📖 答案</button></td></tr>';
   });
@@ -56895,6 +57160,7 @@ function genTenExamPapers(){
   document.getElementById('examPaperBox').insertAdjacentHTML('beforeend',h);
   try{document.getElementById('exTenBox').scrollIntoView({behavior:'smooth',block:'start'});}catch(e){}
 }
+window.__exTenTest={papers:function(){return window._tenPapers||[];},bank:EXAM_QBANK,build:genTenExamPapers};
 var curTenNo=0;
 function showTenPaper(i){
   const p=(window._tenPapers||[])[i];
@@ -58418,7 +58684,7 @@ window.__pfTest={add:pfAddFiles,render:pfRender,all:pfAll,open:pfOpen,get:pfGetR
 
 // ---- 進度匯出 / 匯入 ----
 document.getElementById('exportBtn').onclick=()=>{
-  const data={pProg,vProg,hProg,mProg,poemDone,mapChk:window.__mapTest?window.__mapTest.get():{},lwteProg:window.__lwteTest?window.__lwteTest.get():{},readFocus:window.__readFocusTest?window.__readFocusTest.get():{},rdArt:window.__rdArtTest?window.__rdArtTest.exportData():{},mCustom:window.__mCustomTest?window.__mCustomTest.exportData():{sets:[]},myWords:window.__myWordsTest?window.__myWordsTest.exportData().words:[],ziWords:window.__ziTest?window.__ziTest.exportData().words:[],lwteWordProg:window.__lwtePackTest?window.__lwtePackTest.prog:{},drillProg:drProg(),drillBest:drBest(),sched:schGet(),wrong:wrongAll(),track:window.__trackTest?window.__trackTest.exportData():null,ver:'hkk_v2.84',exported:new Date().toISOString().slice(0,10)};
+  const data={pProg,vProg,hProg,mProg,poemDone,mapChk:window.__mapTest?window.__mapTest.get():{},lwteProg:window.__lwteTest?window.__lwteTest.get():{},readFocus:window.__readFocusTest?window.__readFocusTest.get():{},rdArt:window.__rdArtTest?window.__rdArtTest.exportData():{},mCustom:window.__mCustomTest?window.__mCustomTest.exportData():{sets:[]},myWords:window.__myWordsTest?window.__myWordsTest.exportData().words:[],ziWords:window.__ziTest?window.__ziTest.exportData().words:[],lwteWordProg:window.__lwtePackTest?window.__lwtePackTest.prog:{},drillProg:drProg(),drillBest:drBest(),sched:schGet(),wrong:wrongAll(),track:window.__trackTest?window.__trackTest.exportData():null,ver:'hkk_v2.86',exported:new Date().toISOString().slice(0,10)};
   const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hkk_progress.json';a.click();URL.revokeObjectURL(a.href);
 };
