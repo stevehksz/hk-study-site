@@ -3093,7 +3093,7 @@ Thank you for your time.</div>
     <!-- ============ v2.86 常識科：香港新聞＋常識文章庫（原創，零原文轉載／零外鏈） ============ -->
     <div class="wrap gsec" id="gsView" style="display:none">
       <div class="gtitle">常識科 · 香港新聞與生活常識</div>
-      <span class="folk">新聞只列事實摘要同來源入口；文章全部本站原創 · 核實日 2026-12-18 ｜ 文章庫共 2 篇 · 最近更新 2026-12-20 · 每週一、三、五、日自動更新</span>
+      <span class="folk">新聞只列事實摘要同來源入口；文章全部本站原創 · 核實日 2026-12-18 ｜ 文章庫共 3 篇 · 最近更新 2026-12-27 · 每週一、三、五、日自動更新</span>
       <div class="gcard" id="gsOfficial">
         <h3>⚠️ 先講清楚：常識科正在改名</h3>
         <p>教育局由 <b>2025/26 學年</b>起，在全港小學嘅<b>小一及小四</b>推行「小學科學科」及「小學人文科」，逐步取代小學常識科，並於 <b>2027/28 學年</b>推展至所有級別。常識科自 1996 年起實施、2017 年更新，學習元素涵蓋科學教育、科技教育及個人、社會及人文教育等學習領域。</p>
@@ -3113,38 +3113,64 @@ Thank you for your time.</div>
         <p class="src">版權同核實聲明：本站<b>只列事實摘要同來源文字入口</b>，不轉載新聞原文、不存放圖片／音檔／影片、不設自動跳轉；來源頁內容本站<b>未逐條核實</b>、不為其背書。新聞事實以發布機構當年公告為準；本頁所有摘要、標題、分類、「可以傾乜」、文章、題目同家長提示，全部為<b>本站原創</b>。</p>
       </div>
       <div class="gcard" id="gsArticle">
-        <h3>常識文章 · 第 2 篇（適合小學生）｜2026-12-20</h3>
+        <h3>常識文章 · 第 3 篇（適合小學生）｜2026-12-27</h3>
         <p class="tip">下面正文用<b>繁體</b>，同全站一致；要對照簡體認讀請用「練習 → 中文 → 繁體認讀翻卡」。事實來源列喺文末，文章同題目係本站另寫，唔係新聞原文。</p>
         <div id="gsArticleBody" lang="zh-HK">
-<h3 class="gs-a-title">一小時、兩小時，屏幕時間點樣計？</h3>
-<h4 class="gs-a-h">一、12 月 15 日嘅一份新建議</h4>
-<p class="gs-a-p">2026 年 12 月 15 日，香港政府新聞網公布咗一份同小朋友日日有關嘅健康建議，入面定咗四大範疇。唔係講考試，係講我哋每日對住幾耐屏幕、點樣護眼。常識科有個本領，就係把一則公告拆成「邊個、幾時、幾多」，我哋試試拆一次。</p>
-<p class="gs-a-p">先記低兩個數：1 小時等於 60 分鐘，2 小時就係 120 分鐘。呢份建議入面，好多規則都用「小時」做單位。學識換算，你先至知一小時到底有幾長。</p>
-<h4 class="gs-a-h">二、按年齡分三段</h4>
-<p class="gs-a-p">第一個範疇係「使用電子屏幕」，佢唔係人人一個規矩，而係按年齡分三段：兩歲以下、二至五歲、六至 18 歲。兩歲以下要避免接觸電子屏幕裝置；二至五歲每日最多一小時；六至 18 歲用作娛樂嘅時間，每日少於兩小時。</p>
-<p class="gs-a-p">呢度有個好容易錯嘅位：「最多一小時」同「少於兩小時」唔同。最多一小時即係 60 分鐘封頂；少於兩小時即係未到 120 分鐘就要停。一個係「唔好超過」，一個係「唔好去到」，計數時要睇清楚個字眼。</p>
-<h4 class="gs-a-h">三、兩個「兩小時」方向相反</h4>
-<p class="gs-a-p">第三個範疇係護眼同正確姿勢，入面又有一個「兩小時」：每天日間喺戶外逗留最少兩小時。留意呢個兩小時係「最少」，即係 120 分鐘打底，越多越好；同前面嗰個「少於兩小時」，方向啱好相反。</p>
-<p class="gs-a-p">同一個數字，一個係上限、一個係下限，呢個就係常識科鍾意考嘅比較。你可以用兩隻手做記號：左手代表「唔好超過」，右手代表「至少要有」，再講一次兩句規則嘅分別。</p>
-<p class="gs-a-p">建議仲提到定時休息、合適照明、適當觀看距離同正確姿勢。第二個範疇就講社交媒體：一般不建議學前兒童同小學生使用。</p>
+<h3 class="gs-a-title">山上結冰、平地乾燥：955 米隔出兩層天氣</h3>
+<h4 class="gs-a-h">一、12 月 20 日晚嘅一個訊號</h4>
+<p class="gs-a-p">2026 年 12 月 20 日晚上，香港天文台喺大帽山氣象站嘅一部新儀器，第一次測到佢表面結冰嘅訊號。呢個站大約喺海拔 955 米。天文台 12 月 21 日把呢件事寫咗出嚟。常識科有個本領：把消息拆成「邊個、幾時、幾多」，試試拆一次。</p>
+<p class="gs-a-p">先講「冰點」。水結成冰嗰個溫度叫冰點，日常刻度係 0 度。嗰晚大帽山氣象站嘅氣溫，由大概七時半到十一時一直喺冰點附近徘徊，仲試過跌到冰點以下。氣溫低過 0 度，加埋空氣夠濕，先至有利結冰。</p>
+<h4 class="gs-a-h">二、955 米同近 1000 米</h4>
+<p class="gs-a-p">最有趣嘅係「兩層天氣」。天文台講，嗰晚香港近海平面雖然乾燥，但近 1000 米高度嘅空氣濕潤程度高。即係同一晚、同一個城市，下面同上面可以唔一樣。955 米差唔多就係呢個高度。</p>
+<p class="gs-a-p">點解會咁？海拔越高，氣溫一般越低。想像行樓梯：上一層，溫度計就跌少少。所以唔好把「今日幾多度」當成全香港都一樣——屋企、學校、山頂，可以係三個數。</p>
+<h4 class="gs-a-h">三、四塊板點分水同冰</h4>
+<p class="gs-a-p">以前要知有冇結冰或者凍雨，主要靠人手觀測。新儀器想做嘅，係喺人手以外加一個實時、客觀嘅幫手。佢外露喺空氣入面有四塊傳感板，板面一掂到水分，電容就會變。</p>
+<p class="gs-a-p">液態水同固態冰嘅電學反應好唔同，儀器靠電容變化，就分到板上嘅水係固態定液態，再判斷係結冰定降雨。遇到有利凍雨嘅條件，佢仲會量度水凝固時放出潛熱、令溫度上升嗰下特徵，去分開凍雨同一般降雨造成嘅結冰。</p>
+<p class="gs-a-p">要留意，呢部儀器仲喺試用階段，天文台會繼續評估佢嘅表現。科學儀器唔係一裝好就百分百準，要收集多啲個案先至信得過——呢個就係常識科想講嘅「求證」。</p>
 <h4 class="gs-a-h">四、一個小任務</h4>
-<p class="gs-a-p">搵張紙畫三格：年齡分段 → 時間上限 → 戶外下限。把 60 分鐘同 120 分鐘填落去，再講 30 秒：「我屬於邊一段，我每日嘅屏幕時間同戶外時間應該點安排。」講得出理由，就已經把公告變成自己嘅常識。</p>
+<p class="gs-a-p">搵張紙畫兩層：下面寫「近海平面、乾燥」，上面寫「近 1000 米、濕潤」，中間標 955 米。再用中文講 30 秒：點解同一晚山上會結冰、海邊反而乾燥。講得出理由，就已經把新聞變成自己嘅常識。</p>
         </div>
         <div id="gsArticleAsk">
           <p><b>想一想（唔使寫標準答案，傾得落去就得）</b></p>
           <ol>
-<li>1 小時等於幾多分鐘？「最多一小時」同「少於兩小時」計出嚟相差幾多分鐘？</li>
-<li>點解一個「兩小時」係上限、另一個係下限？用自己話講一次。</li>
-<li>你會點安排一日入面嘅屏幕時間同戶外時間？講兩個理由。</li>
+<li>955 米同近 1000 米相差幾多米？點解天文台要用兩個講法？</li>
+<li>冰點係幾多度？液態水同固態冰喺四塊傳感板上，點樣被分開？</li>
+<li>點解同一晚近海平面乾燥、近 1000 米反而濕潤？用自己話講一次。</li>
           </ol>
-          <p class="tip">家長提示：念一遍就得，唔使查生字、唔使打分。孩子能用中文講 30 秒「上限同下限嘅分別」，就已經做到常識科最想要嘅嘢——把公告同自己嘅生活連起來。</p>
+          <p class="tip">家長提示：念一遍就得，唔使查生字、唔使打分。孩子能用中文講 30 秒「點解山上同海邊唔一樣」，就已經做到常識科最想要嘅嘢——把新聞同自己嘅生活連起來。</p>
         </div>
-        <p class="src">本文事實來源：香港政府新聞網 2026-12-15〈衞生署更新使用電子屏幕健康建議〉，以及香港政府新聞公報 2026-12-15〈衞生署更新有關兒童及青少年使用電子屏幕及社交媒體的健康建議〉（官方，2026-12-20 核實）。文章正文、小標題、任務同家長提示全部本站原創，未引用任何新聞原句。</p>
+        <p class="src">本文事實來源：香港天文台〈天文台新設備觀測冬季特殊天氣現象〉（天文台最新動態，2026-12-21 發布，官方，2026-12-25 核實）。文章正文、小標題、任務同家長提示全部本站原創，未引用任何新聞原句。</p>
       </div>
       <div class="gcard" id="gsArchive">
-        <h3>歷期文章庫 · 共 2 篇</h3>
+        <h3>歷期文章庫 · 共 3 篇</h3>
         <p class="tip">每篇都完整保留，撳開標題就睇到全文、想一想同事實來源；新到舊排列，唔會覆蓋舊文。</p>
         <div id="gsArchiveList">
+        <details class="gs-arch" data-gs-id="gs-003" data-gs-date="2026-12-27">
+          <summary>第 3 篇 · 2026-12-27 · 山上結冰、平地乾燥：955 米隔出兩層天氣</summary>
+          <div class="gs-arch-body" lang="zh-HK">
+<h3 class="gs-a-title">山上結冰、平地乾燥：955 米隔出兩層天氣</h3>
+<h4 class="gs-a-h">一、12 月 20 日晚嘅一個訊號</h4>
+<p class="gs-a-p">2026 年 12 月 20 日晚上，香港天文台喺大帽山氣象站嘅一部新儀器，第一次測到佢表面結冰嘅訊號。呢個站大約喺海拔 955 米。天文台 12 月 21 日把呢件事寫咗出嚟。常識科有個本領：把消息拆成「邊個、幾時、幾多」，試試拆一次。</p>
+<p class="gs-a-p">先講「冰點」。水結成冰嗰個溫度叫冰點，日常刻度係 0 度。嗰晚大帽山氣象站嘅氣溫，由大概七時半到十一時一直喺冰點附近徘徊，仲試過跌到冰點以下。氣溫低過 0 度，加埋空氣夠濕，先至有利結冰。</p>
+<h4 class="gs-a-h">二、955 米同近 1000 米</h4>
+<p class="gs-a-p">最有趣嘅係「兩層天氣」。天文台講，嗰晚香港近海平面雖然乾燥，但近 1000 米高度嘅空氣濕潤程度高。即係同一晚、同一個城市，下面同上面可以唔一樣。955 米差唔多就係呢個高度。</p>
+<p class="gs-a-p">點解會咁？海拔越高，氣溫一般越低。想像行樓梯：上一層，溫度計就跌少少。所以唔好把「今日幾多度」當成全香港都一樣——屋企、學校、山頂，可以係三個數。</p>
+<h4 class="gs-a-h">三、四塊板點分水同冰</h4>
+<p class="gs-a-p">以前要知有冇結冰或者凍雨，主要靠人手觀測。新儀器想做嘅，係喺人手以外加一個實時、客觀嘅幫手。佢外露喺空氣入面有四塊傳感板，板面一掂到水分，電容就會變。</p>
+<p class="gs-a-p">液態水同固態冰嘅電學反應好唔同，儀器靠電容變化，就分到板上嘅水係固態定液態，再判斷係結冰定降雨。遇到有利凍雨嘅條件，佢仲會量度水凝固時放出潛熱、令溫度上升嗰下特徵，去分開凍雨同一般降雨造成嘅結冰。</p>
+<p class="gs-a-p">要留意，呢部儀器仲喺試用階段，天文台會繼續評估佢嘅表現。科學儀器唔係一裝好就百分百準，要收集多啲個案先至信得過——呢個就係常識科想講嘅「求證」。</p>
+<h4 class="gs-a-h">四、一個小任務</h4>
+<p class="gs-a-p">搵張紙畫兩層：下面寫「近海平面、乾燥」，上面寫「近 1000 米、濕潤」，中間標 955 米。再用中文講 30 秒：點解同一晚山上會結冰、海邊反而乾燥。講得出理由，就已經把新聞變成自己嘅常識。</p>
+          </div>
+          <div class="gs-arch-ask">
+            <p><b>想一想</b></p>
+            <ol><li>955 米同近 1000 米相差幾多米？點解天文台要用兩個講法？</li>
+<li>冰點係幾多度？液態水同固態冰喺四塊傳感板上，點樣被分開？</li>
+<li>點解同一晚近海平面乾燥、近 1000 米反而濕潤？用自己話講一次。</li></ol>
+            <p class="tip">家長提示：念一遍就得，唔使查生字、唔使打分。孩子能用中文講 30 秒「點解山上同海邊唔一樣」，就已經做到常識科最想要嘅嘢——把新聞同自己嘅生活連起來。</p>
+            <p class="src">本文事實來源：香港天文台〈天文台新設備觀測冬季特殊天氣現象〉（天文台最新動態，2026-12-21 發布，官方，2026-12-25 核實）。文章正文、小標題、任務同家長提示全部本站原創，未引用任何新聞原句。</p>
+          </div>
+        </details>
         <details class="gs-arch" data-gs-id="gs-002" data-gs-date="2026-12-20">
           <summary>第 2 篇 · 2026-12-20 · 一小時、兩小時，屏幕時間點樣計？</summary>
           <div class="gs-arch-body" lang="zh-HK">
@@ -58684,7 +58710,7 @@ window.__pfTest={add:pfAddFiles,render:pfRender,all:pfAll,open:pfOpen,get:pfGetR
 
 // ---- 進度匯出 / 匯入 ----
 document.getElementById('exportBtn').onclick=()=>{
-  const data={pProg,vProg,hProg,mProg,poemDone,mapChk:window.__mapTest?window.__mapTest.get():{},lwteProg:window.__lwteTest?window.__lwteTest.get():{},readFocus:window.__readFocusTest?window.__readFocusTest.get():{},rdArt:window.__rdArtTest?window.__rdArtTest.exportData():{},mCustom:window.__mCustomTest?window.__mCustomTest.exportData():{sets:[]},myWords:window.__myWordsTest?window.__myWordsTest.exportData().words:[],ziWords:window.__ziTest?window.__ziTest.exportData().words:[],lwteWordProg:window.__lwtePackTest?window.__lwtePackTest.prog:{},drillProg:drProg(),drillBest:drBest(),sched:schGet(),wrong:wrongAll(),track:window.__trackTest?window.__trackTest.exportData():null,ver:'hkk_v2.86',exported:new Date().toISOString().slice(0,10)};
+  const data={pProg,vProg,hProg,mProg,poemDone,mapChk:window.__mapTest?window.__mapTest.get():{},lwteProg:window.__lwteTest?window.__lwteTest.get():{},readFocus:window.__readFocusTest?window.__readFocusTest.get():{},rdArt:window.__rdArtTest?window.__rdArtTest.exportData():{},mCustom:window.__mCustomTest?window.__mCustomTest.exportData():{sets:[]},myWords:window.__myWordsTest?window.__myWordsTest.exportData().words:[],ziWords:window.__ziTest?window.__ziTest.exportData().words:[],lwteWordProg:window.__lwtePackTest?window.__lwtePackTest.prog:{},drillProg:drProg(),drillBest:drBest(),sched:schGet(),wrong:wrongAll(),track:window.__trackTest?window.__trackTest.exportData():null,ver:'hkk_v2.88',exported:new Date().toISOString().slice(0,10)};
   const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hkk_progress.json';a.click();URL.revokeObjectURL(a.href);
 };
